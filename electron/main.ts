@@ -13,14 +13,22 @@ const RENDERER_URL =
 
 function createWindow() {
   mainWindow = new BrowserWindow({
+    show: false,
+    title: "NEXUS-PRO",
     width: 1280,
     height: 800,
     autoHideMenuBar: true,
+    fullscreen: true,
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
       contextIsolation: true,
       nodeIntegration: false,
     },
+  });
+
+  mainWindow.once("ready-to-show", () => {
+    if (!mainWindow) return;
+    mainWindow.show();
   });
 
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
