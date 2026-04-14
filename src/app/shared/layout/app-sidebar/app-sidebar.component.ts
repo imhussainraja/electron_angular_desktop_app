@@ -5,6 +5,9 @@ import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { SafeHtmlPipe } from '../../pipe/safe-html.pipe';
 import { SidebarWidgetComponent } from './app-sidebar-widget.component';
 import { combineLatest, Subscription } from 'rxjs';
+import { ThemeToggleButtonComponent } from '../../components/common/theme-toggle/theme-toggle-button.component';
+import { NotificationDropdownComponent } from '../../components/header/notification-dropdown/notification-dropdown.component';
+import { UserDropdownComponent } from '../../components/header/user-dropdown/user-dropdown.component';
 
 type NavItem = {
   name: string;
@@ -20,7 +23,10 @@ type NavItem = {
     CommonModule,
     RouterModule,
     SafeHtmlPipe,
-    SidebarWidgetComponent
+    SidebarWidgetComponent,
+    ThemeToggleButtonComponent,
+    NotificationDropdownComponent,
+    UserDropdownComponent,
   ],
   templateUrl: './app-sidebar.component.html',
 })

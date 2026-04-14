@@ -44,7 +44,7 @@
     </a>
   </div>
 
-  <div class="flex flex-col overflow-y-auto duration-300 ease-linear no-scrollbar">
+  <div class="flex flex-col flex-1 overflow-y-auto duration-300 ease-linear no-scrollbar">
     <nav class="mb-6">
       <div class="flex flex-col gap-4">
         <!-- Menu Section -->
@@ -453,5 +453,34 @@
     @if ((isExpanded$ | async) || (isHovered$ | async) || (isMobileOpen$ | async)) {
     <app-sidebar-widget />
     }
+  </div>
+
+  <div
+    class="py-6 border-t border-gray-200 dark:border-gray-800"
+    [ngClass]="{
+      'px-0': !((isExpanded$ | async) || (isHovered$ | async) || (isMobileOpen$ | async)),
+      'px-3': (isExpanded$ | async) || (isHovered$ | async) || (isMobileOpen$ | async)
+    }"
+  >
+    <div
+      class="flex items-center gap-2"
+      [ngClass]="{
+        'justify-center': !((isExpanded$ | async) || (isHovered$ | async) || (isMobileOpen$ | async)),
+        'justify-start': (isExpanded$ | async) || (isHovered$ | async) || (isMobileOpen$ | async)
+      }"
+    >
+      <app-theme-toggle-button />
+      <app-notification-dropdown />
+      <div
+        [ngClass]="{
+          'ml-auto': (isExpanded$ | async) || (isHovered$ | async) || (isMobileOpen$ | async)
+        }"
+      >
+        <app-user-dropdown
+          [compact]="!((isExpanded$ | async) || (isHovered$ | async) || (isMobileOpen$ | async))"
+          [dropUp]="true"
+        />
+      </div>
+    </div>
   </div>
 </aside>
