@@ -1,10 +1,15 @@
 {
   "name": "ng-tailadmin",
   "version": "1.0.3",
+  "main": "dist-electron/main.js",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "dev": "concurrently -k -n WEB,TS,ELECTRON -c cyan,magenta,green \"ng serve --port 4200\" \"tsc -b electron/tsconfig.json -w\" \"wait-on http://localhost:4200 dist-electron/main.js && cross-env VITE_DEV_SERVER_URL=http://localhost:4200 electron .\"",
     "build": "ng build",
+    "electron:compile": "tsc -b electron/tsconfig.json",
+    "electron:dev": "concurrently -k -n ANGULAR,TS,ELECTRON -c cyan,magenta,green \"ng serve --port 4200\" \"tsc -b electron/tsconfig.json -w\" \"wait-on http://localhost:4200 dist-electron/main.js && cross-env ELECTRON_RENDERER_URL=http://localhost:4200 nodemon --watch dist-electron --exec electron dist-electron/main.js\"",
+    "electron:start": "npm run build && npm run electron:compile && electron dist-electron/main.js",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
@@ -44,6 +49,11 @@
     "@angular/build": "^21.2.2",
     "@angular/cli": "^21.2.2",
     "@angular/compiler-cli": "^21.2.4",
+    "@types/node": "^22.17.0",
+    "concurrently": "^9.2.1",
+    "cross-env": "^7.0.3",
+    "electron": "^37.0.0",
+    "nodemon": "^3.1.10",
     "@types/jasmine": "~5.1.0",
     "jasmine-core": "~5.6.0",
     "karma": "~6.4.0",
@@ -52,7 +62,8 @@
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
     "postcss": "^8.5.3",
-    "typescript": "~5.9.3"
+    "typescript": "~5.9.3",
+    "wait-on": "^8.0.3"
   },
   "optionalDependencies": {
     "@tailwindcss/oxide-win32-x64-msvc": "^4.1.12",
