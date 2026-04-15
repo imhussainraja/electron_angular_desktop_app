@@ -10,7 +10,7 @@ import { CreateCaseService, PatientCaseRowModel } from '../../create-case.servic
 export class PatientListComponent {
   constructor(private readonly createCaseService: CreateCaseService) {}
 
-  get rows(): PatientCaseRowModel[] {
+  get rows(): any {
     return this.createCaseService.getFilteredPatientCaseRows();
   }
 
