@@ -28,7 +28,7 @@ layer(base);
   --breakpoint-2xl: 1536px;
 
   --text-xs: calc(0.75rem * var(--nexus-font-scale));
-  --text-sm: calc(0.875rem * var(--nexus-font-scale));
+  --text-sm: calc(0.775rem * var(--nexus-font-scale));
   --text-base: calc(1rem * var(--nexus-font-scale));
   --text-lg: calc(1.125rem * var(--nexus-font-scale));
   --text-xl: calc(1.25rem * var(--nexus-font-scale));

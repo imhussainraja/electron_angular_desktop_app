@@ -1,3 +1,6 @@
+# TO Create Component
+npm install -g @angular/cli
+
 ### Run as Desktop App (Electron)
 
 ```bash

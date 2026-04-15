@@ -1,0 +1,307 @@
+<section class="rounded-lg border-2  bg-white-200 px-1 py-2 text-gray-900 shadow-sm">
+  <form class="space-y-0" (ngSubmit)="search()" #criteriaForm="ngForm">
+    <fieldset class="rounded border border-slate-300 bg-slate-100 p-1">
+      <legend class="px-1 text-sm font-semibold text-gray-700">Patient Search Criteria:</legend>
+
+      <div class="grid gap-2 xl:grid-cols-[minmax(0,1fr)_20rem]">
+        <div class="space-y-2">
+          <div
+            class="grid gap-2 xl:items-center xl:[grid-template-columns:96px_minmax(120px,1fr)_64px_minmax(120px,1fr)_48px_minmax(120px,1fr)_60px_minmax(120px,1fr)]"
+          >
+            <label for="patientNo" class="text-sm whitespace-nowrap">Patient #:</label>
+            <input
+              id="patientNo"
+              name="patientNo"
+              type="text"
+              [(ngModel)]="criteria.patientNo"
+              class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+            />
+
+            <label for="phone" class="text-sm whitespace-nowrap">Phone:</label>
+            <input
+              id="phone"
+              name="phone"
+              type="text"
+              [(ngModel)]="criteria.phone"
+              class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+            />
+
+            <label for="sex" class="text-sm whitespace-nowrap">Sex:</label>
+            <select
+              id="sex"
+              name="sex"
+              [(ngModel)]="criteria.sex"
+              class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+            >
+              @for (option of sexOptions; track option) {
+                <option [value]="option">{{ option }}</option>
+              }
+            </select>
+
+            <label for="mrNo" class="text-sm whitespace-nowrap">MR No:</label>
+            <input
+              id="mrNo"
+              name="mrNo"
+              type="text"
+              [(ngModel)]="criteria.mrNo"
+              class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+            />
+          </div>
+
+          <div
+            class="grid gap-2 xl:items-center xl:[grid-template-columns:96px_minmax(120px,1fr)_64px_minmax(120px,1fr)_48px_minmax(120px,1fr)_60px_minmax(120px,1fr)]"
+          >
+            <label for="patientName" class="text-sm whitespace-nowrap">Name:</label>
+            <input
+              id="patientName"
+              name="patientName"
+              type="text"
+              [(ngModel)]="criteria.patientName"
+              class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+            />
+
+            <label for="idNo" class="text-sm whitespace-nowrap">ID No:</label>
+            <input
+              id="idNo"
+              name="idNo"
+              type="text"
+              [(ngModel)]="criteria.idNo"
+              class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+            />
+
+            <span class="hidden xl:block"></span>
+            <span class="hidden xl:block"></span>
+
+            <label for="crNo" class="text-sm whitespace-nowrap">CR No:</label>
+            <input
+              id="crNo"
+              name="crNo"
+              type="text"
+              [(ngModel)]="criteria.crNo"
+              class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+            />
+          </div>
+
+          <div class="grid gap-2 xl:grid-cols-[96px_180px_minmax(160px,1fr)] xl:items-center">
+            <label for="regLocationId" class="text-sm whitespace-nowrap">Reg.Loc:</label>
+            <input
+              id="regLocationId"
+              name="regLocationId"
+              type="text"
+              [(ngModel)]="criteria.regLocationId"
+              class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+            />
+            <input
+              id="regLocationName"
+              name="regLocationName"
+              type="text"
+              [(ngModel)]="criteria.regLocationName"
+              class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+            />
+          </div>
+        </div>
+
+        <div class="space-y-2 rounded border border-slate-300 bg-slate-50 p-2">
+          <label class="flex items-center justify-between gap-2 text-sm">
+            <span>Include Date</span>
+            <input
+              type="checkbox"
+              name="includeDate"
+              [(ngModel)]="criteria.includeDate"
+              class="size-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+            />
+          </label>
+
+          <div class="grid gap-2 sm:grid-cols-[90px_minmax(0,1fr)] sm:items-center">
+            <label for="includeFromDate" class="text-sm whitespace-nowrap">From Date:</label>
+            <input
+              id="includeFromDate"
+              name="includeFromDate"
+              type="date"
+              [disabled]="!criteria.includeDate"
+              [(ngModel)]="criteria.includeFromDate"
+              class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition disabled:cursor-not-allowed disabled:bg-slate-100 focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+            />
+          </div>
+
+          <div class="grid gap-2 sm:grid-cols-[90px_minmax(0,1fr)] sm:items-center">
+            <label for="includeToDate" class="text-sm whitespace-nowrap">To Date:</label>
+            <input
+              id="includeToDate"
+              name="includeToDate"
+              type="date"
+              [disabled]="!criteria.includeDate"
+              [(ngModel)]="criteria.includeToDate"
+              class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition disabled:cursor-not-allowed disabled:bg-slate-100 focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+            />
+          </div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="rounded border border-slate-300 bg-slate-100 p-2">
+      <legend class="px-1 text-sm font-semibold text-gray-700">Patient Case Search Criteria:</legend>
+
+      <div class="space-y-2">
+        <div
+          class="grid gap-2 xl:items-center xl:[grid-template-columns:96px_minmax(140px,1fr)_64px_minmax(140px,1fr)_64px_100px_minmax(160px,1fr)]"
+        >
+          <label for="caseFromDateTime" class="text-sm whitespace-nowrap">From Date:</label>
+          <input
+            id="caseFromDateTime"
+            name="caseFromDateTime"
+            type="datetime-local"
+            [(ngModel)]="criteria.caseFromDateTime"
+            class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          />
+
+          <label for="caseToDateTime" class="text-sm whitespace-nowrap">To Date:</label>
+          <input
+            id="caseToDateTime"
+            name="caseToDateTime"
+            type="datetime-local"
+            [(ngModel)]="criteria.caseToDateTime"
+            class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          />
+
+          <label for="centerId" class="text-sm whitespace-nowrap">Center:</label>
+          <input
+            id="centerId"
+            name="centerId"
+            type="text"
+            [(ngModel)]="criteria.centerId"
+            class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          />
+          <input
+            id="centerName"
+            name="centerName"
+            type="text"
+            [(ngModel)]="criteria.centerName"
+            class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          />
+        </div>
+
+        <div
+          class="grid gap-2 xl:items-center xl:[grid-template-columns:96px_minmax(140px,1fr)_64px_minmax(140px,1fr)_64px_100px_minmax(160px,1fr)]"
+        >
+          <label for="caseNo" class="text-sm whitespace-nowrap">Case #:</label>
+          <input
+            id="caseNo"
+            name="caseNo"
+            type="text"
+            [(ngModel)]="criteria.caseNo"
+            class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          />
+
+          <span class="hidden xl:block"></span>
+          <span class="hidden xl:block"></span>
+
+          <label for="doctorId" class="text-sm whitespace-nowrap">Doctor:</label>
+          <input
+            id="doctorId"
+            name="doctorId"
+            type="text"
+            [(ngModel)]="criteria.doctorId"
+            class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          />
+          <input
+            id="doctorName"
+            name="doctorName"
+            type="text"
+            [(ngModel)]="criteria.doctorName"
+            class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          />
+        </div>
+
+        <div
+          class="grid gap-2 xl:items-center xl:[grid-template-columns:96px_minmax(140px,1fr)_64px_minmax(140px,1fr)_64px_100px_minmax(160px,1fr)]"
+        >
+          <label for="cardNo" class="text-sm whitespace-nowrap">Card #:</label>
+          <input
+            id="cardNo"
+            name="cardNo"
+            type="text"
+            [(ngModel)]="criteria.cardNo"
+            class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          />
+
+          <span class="hidden xl:block"></span>
+          <span class="hidden xl:block"></span>
+
+          <label for="corporate" class="text-sm whitespace-nowrap">Corporate:</label>
+          <input
+            id="corporate"
+            name="corporate"
+            type="checkbox"
+            [(ngModel)]="criteria.corporate"
+            class="size-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+          />
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="rounded border border-slate-300 bg-slate-100 p-2">
+      <legend class="px-1 text-sm font-semibold text-gray-700">Search Options</legend>
+
+      <div class="grid gap-3 xl:grid-cols-[max-content_max-content_max-content_max-content_180px_auto] xl:items-center">
+        <label class="flex items-center gap-2 text-sm whitespace-nowrap">
+          <input
+            type="checkbox"
+            name="advanceView"
+            [(ngModel)]="criteria.advanceView"
+            class="size-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+          />
+          <span>Advance View</span>
+        </label>
+
+        <label class="flex items-center gap-2 text-sm whitespace-nowrap">
+          <input
+            type="checkbox"
+            name="bankCases"
+            [(ngModel)]="criteria.bankCases"
+            class="size-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+          />
+          <span>Bank Cases</span>
+        </label>
+
+        <label class="flex items-center gap-2 text-sm whitespace-nowrap">
+          <input
+            type="checkbox"
+            name="allowColumnSorting"
+            [(ngModel)]="criteria.allowColumnSorting"
+            class="size-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+          />
+          <span>Allow Column Sorting</span>
+        </label>
+
+        <label for="userId" class="text-sm whitespace-nowrap">User:</label>
+        <select
+          id="userId"
+          name="userId"
+          [(ngModel)]="criteria.userId"
+          class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+        >
+          @for (option of userOptions; track option.value) {
+            <option [value]="option.value">{{ option.label }}</option>
+          }
+        </select>
+
+        <div class="flex flex-wrap justify-start gap-2 xl:justify-end">
+          <button
+            type="button"
+            class="h-8 min-w-24 rounded border border-slate-400 bg-slate-100 px-3 text-sm text-gray-700 hover:bg-slate-200"
+            (click)="reset()"
+          >
+            Reset
+          </button>
+          <button
+            type="submit"
+            class="h-8 min-w-24 rounded border border-slate-400 bg-slate-100 px-3 text-sm text-gray-900 hover:bg-slate-200"
+          >
+            Search
+          </button>
+        </div>
+      </div>
+    </fieldset>
+  </form>
+</section>

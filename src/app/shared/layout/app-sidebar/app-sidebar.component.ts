@@ -110,7 +110,7 @@ export class AppSidebarComponent {
 
   readonly isExpanded$;
   readonly isMobileOpen$;
-  readonly isHovered$;
+  
 
   private subscription: Subscription = new Subscription();
 
@@ -121,7 +121,6 @@ export class AppSidebarComponent {
   ) {
     this.isExpanded$ = this.sidebarService.isExpanded$;
     this.isMobileOpen$ = this.sidebarService.isMobileOpen$;
-    this.isHovered$ = this.sidebarService.isHovered$;
   }
 
   ngOnInit() {
@@ -134,19 +133,14 @@ export class AppSidebarComponent {
       })
     );
 
-    // Subscribe to combined observables to close submenus when all are false
+    // Subscribe to combined observables to close submenus when both are false
     this.subscription.add(
-      combineLatest([this.isExpanded$, this.isMobileOpen$, this.isHovered$]).subscribe(
-        ([isExpanded, isMobileOpen, isHovered]) => {
-          if (!isExpanded && !isMobileOpen && !isHovered) {
-            // this.openSubmenu = null;
-            // this.savedSubMenuHeights = { ...this.subMenuHeights };
-            // this.subMenuHeights = {};
+      combineLatest([this.isExpanded$, this.isMobileOpen$]).subscribe(
+        ([isExpanded, isMobileOpen]) => {
+          if (!isExpanded && !isMobileOpen) {
             this.cdr.detectChanges();
           } else {
-            // Restore saved heights when reopening
-            // this.subMenuHeights = { ...this.savedSubMenuHeights };
-            // this.cdr.detectChanges();
+            // no-op
           }
         }
       )
@@ -184,12 +178,14 @@ export class AppSidebarComponent {
     }
   }
 
-  onSidebarMouseEnter() {
-    this.isExpanded$.subscribe(expanded => {
-      if (!expanded) {
-        this.sidebarService.setHovered(true);
-      }
-    }).unsubscribe();
+  
+
+  handleToggle() {
+    if (window.innerWidth >= 1280) {
+      this.sidebarService.toggleExpanded();
+    } else {
+      this.sidebarService.toggleMobileOpen();
+    }
   }
 
   private setActiveMenuFromRoute(currentUrl: string) {
