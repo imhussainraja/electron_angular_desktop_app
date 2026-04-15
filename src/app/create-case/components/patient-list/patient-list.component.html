@@ -1,1 +1,82 @@
-<p>patient-list works!</p>
+<section class="w-full min-w-0 max-w-full overflow-hidden rounded-lg border-2 bg-white text-gray-900 shadow-sm">
+  <div class="w-full min-w-0 max-w-full overflow-x-auto overflow-y-hidden">
+    <table class="w-max min-w-[1320px] border-collapse text-sm">
+      <thead class="bg-blue-700 text-white">
+        <tr class="h-9">
+          <th class="whitespace-nowrap border-r border-blue-500 px-2 py-1 text-left font-semibold">
+            Patient #
+          </th>
+          <th class="whitespace-nowrap border-r border-blue-500 px-2 py-1 text-left font-semibold">
+            Patient Name
+          </th>
+          <th class="whitespace-nowrap border-r border-blue-500 px-2 py-1 text-left font-semibold">
+            Age/Sex
+          </th>
+          <th class="whitespace-nowrap border-r border-blue-500 px-2 py-1 text-left font-semibold">
+            Phone
+          </th>
+          <th class="whitespace-nowrap border-r border-blue-500 px-2 py-1 text-left font-semibold">
+            Card Number
+          </th>
+          <th class="whitespace-nowrap border-r border-blue-500 px-2 py-1 text-left font-semibold">
+            Case Number
+          </th>
+          <th class="whitespace-nowrap border-r border-blue-500 px-2 py-1 text-left font-semibold">
+            Case Reg. Date
+          </th>
+          <th class="whitespace-nowrap border-r border-blue-500 px-2 py-1 text-left font-semibold">
+            Family Card
+          </th>
+          <th class="whitespace-nowrap border-r border-blue-500 px-2 py-1 text-left font-semibold">
+            Address
+          </th>
+          <th class="whitespace-nowrap border-r border-blue-500 px-2 py-1 text-left font-semibold">
+            Case Reg. Location
+          </th>
+          <th class="whitespace-nowrap px-2 py-1 text-right font-semibold">
+            Total Amount
+          </th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (row of rows; track trackByCase($index, row)) {
+          <tr
+            class="h-9 border-b border-slate-300"
+            [class.bg-emerald-100]="row.rowTone === 'emerald'"
+            [class.bg-slate-100]="row.rowTone === 'slate'"
+            [class.bg-amber-100]="row.rowTone === 'amber'"
+          >
+            <td class="whitespace-nowrap px-2 py-1 text-sm">{{ row.patientNo }}</td>
+            <td class="max-w-[190px] truncate px-2 py-1 text-sm">{{ row.patientName }}</td>
+            <td class="whitespace-nowrap px-2 py-1 text-sm">
+              {{ row.age }} / {{ row.sex === 'Male' ? 'M' : 'F' }}
+            </td>
+            <td class="whitespace-nowrap px-2 py-1 text-sm">{{ row.phone }}</td>
+            <td class="whitespace-nowrap px-2 py-1 text-sm">{{ row.cardNumber }}</td>
+            <td class="whitespace-nowrap px-2 py-1 text-sm">{{ row.caseNumber }}</td>
+            <td class="whitespace-nowrap px-2 py-1 text-sm">{{ row.caseRegDateTime.slice(0, 10) }}</td>
+            <td class="px-2 py-1 text-center text-sm">
+              <input
+                type="checkbox"
+                [checked]="row.hasFamilyCard"
+                class="pointer-events-none size-4 rounded border border-slate-400 bg-white"
+              />
+            </td>
+            <td class="max-w-[220px] truncate px-2 py-1 text-sm">{{ row.address }}</td>
+            <td class="whitespace-nowrap px-2 py-1 text-sm">{{ row.caseRegLocation }}</td>
+            <td class="whitespace-nowrap px-2 py-1 text-right text-sm">{{ row.totalAmount }}</td>
+          </tr>
+        }
+
+        @if (rows.length === 0) {
+          <tr>
+            <td colspan="11" class="px-2 py-4 text-center text-sm text-slate-600">
+              No patient cases found for current search criteria.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
