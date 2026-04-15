@@ -175,6 +175,20 @@ export class CreateCaseService {
       caseRegLocation: 'Corporate',
       totalAmount: 44500,
       rowTone: 'emerald',
+    },{
+      patientNo: '101-24-00620',
+      patientName: 'Patrick Werex',
+      age: 41,
+      sex: 'Male',
+      phone: '0912-0130189',
+      cardNumber: '',
+      caseNumber: '101-24-00620',
+      caseRegDateTime: '2026-04-11T10:10',
+      hasFamilyCard: false,
+      address: 'Seelfic Cenolu Dune',
+      caseRegLocation: 'Corporate',
+      totalAmount: 44500,
+      rowTone: 'emerald',
     },
   ];
 
