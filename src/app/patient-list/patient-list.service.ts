@@ -23,7 +23,7 @@ export interface PatientCaseRowModel {
 @Injectable({
   providedIn: 'root',
 })
-export class CreateCaseService {
+export class PatientListService {
   patientSearchCriteria: PatientSearchCriteriaModel = createDefaultPatientSearchCriteriaModel();
   readonly patientCaseRows: PatientCaseRowModel[] = [
     {
