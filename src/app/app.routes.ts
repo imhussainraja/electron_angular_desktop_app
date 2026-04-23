@@ -30,79 +30,138 @@ export const routes: Routes = [
         path: '',
         component: PatientListComponent,
         pathMatch: 'full',
+        data: {
+          reuse: true,
+          tabLabel: 'Patient List',
+        },
         title:
-          'Angular Ecommerce Dashboard | TailAdmin - Angular Admin Dashboard Template',
+          'NexusPro Workspace',
       },
       {
         path:'calendar',
         component:CreateCaseComponent,
-        title:'Angular Calender | TailAdmin - Angular Admin Dashboard Template'
+        data: {
+          reuse: true,
+          tabLabel: 'Create Case',
+        },
+        title:'NexusPro Workspace - Create Case',
       },
       {
         path:'profile',
         component:ProfileComponent,
-        title:'Angular Profile Dashboard | TailAdmin - Angular Admin Dashboard Template'
+        data: {
+          reuse: true,
+          tabLabel: 'Profile',
+        },
+        title:'NexusPro Workspace - Profile',
       },
       {
         path:'form-elements',
         component:FormElementsComponent,
-        title:'Angular Form Elements Dashboard | TailAdmin - Angular Admin Dashboard Template'
+        data: {
+          reuse: true,
+          tabLabel: 'Form Elements',
+        },
+        title:'NexusPro Workspace - Form Elements'
       },
       {
         path:'basic-tables',
         component:BasicTablesComponent,
-        title:'Angular Basic Tables Dashboard | TailAdmin - Angular Admin Dashboard Template'
+        data: {
+          reuse: true,
+          tabLabel: 'Basic Tables',
+        },
+        title:'NexusPro Workspace - Basic Tables'
       },
       {
         path:'blank',
         component:BlankComponent,
-        title:'Angular Blank Dashboard | TailAdmin - Angular Admin Dashboard Template'
+        data: {
+          tabManaged: false,
+        },
+        title:'NexusPro Workspace'
       },
       // support tickets
       {
         path:'invoice',
         component:InvoicesComponent,
-        title:'Angular Invoice Details Dashboard | TailAdmin - Angular Admin Dashboard Template'
+        data: {
+          reuse: true,
+          tabLabel: 'Invoice',
+        },
+        title:'NexusPro Workspace - Invoice'
       },
       {
         path:'line-chart',
         component:LineChartComponent,
-        title:'Angular Line Chart Dashboard | TailAdmin - Angular Admin Dashboard Template'
+        data: {
+          reuse: true,
+          tabLabel: 'Line Chart',
+        },
+        title:'NexusPro Workspace - Line Chart'
       },
       {
         path:'bar-chart',
         component:BarChartComponent,
-        title:'Angular Bar Chart Dashboard | TailAdmin - Angular Admin Dashboard Template'
+        data: {
+          reuse: true,
+          tabLabel: 'Bar Chart',
+        },
+        title:'NexusPro Workspace - Bar Chart'
       },
       {
         path:'alerts',
         component:AlertsComponent,
-        title:'Angular Alerts Dashboard | TailAdmin - Angular Admin Dashboard Template'
+        data: {
+          reuse: true,
+          tabLabel: 'Alerts',
+        },
+        title:'NexusPro Workspace - Alerts'
       },
       {
         path:'avatars',
         component:AvatarElementComponent,
-        title:'Angular Avatars Dashboard | TailAdmin - Angular Admin Dashboard Template'
+        data: {
+          reuse: true,
+          tabLabel: 'Avatars',
+        },
+        title:'NexusPro Workspace - Avatars'
       },
       {
         path:'badge',
         component:BadgesComponent,
-        title:'Angular Badges Dashboard | TailAdmin - Angular Admin Dashboard Template'
+        data: {
+          reuse: true,
+          tabLabel: 'Badge',
+        },
+        title:'NexusPro Workspace - Badge'
       },
       {
         path:'buttons',
         component:ButtonsComponent,
-        title:'Angular Buttons Dashboard | TailAdmin - Angular Admin Dashboard Template'
+        data: {
+          reuse: true,
+          tabLabel: 'Buttons',
+        },
+        title:'NexusPro Workspace - Buttons'
       },
       {
         path:'images',
         component:ImagesComponent,
-        title:'Angular Images Dashboard | TailAdmin - Angular Admin Dashboard Template'
+        data: {
+          reuse: true,
+          tabLabel: 'Images',
+        },
+        title:'NexusPro Workspace - Images'
       },
       {
         path:'videos',
         component:VideosComponent,
-        title:'Angular Videos Dashboard | TailAdmin - Angular Admin Dashboard Template'
+        data: {
+          reuse: true,
+          tabLabel: 'Videos',
+        },
+        title:'NexusPro Workspace - Videos'
       },
     ]
   },
@@ -110,17 +169,17 @@ export const routes: Routes = [
   {
     path:'signin',
     component:SignInComponent,
-    title:'Angular Sign In Dashboard | TailAdmin - Angular Admin Dashboard Template'
+    title:'NexusPro Workspace - Sign In'
   },
   {
     path:'signup',
     component:SignUpComponent,
-    title:'Angular Sign Up Dashboard | TailAdmin - Angular Admin Dashboard Template'
+    title:'NexusPro Workspace - Sign Up'
   },
   // error pages
   {
     path:'**',
     component:NotFoundComponent,
-    title:'Angular NotFound Dashboard | TailAdmin - Angular Admin Dashboard Template'
+    title:'NexusPro Workspace - Not Found'
   },
 ];
