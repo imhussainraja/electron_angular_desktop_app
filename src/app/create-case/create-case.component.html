@@ -1,0 +1,39 @@
+<div class="flex min-w-0 max-w-full flex-col overflow-x-hidden">
+  <app-patient-information></app-patient-information>
+
+  <section class="rounded-lg border-2 bg-white text-gray-900 shadow-sm">
+    <div class="border-b border-slate-300 bg-slate-100 px-1 pt-1">
+      <div class="flex flex-wrap items-end gap-1">
+        @for (tab of tabs; track tab.label) {
+          <button
+            type="button"
+            (click)="setActiveTab(tab.id)"
+            [disabled]="tab.id === 'disabled'"
+            class="h-8 rounded-t border border-b-0 px-3 text-sm"
+            [class.border-slate-300]="(tab.id === activeTab) || (tab.id === 'disabled')"
+            [class.bg-white]="tab.id === activeTab"
+            [class.font-semibold]="tab.id === activeTab"
+            [class.text-slate-900]="tab.id === activeTab"
+            [class.bg-slate-100]="tab.id !== activeTab"
+            [class.text-slate-700]="tab.id !== activeTab"
+            [class.cursor-pointer]="tab.id !== 'disabled'"
+            [class.cursor-not-allowed]="tab.id === 'disabled'"
+            [class.opacity-80]="tab.id === 'disabled'"
+          >
+            {{ tab.label }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="bg-slate-100 p-1">
+      @if (activeTab === 'test') {
+        <app-test-information></app-test-information>
+      } @else {
+        <app-comments-charges></app-comments-charges>
+      }
+    </div>
+  </section>
+
+  <app-payment-information></app-payment-information>
+</div>

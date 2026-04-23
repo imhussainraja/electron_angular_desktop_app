@@ -1,10 +1,44 @@
 import { Component } from '@angular/core';
-import { InformationFooterComponent } from '../patient-list/components/information-footer/information-footer.component';
+import { PatientInformationComponent } from './components/patient-information/patient-information.component';
+import { TestInformationComponent } from './components/test-information/test-information.component';
+import { PaymentInformationComponent } from './components/payment-information/payment-information.component';
+import { CommentsChargesComponent } from './components/comments-charges/comments-charges.component';
+
+type CreateCaseTabId = 'test' | 'comments';
+
+interface CreateCaseTabModel {
+  id: CreateCaseTabId | 'disabled';
+  label: string;
+}
 
 @Component({
   selector: 'app-create-case',
-  imports: [InformationFooterComponent],
+  imports: [
+    PatientInformationComponent,
+    TestInformationComponent,
+    PaymentInformationComponent,
+    CommentsChargesComponent,
+  ],
   templateUrl: './create-case.component.html',
   styleUrl: './create-case.component.css',
 })
-export class CreateCaseComponent {}
+export class CreateCaseComponent {
+  activeTab: CreateCaseTabId = 'test';
+
+  readonly tabs: CreateCaseTabModel[] = [
+    { id: 'test', label: 'Test' },
+    { id: 'comments', label: 'Comments/Other Charges' }
+    // { id: 'disabled', label: 'Clinical Findings' },
+    // { id: 'disabled', label: 'Payments' },
+    // { id: 'disabled', label: 'Corporate Information' },
+    // { id: 'disabled', label: 'Reference Coupons' },
+    // { id: 'disabled', label: 'EMR Prescription' },
+  ];
+
+  setActiveTab(tabId: CreateCaseTabModel['id']): void {
+    if (tabId === 'disabled') {
+      return;
+    }
+    this.activeTab = tabId;
+  }
+}

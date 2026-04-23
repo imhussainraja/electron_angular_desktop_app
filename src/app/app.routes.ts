@@ -19,6 +19,7 @@ import { SignInComponent } from './pages/auth-pages/sign-in/sign-in.component';
 import { SignUpComponent } from './pages/auth-pages/sign-up/sign-up.component';
 import { CalenderComponent } from './pages/calender/calender.component';
 import { PatientListComponent } from './patient-list/patient-list.component';
+import { CreateCaseComponent } from './create-case/create-case.component';
 
 export const routes: Routes = [
   {
@@ -34,7 +35,7 @@ export const routes: Routes = [
       },
       {
         path:'calendar',
-        component:CalenderComponent,
+        component:CreateCaseComponent,
         title:'Angular Calender | TailAdmin - Angular Admin Dashboard Template'
       },
       {

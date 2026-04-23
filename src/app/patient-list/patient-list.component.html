@@ -1,5 +1,9 @@
-<div class="flex min-w-0 max-w-full flex-col gap-2 overflow-x-hidden">
-  <app-search-criteria></app-search-criteria>
-  <app-case-list class="block min-w-0 max-w-full"></app-case-list>
-  <app-information-footer class="sticky bottom-0 z-20 block"></app-information-footer>
+<div class="relative flex h-[100dvh] min-h-[100dvh] min-w-0 max-w-full flex-col gap-2 overflow-hidden">
+  <app-search-criteria class="shrink-0"></app-search-criteria>
+  <app-case-list class="block min-h-0 min-w-0 max-w-full flex-1" (openCreateCaseDialog)="openCreateCaseDialog()"></app-case-list>
+  <app-information-footer class="sticky bottom-0 z-20 block shrink-0"></app-information-footer>
+
+  @if (createCaseDialogOpen) {
+    <app-create-case-dialog (closeDialog)="closeCreateCaseDialog()"></app-create-case-dialog>
+  }
 </div>

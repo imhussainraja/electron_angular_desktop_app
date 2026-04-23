@@ -1,48 +1,27 @@
-<section class="w-full min-w-0 max-w-full overflow-hidden rounded-lg border-2 bg-white text-gray-900 shadow-sm">
+<section class="relative w-full min-w-0 max-w-full overflow-hidden rounded-lg border-2 bg-white text-gray-900 shadow-sm">
   <div class="w-full min-w-0 max-w-full overflow-x-auto overflow-y-hidden">
     <table class="w-max min-w-[1320px] border-collapse text-sm">
       <thead class="bg-slate-600 text-white">
         <tr class="h-9">
-          <th class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-left font-semibold">
-            Patient #
-          </th>
-          <th class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-left font-semibold">
-            Patient Name
-          </th>
-          <th class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-left font-semibold">
-            Age/Sex
-          </th>
-          <th class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-left font-semibold">
-            Phone
-          </th>
-          <th class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-left font-semibold">
-            Card Number
-          </th>
-          <th class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-left font-semibold">
-            Case Number
-          </th>
-          <th class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-left font-semibold">
-            Case Reg. Date
-          </th>
-          <th class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-left font-semibold">
-            Family Card
-          </th>
-          <th class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-left font-semibold">
-            Address
-          </th>
-          <th class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-left font-semibold">
-            Case Reg. Location
-          </th>
-          <th class="whitespace-nowrap px-2 py-1 text-right font-semibold">
-            Total Amount
-          </th>
+          <th class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-left font-semibold">Patient #</th>
+          <th class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-left font-semibold">Patient Name</th>
+          <th class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-left font-semibold">Age/Sex</th>
+          <th class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-left font-semibold">Phone</th>
+          <th class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-left font-semibold">Card Number</th>
+          <th class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-left font-semibold">Case Number</th>
+          <th class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-left font-semibold">Case Reg. Date</th>
+          <th class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-left font-semibold">Family Card</th>
+          <th class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-left font-semibold">Address</th>
+          <th class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-left font-semibold">Case Reg. Location</th>
+          <th class="whitespace-nowrap px-2 py-1 text-right font-semibold">Total Amount</th>
         </tr>
       </thead>
 
       <tbody>
         @for (row of rows; track trackByCase($index, row)) {
           <tr
-            class="h-6 border-b border-slate-300 bg-emerald-100 hover:bg-emerald-300 cursor-pointer transition-colors duration-200"
+            class="h-6 cursor-pointer border-b border-slate-300 bg-emerald-100 transition-colors duration-200 hover:bg-emerald-300"
+            (click)="openContextMenu($event, row)"
           >
             <td class="whitespace-nowrap px-2 py-1 text-sm">{{ row.patientNo }}</td>
             <td class="max-w-[190px] truncate px-2 py-1 text-sm">{{ row.patientName }}</td>
@@ -77,3 +56,46 @@
     </table>
   </div>
 </section>
+
+@if (menuOpen) {
+  <div class="fixed inset-0 z-40" (click)="closeContextMenu()"></div>
+
+  <div
+    class="fixed z-50 min-w-[220px] rounded-md border border-slate-200 bg-white py-1 shadow-lg"
+    [style.left.px]="menuX"
+    [style.top.px]="menuY"
+    (click)="$event.stopPropagation()"
+  >
+    <button
+      type="button"
+      class="block w-full px-4 py-2 text-left text-sm hover:bg-slate-100"
+      (click)="newCase()"
+    >
+       New Case
+    </button>
+
+    <button
+      type="button"
+      class="block w-full px-4 py-2 text-left text-sm hover:bg-slate-100"
+      (click)="editCase()"
+    >
+      Edit Case
+    </button>
+
+    <button
+      type="button"
+      class="block w-full px-4 py-2 text-left text-sm hover:bg-slate-100"
+      (click)="printSlip()"
+    >
+      Print Slip
+    </button>
+
+    <button
+      type="button"
+      class="block w-full px-4 py-2 text-left text-sm text-red-600 hover:bg-red-50"
+      (click)="deleteCase()"
+    >
+      Delete
+    </button>
+  </div>
+}

@@ -1,1 +1,287 @@
-<p>patient-information works!</p>
+<section class="rounded-sm bg-white px-1 py-1 text-gray-900 shadow-sm">
+  <fieldset class="rounded bg-slate-100 p-2">
+    <legend class="px-1 text-sm font-semibold text-gray-700">Patient Information</legend>
+
+    <div class="space-y-1">
+      <div
+        class="grid gap-2 xl:items-center xl:[grid-template-columns:104px_minmax(150px,1fr)_104px_minmax(170px,1fr)_96px_minmax(170px,1fr)]"
+      >
+        <label for="patientNumber" class="text-sm whitespace-nowrap">Patient Number:</label>
+        <input
+          id="patientNumber"
+          name="patientNumber"
+          type="text"
+          [readonly]="true"
+          [(ngModel)]="patientInfo.patientNumber"
+          class="h-8 w-full rounded border border-slate-300 bg-slate-50 px-2 text-sm text-slate-700 outline-none"
+        />
+
+        <label for="registrationDate" class="text-sm whitespace-nowrap">Registration Date:</label>
+        <input
+          id="registrationDate"
+          name="registrationDate"
+          type="text"
+          [readonly]="true"
+          [(ngModel)]="patientInfo.registrationDate"
+          class="h-8 w-full rounded border border-slate-300 bg-slate-50 px-2 text-sm text-slate-700 outline-none"
+        />
+
+        <label for="medicalRecordNo" class="text-sm whitespace-nowrap">Medical Rec.:</label>
+        <input
+          id="medicalRecordNo"
+          name="medicalRecordNo"
+          type="text"
+          [(ngModel)]="patientInfo.medicalRecordNo"
+          (ngModelChange)="syncPatientInformation()"
+          class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+        />
+      </div>
+
+      <div
+        class="grid gap-2 xl:items-center xl:[grid-template-columns:104px_minmax(150px,1fr)_104px_minmax(170px,1fr)_96px_minmax(170px,1fr)]"
+      >
+        <label for="name" class="text-sm whitespace-nowrap">Name:</label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          [readonly]="true"
+          [(ngModel)]="patientInfo.name"
+          class="h-8 w-full rounded border border-slate-300 bg-slate-50 px-2 text-sm text-slate-700 outline-none"
+        />
+
+        <label for="dateOfBirth" class="text-sm whitespace-nowrap">Date of Birth:</label>
+        <input
+          id="dateOfBirth"
+          name="dateOfBirth"
+          type="date"
+          [(ngModel)]="patientInfo.dateOfBirth"
+          (ngModelChange)="syncPatientInformation()"
+          class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+        />
+
+        <label for="email" class="text-sm whitespace-nowrap">Email:</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          [(ngModel)]="patientInfo.email"
+          (ngModelChange)="syncPatientInformation()"
+          class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+        />
+      </div>
+
+      <div
+        class="grid gap-2 xl:items-center xl:[grid-template-columns:104px_minmax(150px,1fr)_104px_minmax(170px,1fr)_96px_minmax(170px,1fr)]"
+      >
+        <label for="phone" class="text-sm whitespace-nowrap">Phone:</label>
+        <input
+          id="phone"
+          name="phone"
+          type="text"
+          [readonly]="true"
+          [(ngModel)]="patientInfo.phone"
+          class="h-8 w-full rounded border border-slate-300 bg-slate-50 px-2 text-sm text-slate-700 outline-none"
+        />
+
+        <label for="ageSex" class="text-sm whitespace-nowrap">Age/Sex:</label>
+        <input
+          id="ageSex"
+          name="ageSex"
+          type="text"
+          [readonly]="true"
+          [(ngModel)]="patientInfo.ageSex"
+          class="h-8 w-full rounded border border-slate-300 bg-slate-50 px-2 text-sm text-slate-700 outline-none"
+        />
+
+        <label for="address" class="text-sm whitespace-nowrap">Address:</label>
+        <input
+          id="address"
+          name="address"
+          type="text"
+          [(ngModel)]="patientInfo.address"
+          (ngModelChange)="syncPatientInformation()"
+          class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+        />
+      </div>
+
+      <div class="h-px w-full bg-slate-300"></div>
+
+      <div class="grid gap-2 xl:grid-cols-2">
+        <div class="grid gap-2 xl:[grid-template-columns:104px_84px_minmax(100px,1fr)] xl:items-center">
+          <label for="caseIdCode" class="text-sm whitespace-nowrap">Case ID:</label>
+          <input
+            id="caseIdCode"
+            name="caseIdCode"
+            type="text"
+            [(ngModel)]="patientInfo.caseIdCode"
+            (ngModelChange)="syncPatientInformation()"
+            class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-right text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          />
+          <input
+            id="caseIdSuffix"
+            name="caseIdSuffix"
+            type="text"
+            [(ngModel)]="patientInfo.caseIdSuffix"
+            (ngModelChange)="syncPatientInformation()"
+            class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          />
+        </div>
+
+        <div class="grid gap-2 xl:[grid-template-columns:104px_minmax(160px,1fr)] xl:items-center">
+          <label for="caseDateTime" class="text-sm whitespace-nowrap">Date:</label>
+          <input
+            id="caseDateTime"
+            name="caseDateTime"
+            type="datetime-local"
+            [(ngModel)]="patientInfo.caseDateTime"
+            (ngModelChange)="syncPatientInformation()"
+            class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          />
+        </div>
+      </div>
+
+      <div class="grid gap-2 xl:grid-cols-2">
+        <div class="grid gap-2 xl:[grid-template-columns:104px_84px_minmax(140px,1fr)] xl:items-center">
+          <label for="regLocationCode" class="text-sm whitespace-nowrap">Reg. Location:</label>
+          <input
+            id="regLocationCode"
+            name="regLocationCode"
+            type="text"
+            [(ngModel)]="patientInfo.regLocationCode"
+            (ngModelChange)="syncPatientInformation()"
+            class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          />
+          <input
+            id="regLocationName"
+            name="regLocationName"
+            type="text"
+            [(ngModel)]="patientInfo.regLocationName"
+            (ngModelChange)="syncPatientInformation()"
+            class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          />
+        </div>
+
+        <div class="grid gap-2 xl:[grid-template-columns:104px_84px_minmax(140px,1fr)] xl:items-center">
+          <label for="destLocationCode" class="text-sm whitespace-nowrap">Dest.Location:</label>
+          <input
+            id="destLocationCode"
+            name="destLocationCode"
+            type="text"
+            [(ngModel)]="patientInfo.destLocationCode"
+            (ngModelChange)="syncPatientInformation()"
+            class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          />
+          <input
+            id="destLocationName"
+            name="destLocationName"
+            type="text"
+            [(ngModel)]="patientInfo.destLocationName"
+            (ngModelChange)="syncPatientInformation()"
+            class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          />
+        </div>
+      </div>
+
+      <div class="grid gap-2 xl:grid-cols-2">
+        <div class="grid gap-2 xl:[grid-template-columns:104px_84px_minmax(140px,1fr)] xl:items-center">
+          <label for="corporateCode" class="text-sm whitespace-nowrap">Corporate:</label>
+          <input
+            id="corporateCode"
+            name="corporateCode"
+            type="text"
+            [(ngModel)]="patientInfo.corporateCode"
+            (ngModelChange)="syncPatientInformation()"
+            class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          />
+          <input
+            id="corporateName"
+            name="corporateName"
+            type="text"
+            [(ngModel)]="patientInfo.corporateName"
+            (ngModelChange)="syncPatientInformation()"
+            class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          />
+        </div>
+
+        <div class="grid gap-2 xl:[grid-template-columns:104px_84px_minmax(140px,1fr)] xl:items-center">
+          <label for="doctorCode" class="text-sm whitespace-nowrap">Doctor:</label>
+          <input
+            id="doctorCode"
+            name="doctorCode"
+            type="text"
+            [(ngModel)]="patientInfo.doctorCode"
+            (ngModelChange)="syncPatientInformation()"
+            class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          />
+          <input
+            id="doctorName"
+            name="doctorName"
+            type="text"
+            [(ngModel)]="patientInfo.doctorName"
+            (ngModelChange)="syncPatientInformation()"
+            class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          />
+        </div>
+      </div>
+
+      <div class="grid gap-2 xl:grid-cols-2">
+        <div class="grid gap-2 xl:[grid-template-columns:104px_84px_minmax(140px,1fr)] xl:items-center">
+          <label for="corporate2ndCode" class="text-sm whitespace-nowrap">Corporate 2nd:</label>
+          <input
+            id="corporate2ndCode"
+            name="corporate2ndCode"
+            type="text"
+            [(ngModel)]="patientInfo.corporate2ndCode"
+            (ngModelChange)="syncPatientInformation()"
+            class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          />
+          <input
+            id="corporate2ndName"
+            name="corporate2ndName"
+            type="text"
+            [(ngModel)]="patientInfo.corporate2ndName"
+            (ngModelChange)="syncPatientInformation()"
+            class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          />
+        </div>
+
+        <div class="grid gap-2 xl:[grid-template-columns:104px_84px_minmax(140px,1fr)] xl:items-center">
+          <label for="doctor2ndCode" class="text-sm whitespace-nowrap">Doctor 2nd:</label>
+          <input
+            id="doctor2ndCode"
+            name="doctor2ndCode"
+            type="text"
+            [(ngModel)]="patientInfo.doctor2ndCode"
+            (ngModelChange)="syncPatientInformation()"
+            class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          />
+          <input
+            id="doctor2ndName"
+            name="doctor2ndName"
+            type="text"
+            [(ngModel)]="patientInfo.doctor2ndName"
+            (ngModelChange)="syncPatientInformation()"
+            class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          />
+        </div>
+      </div>
+
+      <div class="grid gap-2 xl:grid-cols-2">
+        <div></div>
+
+        <div class="grid gap-2 xl:[grid-template-columns:104px_minmax(240px,1fr)] xl:items-center">
+          <label for="comments" class="text-sm whitespace-nowrap">Comments:</label>
+          <input
+            id="comments"
+            name="comments"
+            type="text"
+            [(ngModel)]="patientInfo.comments"
+            (ngModelChange)="syncPatientInformation()"
+            class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          />
+        </div>
+      </div>
+    </div>
+  </fieldset>
+</section>

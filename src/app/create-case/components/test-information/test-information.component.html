@@ -1,1 +1,103 @@
-<p>test-information works!</p>
+<section class="rounded-sm bg-white text-gray-900 shadow-sm">
+  <div class="overflow-x-auto">
+    <div class="min-w-[980px] bg-slate-100 p-1">
+      <div class="grid gap-2 xl:[grid-template-columns:120px_minmax(280px,1fr)_130px_120px_220px_88px]">
+        <label for="testCode" class="text-sm font-semibold text-slate-700">Test Code</label>
+        <label for="testName" class="text-sm font-semibold text-slate-700">Test Name</label>
+        <label for="testDay" class="text-sm font-semibold text-slate-700">Test Day</label>
+        <label for="rate" class="text-sm font-semibold text-slate-700">Rate</label>
+        <label for="reportingDate" class="text-sm font-semibold text-slate-700">Reporting Date</label>
+        <span></span>
+      </div>
+
+      <div class="mt-1 grid gap-2 xl:[grid-template-columns:120px_minmax(280px,1fr)_130px_120px_220px_88px]">
+        <input
+          id="testCode"
+          name="testCode"
+          type="text"
+          [(ngModel)]="testInfo.testCode"
+          (ngModelChange)="syncTestInformation()"
+          class="h-8 w-full rounded border border-slate-400 bg-yellow-300 px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+        />
+
+        <input
+          id="testName"
+          name="testName"
+          type="text"
+          [(ngModel)]="testInfo.testName"
+          (ngModelChange)="syncTestInformation()"
+          class="h-8 w-full rounded border border-slate-400 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+        />
+
+        <input
+          id="testDay"
+          name="testDay"
+          type="text"
+          [(ngModel)]="testInfo.testDay"
+          (ngModelChange)="syncTestInformation()"
+          class="h-8 w-full rounded border border-slate-400 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+        />
+
+        <input
+          id="rate"
+          name="rate"
+          type="text"
+          [(ngModel)]="testInfo.rate"
+          (ngModelChange)="syncTestInformation()"
+          class="h-8 w-full rounded border border-slate-400 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+        />
+
+        <input
+          id="reportingDate"
+          name="reportingDate"
+          type="datetime-local"
+          [(ngModel)]="testInfo.reportingDate"
+          (ngModelChange)="syncTestInformation()"
+          class="h-8 w-full rounded border border-slate-400 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+        />
+
+        <button
+          type="button"
+          (click)="addTestRow()"
+          class="h-8 rounded border border-slate-400 bg-slate-100 px-3 text-sm font-medium text-slate-900 hover:bg-slate-200"
+        >
+          Add
+        </button>
+      </div>
+    </div>
+
+    <div class="min-w-[980px] border-t border-blue-light-700 bg-blue-light-50">
+      <div class="h-60 overflow-y-auto overflow-x-hidden border border-slate-400 bg-blue-light-50">
+        <table class="w-full border-collapse text-sm">
+          <thead class="sticky top-0 z-10 bg-slate-600 text-white">
+            <tr class="h-8">
+              <th class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-left font-semibold">Test Code</th>
+              <th class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-left font-semibold">Test Name</th>
+              <th class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-right font-semibold">Rate</th>
+              <th class="whitespace-nowrap px-2 py-1 text-left font-semibold">Reporting Date</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (row of testInfo.testRows; track trackByTestRow($index, row)) {
+              <tr class="h-7 border-b border-slate-500 bg-blue-light-200 text-slate-900 hover:bg-blue-light-300">
+                <td class="whitespace-nowrap border-r border-slate-500 px-2 py-1">{{ row.testCode }}</td>
+                <td class="whitespace-nowrap border-r border-slate-500 px-2 py-1">{{ row.testName }}</td>
+                <td class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-right">{{ row.rate.toFixed(2) }}</td>
+                <td class="whitespace-nowrap px-2 py-1">{{ formatReportingDate(row.reportingDate) }}</td>
+              </tr>
+            }
+
+            @if (testInfo.testRows.length === 0) {
+              <tr>
+                <td colspan="4" class="px-2 py-4 text-center text-sm text-slate-600">
+                  No tests added.
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
