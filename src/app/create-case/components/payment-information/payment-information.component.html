@@ -1,5 +1,5 @@
-<section class="rounded-sm bg-white text-gray-900 shadow-sm">
-  <div class="grid gap-3  bg-slate-100 p-3 xl:grid-cols-[1fr_1fr]">
+<section class="rounded-sm bg-white text-gray-900 shadow-sm dark:bg-gray-900 dark:text-gray-100">
+  <div class="grid gap-3 bg-slate-100 p-3 xl:grid-cols-[1fr_1fr] dark:bg-gray-900/60">
     <div class="space-y-0.5">
       <div class="grid gap-2 xl:grid-cols-[104px_200px] xl:items-center">
         <label for="paymentReportingDate" class="text-sm whitespace-nowrap">Reporting Date:</label>
@@ -8,7 +8,7 @@
           name="paymentReportingDate"
           type="datetime-local"
           [(ngModel)]="paymentInfo.reportingDate"
-          class="h-8 w-full rounded border border-slate-400 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          class="h-8 w-full rounded border border-slate-400 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
         />
       </div>
 
@@ -18,7 +18,7 @@
           id="paymentBy"
           name="paymentBy"
           [(ngModel)]="paymentInfo.paymentBy"
-          class="h-8 w-full rounded border border-slate-400 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          class="h-8 w-full rounded border border-slate-400 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
         >
           @for (option of paymentByOptions; track option) {
             <option [value]="option">{{ option }}</option>
@@ -26,22 +26,22 @@
         </select>
       </div>
 
-      <div class="pt-2 text-lg font-semibold text-slate-700">
+      <div class="pt-2 text-lg font-semibold text-slate-700 dark:text-gray-200">
         <span class="text-sm font-semibold">Total Tests:</span>
         <span class="ml-2">{{ paymentInfo.totalTests }}</span>
       </div>
 
-      <div class="grid w-fit grid-cols-3 gap-x-6 rounded border border-slate-300 bg-slate-100 px-3 py-2 text-sm">
+      <div class="grid w-fit grid-cols-3 gap-x-6 rounded border border-slate-300 bg-slate-100 px-3 py-2 text-sm dark:border-gray-700 dark:bg-gray-900/70">
         <div>
-          <div class="text-slate-700">Paid Amount:</div>
+          <div class="text-slate-700 dark:text-gray-300">Paid Amount:</div>
           <div class="font-semibold">{{ paymentInfo.paidAmount.toFixed(2) }}</div>
         </div>
         <div>
-          <div class="text-slate-700">Bank Paid:</div>
+          <div class="text-slate-700 dark:text-gray-300">Bank Paid:</div>
           <div class="font-semibold">{{ paymentInfo.bankPaidAmount.toFixed(2) }}</div>
         </div>
         <div>
-          <div class="text-slate-700">Due Received</div>
+          <div class="text-slate-700 dark:text-gray-300">Due Received</div>
           <div class="font-semibold">{{ paymentInfo.dueReceived.toFixed(2) }}</div>
         </div>
       </div>
@@ -56,10 +56,10 @@
           type="number"
           [(ngModel)]="paymentInfo.discount"
           (ngModelChange)="recalculatePaymentSummary()"
-          class="h-8 w-full rounded border border-slate-400 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          class="h-8 w-full rounded border border-slate-400 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
         />
-        <span class="text-sm font-semibold text-slate-700">Total Amount:</span>
-        <span class="text-right text-lg font-semibold text-slate-900">{{ paymentInfo.totalAmount.toFixed(2) }}</span>
+        <span class="text-sm font-semibold text-slate-700 dark:text-gray-300">Total Amount:</span>
+        <span class="text-right text-lg font-semibold text-slate-900 dark:text-gray-100">{{ paymentInfo.totalAmount.toFixed(2) }}</span>
       </div>
 
       <div class="grid gap-2 xl:grid-cols-[104px_160px_104px_auto] xl:items-center">
@@ -70,38 +70,38 @@
           type="number"
           [(ngModel)]="paymentInfo.lessAmount"
           (ngModelChange)="recalculatePaymentSummary()"
-          class="h-8 w-full rounded border border-slate-400 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          class="h-8 w-full rounded border border-slate-400 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
         />
-        <span class="text-sm font-semibold text-slate-700">Grand Total:</span>
-        <span class="text-right text-lg font-semibold text-slate-900">{{ paymentInfo.grandTotal.toFixed(2) }}</span>
+        <span class="text-sm font-semibold text-slate-700 dark:text-gray-300">Grand Total:</span>
+        <span class="text-right text-lg font-semibold text-slate-900 dark:text-gray-100">{{ paymentInfo.grandTotal.toFixed(2) }}</span>
       </div>
 
       <div class="grid gap-2 xl:grid-cols-[104px_160px_104px_auto] xl:items-center">
         <span></span>
         <span></span>
-        <label for="totalPaid" class="text-sm font-semibold whitespace-nowrap text-slate-700">Total Paid:</label>
+        <label for="totalPaid" class="text-sm font-semibold whitespace-nowrap text-slate-700 dark:text-gray-300">Total Paid:</label>
         <input
           id="totalPaid"
           name="totalPaid"
           type="number"
           [(ngModel)]="paymentInfo.totalPaid"
           (ngModelChange)="recalculatePaymentSummary()"
-          class="h-8 w-full rounded border border-slate-400 bg-white px-2 text-right text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          class="h-8 w-full rounded border border-slate-400 bg-white px-2 text-right text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
         />
       </div>
 
       <div class="grid gap-2 xl:grid-cols-[104px_160px_104px_auto] xl:items-center">
         <span></span>
         <span></span>
-        <span class="text-sm font-semibold text-slate-700">Balance:</span>
-        <span class="text-right text-lg font-semibold text-slate-900">{{ paymentInfo.balance.toFixed(2) }}</span>
+        <span class="text-sm font-semibold text-slate-700 dark:text-gray-300">Balance:</span>
+        <span class="text-right text-lg font-semibold text-slate-900 dark:text-gray-100">{{ paymentInfo.balance.toFixed(2) }}</span>
       </div>
     </div>
   </div>
 
-  <div class="flex items-center justify-end gap-3 border-t border-slate-300 bg-slate-100 px-3 py-1">
+  <div class="flex items-center justify-end gap-3 border-t border-slate-300 bg-slate-100 px-3 py-1 dark:border-gray-700 dark:bg-gray-900/60">
     @if (savedMessage !== '') {
-      <span class="text-sm font-medium text-success-700">{{ savedMessage }}</span>
+      <span class="text-sm font-medium text-success-700 dark:text-success-500">{{ savedMessage }}</span>
     }
     <button
       type="button"
@@ -112,3 +112,4 @@
     </button>
   </div>
 </section>
+

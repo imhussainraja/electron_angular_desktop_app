@@ -1,10 +1,10 @@
-<section class="rounded-sm bg-white text-gray-900 shadow-sm">
+<section class="rounded-sm bg-white text-gray-900 shadow-sm dark:bg-gray-900 dark:text-gray-100">
   <div class="overflow-x-auto">
-    <div class="min-w-[980px] bg-slate-100">
+    <div class="min-w-[980px] bg-slate-100 dark:bg-gray-900/60">
       <div class="grid gap-2 xl:[grid-template-columns:120px_minmax(280px,1fr)_120px_88px] p-1">
-        <label for="remarkCode" class="text-sm font-semibold text-slate-700">Remark Code</label>
-        <label for="remarks" class="text-sm font-semibold text-slate-700">Remarks</label>
-        <label for="rate" class="text-sm font-semibold text-slate-700">Rate</label>
+        <label for="remarkCode" class="text-sm font-semibold text-slate-700 dark:text-gray-300">Remark Code</label>
+        <label for="remarks" class="text-sm font-semibold text-slate-700 dark:text-gray-300">Remarks</label>
+        <label for="rate" class="text-sm font-semibold text-slate-700 dark:text-gray-300">Rate</label>
         <span></span>
       </div>
 
@@ -14,21 +14,21 @@
           name="remarkCode"
           type="text"
           [(ngModel)]="remarkCode"
-          class="h-8 w-full rounded border border-slate-400 bg-yellow-300 px-2 text-sm font-semibold text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          class="h-8 w-full rounded border border-slate-400 bg-yellow-300 px-2 text-sm font-semibold text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
         />
         <input
           id="remarks"
           name="remarks"
           type="text"
           [(ngModel)]="remarks"
-          class="h-8 w-full rounded border border-slate-400 bg-white px-2 text-sm font-semibold text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          class="h-8 w-full rounded border border-slate-400 bg-white px-2 text-sm font-semibold text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
         />
         <input
           id="rate"
           name="rate"
           type="text"
           [(ngModel)]="rate"
-          class="h-8 w-full rounded border border-slate-400 bg-white px-2 text-sm text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          class="h-8 w-full rounded border border-slate-400 bg-white px-2 text-sm text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
         />
 
         <button
@@ -40,21 +40,21 @@
         </button>
       </div>
 
-      <div class="mt-1 border-t border-blue-light-700 bg-blue-light-50">
-        <div class="h-60 overflow-y-auto overflow-x-hidden border border-slate-400 bg-blue-light-50">
+      <div class="mt-1 border-t border-blue-light-700 bg-blue-light-50 dark:border-gray-700 dark:bg-gray-900/50">
+        <div class="h-60 overflow-y-auto overflow-x-hidden border border-slate-400 bg-blue-light-50 dark:border-gray-700 dark:bg-gray-900/50">
           <table class="w-full border-collapse text-sm">
             <thead class="sticky top-0 z-10 border-b border-slate-700 bg-slate-600 text-white dark:border-brand-800 dark:bg-brand-500/15 dark:text-brand-300">
               <tr class="h-8">
-                <th class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-left font-semibold">Remark Code</th>
-                <th class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-left font-semibold">Remarks</th>
+                <th class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-left font-semibold dark:border-brand-800">Remark Code</th>
+                <th class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-left font-semibold dark:border-brand-800">Remarks</th>
                 <th class="whitespace-nowrap px-2 py-1 text-right font-semibold">Rate</th>
               </tr>
             </thead>
             <tbody>
               @for (row of rows; track trackByRow($index, row)) {
-                <tr class="h-7 border-b border-slate-500 bg-blue-light-200 text-slate-900 hover:bg-blue-light-300">
-                  <td class="whitespace-nowrap border-r border-slate-500 px-2 py-1">{{ row.remarkCode }}</td>
-                  <td class="whitespace-nowrap border-r border-slate-500 px-2 py-1">{{ row.remarks }}</td>
+                <tr class="h-7 border-b border-slate-500 bg-blue-light-200 text-slate-900 hover:bg-blue-light-300 dark:border-gray-700 dark:bg-gray-800/70 dark:text-gray-100 dark:hover:bg-gray-700/70">
+                  <td class="whitespace-nowrap border-r border-slate-500 px-2 py-1 dark:border-gray-700">{{ row.remarkCode }}</td>
+                  <td class="whitespace-nowrap border-r border-slate-500 px-2 py-1 dark:border-gray-700">{{ row.remarks }}</td>
                   <td class="whitespace-nowrap px-2 py-1 text-right">{{ row.rate.toFixed(2) }}</td>
                 </tr>
               }

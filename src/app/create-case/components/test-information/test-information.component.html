@@ -1,12 +1,12 @@
-<section class="rounded-sm bg-white text-gray-900 shadow-sm">
+<section class="rounded-sm bg-white text-gray-900 shadow-sm dark:bg-gray-900 dark:text-gray-100">
   <div class="overflow-x-auto">
-    <div class="min-w-[980px] bg-slate-100 p-1">
+    <div class="min-w-[980px] bg-slate-100 p-1 dark:bg-gray-900/60">
       <div class="grid gap-2 xl:[grid-template-columns:120px_minmax(280px,1fr)_130px_120px_220px_88px]">
-        <label for="testCode" class="text-sm font-semibold text-slate-700">Test Code</label>
-        <label for="testName" class="text-sm font-semibold text-slate-700">Test Name</label>
-        <label for="testDay" class="text-sm font-semibold text-slate-700">Test Day</label>
-        <label for="rate" class="text-sm font-semibold text-slate-700">Rate</label>
-        <label for="reportingDate" class="text-sm font-semibold text-slate-700">Reporting Date</label>
+        <label for="testCode" class="text-sm font-semibold text-slate-700 dark:text-gray-300">Test Code</label>
+        <label for="testName" class="text-sm font-semibold text-slate-700 dark:text-gray-300">Test Name</label>
+        <label for="testDay" class="text-sm font-semibold text-slate-700 dark:text-gray-300">Test Day</label>
+        <label for="rate" class="text-sm font-semibold text-slate-700 dark:text-gray-300">Rate</label>
+        <label for="reportingDate" class="text-sm font-semibold text-slate-700 dark:text-gray-300">Reporting Date</label>
         <span></span>
       </div>
 
@@ -17,7 +17,7 @@
           type="text"
           [(ngModel)]="testInfo.testCode"
           (ngModelChange)="syncTestInformation()"
-          class="h-8 w-full rounded border border-slate-400 bg-yellow-300 px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          class="h-8 w-full rounded border border-slate-400 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
         />
 
         <input
@@ -26,7 +26,7 @@
           type="text"
           [(ngModel)]="testInfo.testName"
           (ngModelChange)="syncTestInformation()"
-          class="h-8 w-full rounded border border-slate-400 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          class="h-8 w-full rounded border border-slate-400 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
         />
 
         <input
@@ -35,7 +35,7 @@
           type="text"
           [(ngModel)]="testInfo.testDay"
           (ngModelChange)="syncTestInformation()"
-          class="h-8 w-full rounded border border-slate-400 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          class="h-8 w-full rounded border border-slate-400 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
         />
 
         <input
@@ -44,7 +44,7 @@
           type="text"
           [(ngModel)]="testInfo.rate"
           (ngModelChange)="syncTestInformation()"
-          class="h-8 w-full rounded border border-slate-400 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          class="h-8 w-full rounded border border-slate-400 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
         />
 
         <input
@@ -53,7 +53,7 @@
           type="datetime-local"
           [(ngModel)]="testInfo.reportingDate"
           (ngModelChange)="syncTestInformation()"
-          class="h-8 w-full rounded border border-slate-400 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          class="h-8 w-full rounded border border-slate-400 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
         />
 
         <button
@@ -66,31 +66,31 @@
       </div>
     </div>
 
-    <div class="min-w-[980px] border-t border-blue-light-700 bg-blue-light-50">
-      <div class="h-60 overflow-y-auto overflow-x-hidden border border-slate-400 bg-blue-light-50">
+    <div class="min-w-[980px] border-t border-blue-light-700 bg-blue-light-50 dark:border-gray-700 dark:bg-gray-900/50">
+      <div class="h-60 overflow-y-auto overflow-x-hidden border border-slate-400 bg-blue-light-50 dark:border-gray-700 dark:bg-gray-900/50">
         <table class="w-full border-collapse text-sm">
           <thead class="sticky top-0 z-10 border-b border-slate-700 bg-slate-600 text-white dark:border-brand-800 dark:bg-brand-500/15 dark:text-brand-300">
             <tr class="h-8">
-              <th class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-left font-semibold">Test Code</th>
-              <th class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-left font-semibold">Test Name</th>
-              <th class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-right font-semibold">Rate</th>
+              <th class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-left font-semibold dark:border-brand-800">Test Code</th>
+              <th class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-left font-semibold dark:border-brand-800">Test Name</th>
+              <th class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-right font-semibold dark:border-brand-800">Rate</th>
               <th class="whitespace-nowrap px-2 py-1 text-left font-semibold">Reporting Date</th>
             </tr>
           </thead>
 
           <tbody>
             @for (row of testInfo.testRows; track trackByTestRow($index, row)) {
-              <tr class="h-7 border-b border-slate-500 bg-blue-light-200 text-slate-900 hover:bg-blue-light-300">
-                <td class="whitespace-nowrap border-r border-slate-500 px-2 py-1">{{ row.testCode }}</td>
-                <td class="whitespace-nowrap border-r border-slate-500 px-2 py-1">{{ row.testName }}</td>
-                <td class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-right">{{ row.rate.toFixed(2) }}</td>
+              <tr class="h-7 border-b border-slate-500 bg-blue-light-200 text-slate-900 hover:bg-blue-light-300 dark:border-gray-700 dark:bg-gray-800/70 dark:text-gray-100 dark:hover:bg-gray-700/70">
+                <td class="whitespace-nowrap border-r border-slate-500 px-2 py-1 dark:border-gray-700">{{ row.testCode }}</td>
+                <td class="whitespace-nowrap border-r border-slate-500 px-2 py-1 dark:border-gray-700">{{ row.testName }}</td>
+                <td class="whitespace-nowrap border-r border-slate-500 px-2 py-1 text-right dark:border-gray-700">{{ row.rate.toFixed(2) }}</td>
                 <td class="whitespace-nowrap px-2 py-1">{{ formatReportingDate(row.reportingDate) }}</td>
               </tr>
             }
 
             @if (testInfo.testRows.length === 0) {
               <tr>
-                <td colspan="4" class="px-2 py-4 text-center text-sm text-slate-600">
+                <td colspan="4" class="px-2 py-4 text-center text-sm text-slate-600 dark:text-gray-400">
                   No tests added.
                 </td>
               </tr>
