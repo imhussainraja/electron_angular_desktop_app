@@ -12,10 +12,7 @@
     "electron:compile": "tsc -b electron/tsconfig.json",
     "electron:dev": "concurrently -k -n ANGULAR,TS,ELECTRON -c cyan,magenta,green \"ng serve --port 4200\" \"tsc -b electron/tsconfig.json -w\" \"wait-on http://localhost:4200 dist-electron/main.js && cross-env ELECTRON_RENDERER_URL=http://localhost:4200 nodemon --watch dist-electron --exec electron dist-electron/main.js\"",
     "electron:start": "npm run build && npm run electron:compile && electron dist-electron/main.js",
-    "pack": "npm run build:app && electron-builder --dir --publish never",
-    "dist": "npm run build:app && electron-builder --win portable --x64 --publish never",
-    "dist:exe": "npm run build:app && electron-builder --win portable --x64 --publish never",
-    "watch": "ng build --watch --configuration development",
+    "dist": "npm run build:app && electron-builder",
     "test": "ng test"
   },
   "build": {
