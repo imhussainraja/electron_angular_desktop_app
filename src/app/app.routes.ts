@@ -35,7 +35,7 @@ export const routes: Routes = [
           tabLabel: 'Patient List',
         },
         title:
-          'NexusPro Workspace',
+          'Nexus Pro Workspace',
       },
       {
         path:'calendar',
@@ -44,7 +44,7 @@ export const routes: Routes = [
           reuse: true,
           tabLabel: 'Create Case',
         },
-        title:'NexusPro Workspace - Create Case',
+        title:'Nexus Pro Workspace - Create Case',
       },
       {
         path:'profile',
@@ -53,7 +53,7 @@ export const routes: Routes = [
           reuse: true,
           tabLabel: 'Profile',
         },
-        title:'NexusPro Workspace - Profile',
+        title:'Nexus Pro Workspace - Profile',
       },
       {
         path:'form-elements',
@@ -62,7 +62,7 @@ export const routes: Routes = [
           reuse: true,
           tabLabel: 'Form Elements',
         },
-        title:'NexusPro Workspace - Form Elements'
+        title:'Nexus Pro Workspace - Form Elements'
       },
       {
         path:'basic-tables',
@@ -71,7 +71,7 @@ export const routes: Routes = [
           reuse: true,
           tabLabel: 'Basic Tables',
         },
-        title:'NexusPro Workspace - Basic Tables'
+        title:'Nexus Pro Workspace - Basic Tables'
       },
       {
         path:'blank',
@@ -79,7 +79,7 @@ export const routes: Routes = [
         data: {
           tabManaged: false,
         },
-        title:'NexusPro Workspace'
+        title:'Nexus Pro Workspace'
       },
       // support tickets
       {
@@ -89,7 +89,7 @@ export const routes: Routes = [
           reuse: true,
           tabLabel: 'Invoice',
         },
-        title:'NexusPro Workspace - Invoice'
+        title:'Nexus Pro Workspace - Invoice'
       },
       {
         path:'line-chart',
@@ -98,7 +98,7 @@ export const routes: Routes = [
           reuse: true,
           tabLabel: 'Line Chart',
         },
-        title:'NexusPro Workspace - Line Chart'
+        title:'Nexus Pro Workspace - Line Chart'
       },
       {
         path:'bar-chart',
@@ -107,7 +107,7 @@ export const routes: Routes = [
           reuse: true,
           tabLabel: 'Bar Chart',
         },
-        title:'NexusPro Workspace - Bar Chart'
+        title:'Nexus Pro Workspace - Bar Chart'
       },
       {
         path:'alerts',
@@ -116,7 +116,7 @@ export const routes: Routes = [
           reuse: true,
           tabLabel: 'Alerts',
         },
-        title:'NexusPro Workspace - Alerts'
+        title:'Nexus Pro Workspace - Alerts'
       },
       {
         path:'avatars',
@@ -125,7 +125,7 @@ export const routes: Routes = [
           reuse: true,
           tabLabel: 'Avatars',
         },
-        title:'NexusPro Workspace - Avatars'
+        title:'Nexus Pro Workspace - Avatars'
       },
       {
         path:'badge',
@@ -134,7 +134,7 @@ export const routes: Routes = [
           reuse: true,
           tabLabel: 'Badge',
         },
-        title:'NexusPro Workspace - Badge'
+        title:'Nexus Pro Workspace - Badge'
       },
       {
         path:'buttons',
@@ -143,7 +143,7 @@ export const routes: Routes = [
           reuse: true,
           tabLabel: 'Buttons',
         },
-        title:'NexusPro Workspace - Buttons'
+        title:'Nexus Pro Workspace - Buttons'
       },
       {
         path:'images',
@@ -152,7 +152,7 @@ export const routes: Routes = [
           reuse: true,
           tabLabel: 'Images',
         },
-        title:'NexusPro Workspace - Images'
+        title:'Nexus Pro Workspace - Images'
       },
       {
         path:'videos',
@@ -161,7 +161,7 @@ export const routes: Routes = [
           reuse: true,
           tabLabel: 'Videos',
         },
-        title:'NexusPro Workspace - Videos'
+        title:'Nexus Pro Workspace - Videos'
       },
     ]
   },
@@ -169,17 +169,17 @@ export const routes: Routes = [
   {
     path:'signin',
     component:SignInComponent,
-    title:'NexusPro Workspace - Sign In'
+    title:'Nexus Pro Workspace - Sign In'
   },
   {
     path:'signup',
     component:SignUpComponent,
-    title:'NexusPro Workspace - Sign Up'
+    title:'Nexus Pro Workspace - Sign Up'
   },
   // error pages
   {
     path:'**',
     component:NotFoundComponent,
-    title:'NexusPro Workspace - Not Found'
+    title:'Nexus Pro Workspace - Not Found'
   },
 ];

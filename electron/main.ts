@@ -4,7 +4,7 @@ import * as path from "path";
 let mainWindow: BrowserWindow | null = null;
 
 const ANGULAR_DEV_SERVER_URL = "http://localhost:4200";
-const ANGULAR_DIST_DIR = path.join(__dirname, "..", "dist", "ng-tailadmin");
+const ANGULAR_DIST_DIR = path.join(__dirname, "..", "dist", "nexus-pro");
 const ANGULAR_INDEX_HTML = path.join(ANGULAR_DIST_DIR, "index.html");
 const RENDERER_URL =
   process.env.ELECTRON_RENDERER_URL ??
@@ -14,7 +14,7 @@ const RENDERER_URL =
 function createWindow() {
   mainWindow = new BrowserWindow({
     show: false,
-    title: "NEXUS-PRO",
+    title: "Nexus Pro",
     width: 1280,
     height: 800,
     autoHideMenuBar: true,
