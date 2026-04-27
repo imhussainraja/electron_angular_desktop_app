@@ -2,6 +2,7 @@ export interface PatientSearchCriteriaModel {
   patientNo: string;
   phone: string;
   sex: string;
+  bloodGroup: string;
   mrNo: string;
   patientName: string;
   idNo: string;
@@ -64,6 +65,7 @@ export function createDefaultPatientSearchCriteriaModel(): PatientSearchCriteria
     patientNo: '',
     phone: '',
     sex: 'All',
+    bloodGroup: 'All',
     mrNo: '',
     patientName: '',
     idNo: '',
