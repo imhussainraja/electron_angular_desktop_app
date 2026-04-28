@@ -60,7 +60,6 @@ export function createDefaultPatientSearchCriteriaModel(): PatientSearchCriteria
     0,
   );
   const fromDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 2);
-
   return {
     patientNo: '',
     phone: '',
@@ -90,3 +89,30 @@ export function createDefaultPatientSearchCriteriaModel(): PatientSearchCriteria
     userId: '',
   };
 }
+  export interface CaseApiRow {
+  caseID: number;
+  patientID: number;
+  patientNumber: string;
+  patientName: string | null;
+  ageSex: string | null;
+  bloodGroup: string | null;
+  mobile: string;
+  caseNumber: string | null;
+  registrationDate: string;
+  centerName: string;
+  tests: TestApiRow[];
+}
+export interface TestApiRow {
+  caseID: number;
+  caseDetailID: number;
+  testCode: string | null;
+  testName: string;
+  status: string;
+  comments: string | null;
+  testStatus: number;
+  templateId: number;
+  conductedAt: number;
+  isPrinted: boolean;
+}
+
+

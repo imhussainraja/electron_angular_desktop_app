@@ -1,0 +1,171 @@
+<section
+  class="relative w-full min-w-0 max-w-full overflow-hidden border-slate-300 bg-white text-gray-900 shadow-sm dark:border-gray-800 dark:bg-gray-900 dark:text-gray-100"
+>
+  <div class="w-full min-w-0 max-w-full overflow-x-auto overflow-y-hidden">
+    <table
+      class="w-max border-collapse text-sm"
+      [style.min-width]="minWidth"
+    >
+      <thead class="bg-slate-600 text-white dark:border-brand-800 dark:bg-brand-500/15 dark:text-brand-300">
+        <tr class="h-9">
+          @for (column of displayColumns; track trackColumn($index, column)) {
+            <th [class]="getHeaderClass(column)">
+              {{ column.header }}
+            </th>
+          }
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (node of rows; track trackNode($index, node)) {
+          <!-- Parent Row -->
+          <tr
+            class="h-7 cursor-pointer border-b border-slate-300 bg-emerald-100 transition-colors duration-200 hover:bg-emerald-300 dark:border-gray-700 dark:bg-emerald-950/35 dark:text-gray-100 dark:hover:bg-emerald-900/45"
+            (click)="onParentClick($event, node)"
+            (contextmenu)="onParentRightClick($event, node)"
+          >
+            @for (column of displayColumns; track trackColumn($index, column); let colIndex = $index) {
+              <td [class]="getCellClass(column)">
+                @if (colIndex === 0) {
+                  <div class="flex min-w-0 items-center gap-2">
+                    @if (hasChildren(node)) {
+                      <button
+                        type="button"
+                        class="inline-flex size-5 shrink-0 items-center justify-center rounded border border-slate-400 bg-white text-xs hover:bg-slate-100 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700"
+                        (click)="toggleNode($event, node)"
+                      >
+                        {{ isExpanded(node) ? '-' : '+' }}
+                      </button>
+                    } @else {
+                      <span class="inline-block size-5 shrink-0"></span>
+                    }
+
+                    @if (column.type === 'checkbox') {
+                      <input
+                        type="checkbox"
+                        class="pointer-events-none size-4 rounded border border-slate-400 bg-white dark:border-gray-700 dark:bg-gray-900"
+                        [checked]="isChecked(getValue(node.parent, column.key))"
+                      />
+                    } @else {
+                      <span
+                        class="block min-w-0 truncate"
+                        [title]="getTooltipValue(getValue(node.parent, column.key), column)"
+                      >
+                        {{ formatValue(getValue(node.parent, column.key), column) }}
+                      </span>
+                    }
+                  </div>
+                } @else {
+                  @if (column.type === 'checkbox') {
+                    <input
+                      type="checkbox"
+                      class="pointer-events-none size-4 rounded border border-slate-400 bg-white dark:border-gray-700 dark:bg-gray-900"
+                      [checked]="isChecked(getValue(node.parent, column.key))"
+                    />
+                  } @else {
+                    <span
+                      class="block min-w-0 truncate"
+                      [title]="getTooltipValue(getValue(node.parent, column.key), column)"
+                    >
+                      {{ formatValue(getValue(node.parent, column.key), column) }}
+                    </span>
+                  }
+                }
+              </td>
+            }
+          </tr>
+
+          <!-- Child Rows -->
+          @if (isExpanded(node)) {
+            @for (child of node.children || []; track trackChild($index, child)) {
+              <tr
+                class="h-7 cursor-pointer border-b border-slate-200 bg-white transition-colors duration-200 hover:bg-slate-100 dark:border-gray-800 dark:bg-gray-950 dark:hover:bg-gray-800"
+                (click)="onChildClick($event, node, child)"
+                (contextmenu)="onChildRightClick($event, node, child)"
+              >
+                @for (column of displayColumns; track trackColumn($index, column); let colIndex = $index) {
+                  <td [class]="getCellClass(column)">
+                    @if (colIndex === 0) {
+                      <div class="flex min-w-0 items-center gap-2 pl-7">
+                        <span class="shrink-0 text-slate-400">↳</span>
+
+                        @if (column.type === 'checkbox') {
+                          <input
+                            type="checkbox"
+                            class="pointer-events-none size-4 rounded border border-slate-400 bg-white dark:border-gray-700 dark:bg-gray-900"
+                            [checked]="isChecked(getValue(child, column.key))"
+                          />
+                        } @else {
+                          <span
+                            class="block min-w-0 truncate"
+                            [title]="getTooltipValue(getValue(child, column.key), column)"
+                          >
+                            {{ formatValue(getValue(child, column.key), column) }}
+                          </span>
+                        }
+                      </div>
+                    } @else {
+                      @if (column.type === 'checkbox') {
+                        <input
+                          type="checkbox"
+                          class="pointer-events-none size-4 rounded border border-slate-400 bg-white dark:border-gray-700 dark:bg-gray-900"
+                          [checked]="isChecked(getValue(child, column.key))"
+                        />
+                      } @else {
+                        <span
+                          class="block min-w-0 truncate"
+                          [title]="getTooltipValue(getValue(child, column.key), column)"
+                        >
+                          {{ formatValue(getValue(child, column.key), column) }}
+                        </span>
+                      }
+                    }
+                  </td>
+                }
+              </tr>
+            }
+          }
+        }
+
+        @if (rows.length === 0) {
+          <tr>
+            <td
+              [attr.colspan]="displayColumns.length || 1"
+              class="px-2 py-4 text-center text-sm text-slate-600 dark:text-gray-400"
+            >
+              {{ emptyText }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+@if (menuOpen) {
+  <div
+    class="fixed inset-0 z-40"
+    (click)="closeContextMenu()"
+  ></div>
+
+  <div
+    class="fixed z-50 min-w-[220px] rounded-md border border-slate-200 bg-white py-1 text-gray-900 shadow-lg dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100"
+    [style.left.px]="menuX"
+    [style.top.px]="menuY"
+    (click)="$event.stopPropagation()"
+  >
+    @for (action of getVisibleActions(); track trackAction($index, action)) {
+      <button
+        type="button"
+        class="block w-full px-4 py-2 text-left text-sm hover:bg-slate-100 dark:text-gray-200 dark:hover:bg-gray-700"
+        [class.text-red-600]="action.danger"
+        [class.dark:text-red-400]="action.danger"
+        [class.hover:bg-red-50]="action.danger"
+        [class.dark:hover:bg-red-500/10]="action.danger"
+        (click)="onActionClick(action)"
+      >
+        {{ action.label }}
+      </button>
+    }
+  </div>
+}
