@@ -61,7 +61,8 @@ export class TreeTableComponent implements OnChanges {
 
   @Output() childClicked = new EventEmitter<Record<string, any>>();
 
-  displayColumns: GenericTableColumn[] = [];
+  parentDisplayColumns: GenericTableColumn[] = [];
+  childDisplayColumns: GenericTableColumn[] = [];
 
   expandedIds = new Set<string | number>();
 
@@ -88,22 +89,26 @@ export class TreeTableComponent implements OnChanges {
 
   private prepareColumns(): void {
     if (this.autoGenerateColumns) {
-      this.displayColumns = this.generateColumns();
+      this.parentDisplayColumns = this.generateColumns('parent');
+      this.childDisplayColumns = this.generateColumns('child');
     } else {
-      this.displayColumns = this.columns || [];
+      this.parentDisplayColumns = this.columns || [];
+      this.childDisplayColumns = this.columns || [];
     }
   }
 
-  private generateColumns(): GenericTableColumn[] {
+  private generateColumns(target: 'parent' | 'child'): GenericTableColumn[] {
     const keys = new Set<string>();
 
     for (const row of this.rows || []) {
-      if (row.parent) {
+      if (target === 'parent' && row.parent) {
         Object.keys(row.parent).forEach((key) => keys.add(key));
       }
 
-      for (const child of row.children || []) {
-        Object.keys(child).forEach((key) => keys.add(key));
+      if (target === 'child') {
+        for (const child of row.children || []) {
+          Object.keys(child).forEach((key) => keys.add(key));
+        }
       }
     }
 
@@ -430,6 +435,10 @@ export class TreeTableComponent implements OnChanges {
 
   trackColumn(index: number, column: GenericTableColumn): string {
     return column.key ?? String(index);
+  }
+
+  getParentColspan(): number {
+    return this.parentDisplayColumns.length || 1;
   }
 
   trackAction(index: number, action: TreeTableAction): string {

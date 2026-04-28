@@ -20,10 +20,10 @@ function createWindow() {
   mainWindow = new BrowserWindow({
     show: false,
     title: "Nexus Pro",
-    width: 1280,
-    height: 800,
+    width: 1440,
+    height: 900,
     autoHideMenuBar: true,
-    fullscreen: true,
+    fullscreen: false,
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
       contextIsolation: true,
