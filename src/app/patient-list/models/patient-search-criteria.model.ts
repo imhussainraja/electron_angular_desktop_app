@@ -40,7 +40,7 @@ export function createDefaultPatientSearchCriteriaModel(): PatientSearchCriteria
     filterByDate: false,
     caseNumber: '',
     bankCases: false,
-    caseRegLocation: 0,
+    caseRegLocation: 1001,
     consultantID: 0,
     referenceID: 0,
     caseRegFromDate: '2025-04-24T11:08:57.362Z',
