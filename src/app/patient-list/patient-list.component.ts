@@ -5,6 +5,7 @@ import { CaselistComponent } from "./components/case-list/case-list.component";
 import { CreateCaseDialogComponent } from "./components/create-case-dialog/create-case-dialog.component";
 import { TreeTableComponent } from '../shared/components/tree-table/tree-table.component';
 import {
+  GenericColumnType,
   GenericTreeTableNode,
   TreeTableAction,
   TreeTableActionEvent,
@@ -24,6 +25,21 @@ export class PatientListComponent {
   tableRows: GenericTreeTableNode[] = [];
   hiddenColumns: string[] = [];
   createCaseDialogOpen = false;
+  columnLabels: Record<string, string> = {
+    patientNumber: 'Patient #',
+    patientName: 'Patient Name',
+    ageSex: 'Age/Sex',
+    mobile: 'Mobile',
+    caseNumber: 'Case #',
+    registrationDate: 'Reg. Date',
+    centerName: 'Center',
+    totalTests: 'Total Tests',
+    testCode: 'Test Code',
+    testName: 'Test Name',
+    status: 'Status',
+    comments: 'Comments',
+    isPrinted: 'Printed',
+  };
   actions: TreeTableAction[] = [
     {
       id: 'newCase',
@@ -58,6 +74,26 @@ export class PatientListComponent {
     },
   ];
 
+  columnOrder: string[] = [
+    'patientNumber',
+    'patientName',
+    'ageSex',
+    'mobile',
+    'caseNumber',
+    'registrationDate',
+    'centerName',
+    'totalTests',
+    'testCode',
+    'testName',
+    'status',
+    'comments',
+    'isPrinted',
+  ];
+
+  columnTypes: Record<string, GenericColumnType> = {
+    registrationDate: 'date',
+    isPrinted: 'checkbox',
+  };
   constructor() {
     const apiResponse: CaseApiRow[] = [
       {

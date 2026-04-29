@@ -1,16 +1,25 @@
-<div class="relative flex h-[100dvh] min-h-[100dvh] min-w-0 max-w-full flex-col overflow-hidden">
-  <app-search-criteria class="shrink-0"></app-search-criteria>
-  <app-tree-table
-    [rows]="tableRows"
-    [actions]="actions"
-    [autoGenerateColumns]="true"
-    [hiddenColumns]="hiddenColumns"
-    emptyText="No patient cases found for current search criteria."
-    minWidth="1320px"
-    menuTrigger="click"
-    (actionSelected)="onTableAction($event)"
-  ></app-tree-table>
-  <app-information-footer class="sticky bottom-0 z-20 block shrink-0"></app-information-footer>
+<div class="relative grid h-full min-h-0 min-w-0 max-w-full grid-rows-[auto_minmax(0,1fr)_var(--patient-footer-height)] overflow-hidden">
+  <div class="relative z-[70] min-h-0 overflow-visible">
+    <app-search-criteria class="block h-full"></app-search-criteria>
+  </div>
+
+  <div class="min-h-0 overflow-hidden">
+    <app-tree-table
+      class="block h-full"
+      [rows]="tableRows"
+      [actions]="actions"
+      [autoGenerateColumns]="true"
+      [hiddenColumns]="hiddenColumns"
+      emptyText="No patient cases found for current search criteria."
+      minWidth="1320px"
+      menuTrigger="click"
+      (actionSelected)="onTableAction($event)"
+    ></app-tree-table>
+  </div>
+
+  <div class="min-h-0 overflow-hidden">
+    <app-information-footer class="block h-full"></app-information-footer>
+  </div>
 
   @if (createCaseDialogOpen) {
     <app-create-case-dialog (closeDialog)="closeCreateCaseDialog()"></app-create-case-dialog>

@@ -1,20 +1,26 @@
-<div class="min-h-screen w-full overflow-x-hidden xl:flex">
+<div class="app-shell h-[100dvh] w-full overflow-hidden xl:flex">
   <div class="shrink-0">
     <app-sidebar></app-sidebar>
     <app-backdrop></app-backdrop>
   </div>
 
   <div
-    class="min-w-0 flex-1 overflow-x-hidden transition-all duration-300 ease-in-out"
+    class="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden transition-all duration-300 ease-in-out"
     [ngClass]="{
       'xl:ml-[290px]': (isExpanded$ | async) || (isHovered$ | async),
       'xl:ml-[90px]': !(isExpanded$ | async) && !(isHovered$ | async),
       'ml-0': (isMobileOpen$ | async)
     }"
   >
-    <div class="mx-auto w-full min-w-0 max-w-[var(--breakpoint-2xl)] overflow-x-hidden">
-      <app-header></app-header>
-      <router-outlet></router-outlet>
+    <div class="mx-auto flex h-full min-h-0 w-full min-w-0 max-w-[var(--breakpoint-2xl)] flex-col overflow-hidden">
+      <div class="app-shell-header min-h-0 shrink-0 overflow-hidden">
+        <app-header></app-header>
+      </div>
+      <div class="app-shell-route min-h-0 flex-1 overflow-hidden">
+        <div class="app-route-viewport h-full min-h-0 overflow-hidden">
+          <router-outlet></router-outlet>
+        </div>
+      </div>
     </div>
   </div>
 </div>

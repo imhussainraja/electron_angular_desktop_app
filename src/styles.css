@@ -9,6 +9,21 @@ layer(base);
 :root {
   --nexus-font-scale: 0.9;
   --nexus-ui-scale: 0.9;
+  --patient-search-height: clamp(240px, 34vh, 360px);
+  --patient-footer-height: 48px;
+}
+
+.app-route-viewport {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.app-route-viewport > router-outlet + * {
+  display: block;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
 }
 
 @theme {
