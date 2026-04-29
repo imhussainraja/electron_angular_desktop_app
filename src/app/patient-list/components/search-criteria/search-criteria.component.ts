@@ -23,6 +23,12 @@ export class SearchCriteriaComponent {
     { id: 9, name: 'Default Doctor' },
     { id: 1, name: 'RESPECTED DOCTOR.' },
   ];
+  private readonly corporateLookupOptions: Array<{ id: number; name: string }> = [
+    { id: 4, name: 'Default' },
+    { id: 7, name: 'Default' },
+    { id: 8, name: 'Default' },
+    { id: 1, name: 'Self.' },
+  ];
 
   private readonly sexLookupOptions: Array<{ id: number; name: string }> = [
     { id: 3, name: 'All' },
@@ -37,6 +43,8 @@ export class SearchCriteriaComponent {
   readonly centerOptions: string[] = this.centerLookupOptions.map((option) => option.name);
   readonly doctorIdOptions: string[] = this.doctorLookupOptions.map((option) => option.id.toString());
   readonly doctorOptions: string[] = this.doctorLookupOptions.map((option) => option.name);
+  readonly corporateIdOptions: string[] = this.corporateLookupOptions.map((option) => option.id.toString());
+  readonly corporateOptions: string[] = this.corporateLookupOptions.map((option) => option.name);
 
 
   criteria: PatientSearchCriteriaModel;
@@ -46,25 +54,35 @@ export class SearchCriteriaComponent {
   isCenterOpen = false;
   isDoctorIdOpen = false;
   isDoctorOpen = false;
+  isCorporateIdOpen = false;
+  isCorporateOpen = false;
   filteredCenterIdOptions: string[] = [...this.centerIdOptions];
   filteredCenterOptions: string[] = [...this.centerOptions];
   filteredDoctorIdOptions: string[] = [...this.doctorIdOptions];
   filteredDoctorOptions: string[] = [...this.doctorOptions];
+  filteredCorporateIdOptions: string[] = [...this.corporateIdOptions];
+  filteredCorporateOptions: string[] = [...this.corporateOptions];
   centerIdInput = '';
   centerNameInput = '';
   doctorIdInput = '';
   doctorNameInput = '';
+  corporateIdInput = '';
+  corporateNameInput = '';
   sexInput = 'All';
 
   constructor(private readonly patientListService: PatientListService) {
     this.criteria = { ...this.patientListService.patientSearchCriteria };
     this.syncCenterInputsFromCriteria();
     this.syncDoctorInputsFromCriteria();
+    this.syncCorporateInputsFromCriteria();
   }
 
   search(): void {
     this.patientListService.setPatientSearchCriteria(this.criteria);
     this.criteria = { ...this.patientListService.patientSearchCriteria };
+    this.syncCenterInputsFromCriteria();
+    this.syncDoctorInputsFromCriteria();
+    this.syncCorporateInputsFromCriteria();
   }
 
   reset(): void {
@@ -74,10 +92,11 @@ export class SearchCriteriaComponent {
     this.filteredCenterOptions = [...this.centerOptions];
     this.filteredDoctorIdOptions = [...this.doctorIdOptions];
     this.filteredDoctorOptions = [...this.doctorOptions];
-    this.centerIdInput = '';
-    this.centerNameInput = '';
-    this.doctorIdInput = '';
-    this.doctorNameInput = '';
+    this.filteredCorporateIdOptions = [...this.corporateIdOptions];
+    this.filteredCorporateOptions = [...this.corporateOptions];
+    this.syncCenterInputsFromCriteria();
+    this.syncDoctorInputsFromCriteria();
+    this.syncCorporateInputsFromCriteria();
     this.closeAllDropdowns();
   }
 
@@ -102,6 +121,16 @@ export class SearchCriteriaComponent {
     this.isDoctorOpen = true;
   }
 
+  toggleCorporateIdInput(): void {
+    this.closeAllDropdowns();
+    this.isCorporateIdOpen = true;
+  }
+
+  toggleCorporateInput(): void {
+    this.closeAllDropdowns();
+    this.isCorporateOpen = true;
+  }
+
   selectCenterId(option: string): void {
     this.onCenterIdChange(option);
     this.isCenterIdOpen = false;
@@ -120,6 +149,16 @@ export class SearchCriteriaComponent {
   selectDoctor(option: string): void {
     this.onDoctorChange(option);
     this.isDoctorOpen = false;
+  }
+
+  selectCorporateId(option: string): void {
+    this.onCorporateIdChange(option);
+    this.isCorporateIdOpen = false;
+  }
+
+  selectCorporate(option: string): void {
+    this.onCorporateChange(option);
+    this.isCorporateOpen = false;
   }
 
   onCenterIdChange(value: string): void {
@@ -206,6 +245,48 @@ export class SearchCriteriaComponent {
     this.criteria.consultantID = 0;
   }
 
+  onCorporateIdChange(value: string): void {
+    const normalized = value.trim().toLowerCase();
+    this.corporateIdInput = value;
+    this.filteredCorporateIdOptions = this.filterOptions(this.corporateIdOptions, value);
+
+    const exactMatch = this.corporateLookupOptions.find((option) => option.id.toString().toLowerCase() === normalized);
+    if (exactMatch) {
+      this.corporateIdInput = exactMatch.id.toString();
+      this.corporateNameInput = exactMatch.name;
+      this.filteredCorporateIdOptions = [exactMatch.id.toString()];
+      this.filteredCorporateOptions = [exactMatch.name];
+      this.criteria.referenceID = exactMatch.id;
+      return;
+    }
+
+    this.filteredCorporateOptions = this.corporateLookupOptions
+      .filter((option) => option.id.toString().toLowerCase().includes(normalized))
+      .map((option) => option.name);
+    this.criteria.referenceID = 0;
+  }
+
+  onCorporateChange(value: string): void {
+    const normalized = value.trim().toLowerCase();
+    this.corporateNameInput = value;
+    this.filteredCorporateOptions = this.filterOptions(this.corporateOptions, value);
+
+    const exactMatch = this.corporateLookupOptions.find((option) => option.name.toLowerCase() === normalized);
+    if (exactMatch) {
+      this.corporateNameInput = exactMatch.name;
+      this.corporateIdInput = exactMatch.id.toString();
+      this.filteredCorporateOptions = [exactMatch.name];
+      this.filteredCorporateIdOptions = [exactMatch.id.toString()];
+      this.criteria.referenceID = exactMatch.id;
+      return;
+    }
+
+    this.filteredCorporateIdOptions = this.corporateLookupOptions
+      .filter((option) => option.name.toLowerCase().includes(normalized))
+      .map((option) => option.id.toString());
+    this.criteria.referenceID = 0;
+  }
+
 
   toggleSexInput(): void {
     this.closeAllDropdowns();
@@ -244,6 +325,8 @@ export class SearchCriteriaComponent {
     this.isCenterOpen = false;
     this.isDoctorIdOpen = false;
     this.isDoctorOpen = false;
+    this.isCorporateIdOpen = false;
+    this.isCorporateOpen = false;
   }
 
   private closeDropdownsIfOutside(target: EventTarget | null): void {
@@ -288,6 +371,21 @@ export class SearchCriteriaComponent {
 
     this.doctorIdInput = selectedDoctor.id.toString();
     this.doctorNameInput = selectedDoctor.name;
+  }
+
+  private syncCorporateInputsFromCriteria(): void {
+    const selectedCorporate = this.corporateLookupOptions.find(
+      (option) => option.id === Number(this.criteria.referenceID),
+    );
+
+    if (!selectedCorporate) {
+      this.corporateIdInput = '';
+      this.corporateNameInput = '';
+      return;
+    }
+
+    this.corporateIdInput = selectedCorporate.id.toString();
+    this.corporateNameInput = selectedCorporate.name;
   }
 }
 
