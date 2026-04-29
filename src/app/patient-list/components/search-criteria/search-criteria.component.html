@@ -354,7 +354,7 @@
                 id="doctor-options"
                 role="listbox"
               >
-                @for (option of filteredDoctorOptions; track option; let i = $index) {
+                @for (option of filteredDoctorOptions; track i; let i = $index) {
                   <li class="relative cursor-pointer select-none py-2 pl-3 pr-9 hover:bg-slate-100 dark:hover:bg-gray-800" [id]="'doctor-option-' + i" role="option" tabindex="-1" (click)="selectDoctor(option)">
                     <span class="block truncate">{{ option }}</span>
                   </li>
@@ -458,7 +458,7 @@
                 id="corporate-options"
                 role="listbox"
               >
-                @for (option of filteredCorporateOptions; track option; let i = $index) {
+                @for (option of filteredCorporateOptions; track i; let i = $index) {
                   <li class="relative cursor-pointer select-none py-2 pl-3 pr-9 hover:bg-slate-100 dark:hover:bg-gray-800" [id]="'corporate-option-' + i" role="option" tabindex="-1" (click)="selectCorporate(option)">
                     <span class="block truncate">{{ option }}</span>
                   </li>
