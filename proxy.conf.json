@@ -1,0 +1,8 @@
+{
+  "/api": {
+    "target": "http://103.8.113.162:2012",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}
