@@ -37,41 +37,42 @@ export class PatientListService {
 
   getFilteredPatientCaseRows(): PatientCaseRowModel[] {
     const criteria = this.patientSearchCriteria;
-    return this.patientCaseRows.filter((row) => {
-      const matchesPatientNo = this.containsIgnoreCase(row.patientNo, criteria.patientNo);
-      const matchesPhone = this.containsIgnoreCase(row.phone, criteria.phone);
-      const matchesPatientName = this.containsIgnoreCase(row.patientName, criteria.patientName);
-      const matchesCaseNo = this.containsIgnoreCase(row.caseNumber, criteria.caseNo);
-      const matchesCardNo = this.containsIgnoreCase(row.cardNumber, criteria.cardNo);
-      const matchesSex =
-        criteria.sex === 'All' || row.sex.toLowerCase() === criteria.sex.toLowerCase();
-      const matchesCorporate =
-        !criteria.corporate || row.caseRegLocation.toLowerCase() === 'corporate';
-      const matchesCaseDateRange = this.isWithinDateTimeRange(
-        row.caseRegDateTime,
-        criteria.caseFromDateTime,
-        criteria.caseToDateTime,
-      );
-      const matchesIncludeDateRange =
-        !criteria.includeDate ||
-        this.isWithinDateRange(
-          row.caseRegDateTime.slice(0, 10),
-          criteria.includeFromDate,
-          criteria.includeToDate,
-        );
+    // return this.patientCaseRows.filter((row) => {
+    //   const matchesPatientNo = this.containsIgnoreCase(row.patientNo, criteria.patientNo);
+    //   const matchesPhone = this.containsIgnoreCase(row.phone, criteria.phone);
+    //   const matchesPatientName = this.containsIgnoreCase(row.patientName, criteria.patientName);
+    //   const matchesCaseNo = this.containsIgnoreCase(row.caseNumber, criteria.caseNo);
+    //   const matchesCardNo = this.containsIgnoreCase(row.cardNumber, criteria.cardNo);
+    //   const matchesSex =
+    //     criteria.sex === 'All' || row.sex.toLowerCase() === criteria.sex.toLowerCase();
+    //   const matchesCorporate =
+    //     !criteria.corporate || row.caseRegLocation.toLowerCase() === 'corporate';
+    //   const matchesCaseDateRange = this.isWithinDateTimeRange(
+    //     row.caseRegDateTime,
+    //     criteria.caseFromDateTime,
+    //     criteria.caseToDateTime,
+    //   );
+    //   const matchesIncludeDateRange =
+    //     !criteria.includeDate ||
+    //     this.isWithinDateRange(
+    //       row.caseRegDateTime.slice(0, 10),
+    //       criteria.includeFromDate,
+    //       criteria.includeToDate,
+    //     );
 
-      return (
-        matchesPatientNo &&
-        matchesPhone &&
-        matchesPatientName &&
-        matchesCaseNo &&
-        matchesCardNo &&
-        matchesSex &&
-        matchesCorporate &&
-        matchesCaseDateRange &&
-        matchesIncludeDateRange
-      );
-    });
+    //   return (
+    //     matchesPatientNo &&
+    //     matchesPhone &&
+    //     matchesPatientName &&
+    //     matchesCaseNo &&
+    //     matchesCardNo &&
+    //     matchesSex &&
+    //     matchesCorporate &&
+    //     matchesCaseDateRange &&
+    //     matchesIncludeDateRange
+    //   );
+    // });
+    return this.patientCaseRows;
   }
 
   private containsIgnoreCase(value: string, query: string): boolean {

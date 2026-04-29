@@ -14,10 +14,94 @@ export class SearchCriteriaComponent {
   readonly bloodGroupOptions: string[] = ['All', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
   readonly regLocationIdOptions: string[] = ['0', '101', '102'];
   readonly regLocationOptions: string[] = ['All', 'Main Reception', 'Emergency Desk'];
-  readonly centerIdOptions: string[] = ['0', '201', '202'];
-  readonly centerOptions: string[] = ['All', 'Center A', 'Center B'];
-  readonly doctorIdOptions: string[] = ['0', '301', '302'];
-  readonly doctorOptions: string[] = ['All', 'Dr. Ahmed', 'Dr. Sara'];
+  readonly centerIdOptions: any[] = [
+    {
+      "id": 1,
+      "name": "Default"
+    },
+    {
+      "id": 3,
+      "name": "FinalTest"
+    },
+    {
+      "id": 1001,
+      "name": "Main Lab"
+    },
+    {
+      "id": 2,
+      "name": "Test3"
+    },
+    {
+      "id": 15000,
+      "name": "Testing Center"
+    }
+  ];
+  readonly centerOptions: any[] = [
+    {
+      "id": 1,
+      "name": "Default"
+    },
+    {
+      "id": 3,
+      "name": "FinalTest"
+    },
+    {
+      "id": 1001,
+      "name": "Main Lab"
+    },
+    {
+      "id": 2,
+      "name": "Test3"
+    },
+    {
+      "id": 15000,
+      "name": "Testing Center"
+    }
+  ];
+  readonly doctorIdOptions: any[] = [
+    {
+      "id": 6,
+      "code": "DEF",
+      "name": "Default Doctor"
+    },
+    {
+      "id": 8,
+      "code": "@Code",
+      "name": "Default Doctor"
+    },
+    {
+      "id": 9,
+      "code": "DEF9",
+      "name": "Default Doctor"
+    },
+    {
+      "id": 1,
+      "code": "XXX",
+      "name": "RESPECTED DOCTOR."
+    }
+  ];
+  readonly doctorOptions: any[] = [
+    {
+      "id": 6,
+      "code": "DEF",
+      "name": "Default Doctor"
+    },
+    {
+      "id": 8,
+      "code": "@Code",
+      "name": "Default Doctor"
+    },
+    {
+      "id": 9,
+      "code": "DEF9",
+      "name": "Default Doctor"
+    },
+    {
+      "id": 1,
+      "code": "XXX",
+      "name": "RESPECTED DOCTOR."
+    }
+  ];
   readonly userOptions: { value: string; label: string }[] = [
     { value: '', label: 'All' },
     { value: 'front-desk', label: 'Front Desk' },
@@ -55,45 +139,45 @@ export class SearchCriteriaComponent {
     this.criteria = { ...this.patientListService.patientSearchCriteria };
     this.filteredRegLocationIdOptions = [...this.regLocationIdOptions];
     this.filteredRegLocationOptions = [...this.regLocationOptions];
-    this.filteredCenterIdOptions = [...this.centerIdOptions];
-    this.filteredCenterOptions = [...this.centerOptions];
-    this.filteredDoctorIdOptions = [...this.doctorIdOptions];
-    this.filteredDoctorOptions = [...this.doctorOptions];
+    this.filteredCenterIdOptions = [...this.centerIdOptions.map((option) => option.id.toString())];
+    this.filteredCenterOptions = [...this.centerOptions.map((option) => option.name)];
+    this.filteredDoctorIdOptions = [...this.doctorIdOptions.map((option) => option.id.toString())];
+    this.filteredDoctorOptions = [...this.doctorOptions.map((option) => option.name)];
     this.closeAllDropdowns();
   }
 
   toggleRegLocationIdInput(): void {
-    this.onRegLocationIdChange(this.criteria.regLocationId);
+    // this.onRegLocationIdChange(this.criteria.regLocationId);
     this.closeAllDropdowns();
     this.isRegLocationIdOpen = true;
   }
 
   toggleRegLocationInput(): void {
-    this.onRegLocationChange(this.criteria.regLocationName);
+    // this.onRegLocationChange(this.criteria.regLocationName);
     this.closeAllDropdowns();
     this.isRegLocationOpen = true;
   }
 
   toggleCenterIdInput(): void {
-    this.onCenterIdChange(this.criteria.centerId);
+    // this.onCenterIdChange(this.criteria.centerId);
     this.closeAllDropdowns();
     this.isCenterIdOpen = true;
   }
 
   toggleCenterInput(): void {
-    this.onCenterChange(this.criteria.centerName);
+    // this.onCenterChange(this.criteria.centerName);
     this.closeAllDropdowns();
     this.isCenterOpen = true;
   }
 
   toggleDoctorIdInput(): void {
-    this.onDoctorIdChange(this.criteria.doctorId);
+    // this.onDoctorIdChange(this.criteria.doctorId);
     this.closeAllDropdowns();
     this.isDoctorIdOpen = true;
   }
 
   toggleDoctorInput(): void {
-    this.onDoctorChange(this.criteria.doctorName);
+    // this.onDoctorChange(this.criteria.doctorName);
     this.closeAllDropdowns();
     this.isDoctorOpen = true;
   }
@@ -128,18 +212,18 @@ export class SearchCriteriaComponent {
     this.isDoctorOpen = false;
   }
 
-  onRegLocationIdChange(value: string): void {
-    this.criteria.regLocationId = value;
-    this.filteredRegLocationIdOptions = this.filterOptions(this.regLocationIdOptions, value);
-  }
+  // onRegLocationIdChange(value: string): void {
+  //   this.criteria.regLocationId = value;
+  //   this.filteredRegLocationIdOptions = this.filterOptions(this.regLocationIdOptions, value);
+  // }
 
-  onRegLocationChange(value: string): void {
-    this.criteria.regLocationName = value;
-    this.filteredRegLocationOptions = this.filterOptions(this.regLocationOptions, value);
-  }
+  // onRegLocationChange(value: string): void {
+  //   this.criteria.regLocationName = value;
+  //   this.filteredRegLocationOptions = this.filterOptions(this.regLocationOptions, value);
+  // }
 
   onCenterIdChange(value: string): void {
-    this.criteria.centerId = value;
+    this.criteria.registrationCenter = value;
     this.filteredCenterIdOptions = this.filterOptions(this.centerIdOptions, value);
   }
 
@@ -158,10 +242,10 @@ export class SearchCriteriaComponent {
     this.filteredDoctorOptions = this.filterOptions(this.doctorOptions, value);
   }
 
-  selectCaseType(type: 'bank' | 'corporate'): void {
-    this.criteria.bankCases = type === 'bank';
-    this.criteria.corporate = type === 'corporate';
-  }
+  // selectCaseType(type: 'bank' | 'corporate'): void {
+  //   this.criteria.bankCases = type === 'bank';
+  //   this.criteria.corporate = type === 'corporate';
+  // }
 
   toggleSexInput(): void {
     this.closeAllDropdowns();

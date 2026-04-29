@@ -13,7 +13,7 @@
               id="patientNo"
               name="patientNo"
               type="text"
-              [(ngModel)]="criteria.patientNo"
+              [(ngModel)]="criteria.patientNumber"
               class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
             />
 
@@ -85,7 +85,7 @@
               id="idNo"
               name="idNo"
               type="text"
-              [(ngModel)]="criteria.idNo"
+              [(ngModel)]="criteria.nic"
               class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
             />
 
@@ -126,19 +126,19 @@
               id="crNo"
               name="crNo"
               type="text"
-              [(ngModel)]="criteria.crNo"
+              [(ngModel)]="criteria.cabgNo"
               class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
             />
           </div>
 
-          <div class="grid gap-2 xl:grid-cols-[96px_180px_minmax(160px,1fr)] xl:items-center">
+          <!-- <div class="grid gap-2 xl:grid-cols-[96px_180px_minmax(160px,1fr)] xl:items-center">
             <label for="regLocationId" class="text-sm whitespace-nowrap">Reg.Loc:</label>
             <div class="relative" data-dropdown>
               <input
                 id="regLocationId"
                 name="regLocationId"
                 type="text"
-                [(ngModel)]="criteria.regLocationId"
+                [(ngModel)]="criteria.registrationCenter"
                 (ngModelChange)="onRegLocationIdChange($event)"
                 (input)="toggleRegLocationIdInput()"
                 (focus)="toggleRegLocationIdInput()"
@@ -175,7 +175,7 @@
                 id="regLocationName"
                 name="regLocationName"
                 type="text"
-                [(ngModel)]="criteria.regLocationName"
+                [(ngModel)]="criteria.registrationCenter"
                 (ngModelChange)="onRegLocationChange($event)"
                 (input)="toggleRegLocationInput()"
                 (focus)="toggleRegLocationInput()"
@@ -207,7 +207,7 @@
                 }
               </ul>
             </div>
-          </div>
+          </div> -->
         </div>
 
         <div class="space-y-1 rounded border border-slate-300 bg-slate-50 p-2 dark:border-gray-700 dark:bg-gray-900/70">
@@ -216,7 +216,7 @@
             <input
               type="checkbox"
               name="includeDate"
-              [(ngModel)]="criteria.includeDate"
+              [(ngModel)]="criteria.filterByDate"
               class="size-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 dark:border-gray-700 dark:bg-gray-900 dark:text-brand-400 dark:focus:ring-brand-500"
             />
           </label>
@@ -227,8 +227,8 @@
               id="includeFromDate"
               name="includeFromDate"
               type="date"
-              [disabled]="!criteria.includeDate"
-              [(ngModel)]="criteria.includeFromDate"
+              [disabled]="!criteria.filterByDate"
+              [(ngModel)]="criteria.registrationDateFrom"
               class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition disabled:cursor-not-allowed disabled:bg-slate-100 dark:disabled:bg-gray-800 dark:disabled:text-gray-500 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
             />
           </div>
@@ -239,8 +239,8 @@
               id="includeToDate"
               name="includeToDate"
               type="date"
-              [disabled]="!criteria.includeDate"
-              [(ngModel)]="criteria.includeToDate"
+              [disabled]="!criteria.filterByDate"
+              [(ngModel)]="criteria.registrationDateTo"
               class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition disabled:cursor-not-allowed disabled:bg-slate-100 dark:disabled:bg-gray-800 dark:disabled:text-gray-500 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
             />
           </div>
@@ -260,7 +260,7 @@
             id="caseFromDateTime"
             name="caseFromDateTime"
             type="datetime-local"
-            [(ngModel)]="criteria.caseFromDateTime"
+            [(ngModel)]="criteria.caseRegFilterByDate"
             class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
           />
 
@@ -269,7 +269,7 @@
             id="caseToDateTime"
             name="caseToDateTime"
             type="datetime-local"
-            [(ngModel)]="criteria.caseToDateTime"
+            [(ngModel)]="criteria.caseRegToDate"
             class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
           />
 
@@ -279,7 +279,7 @@
               id="centerId"
               name="centerId"
               type="text"
-              [(ngModel)]="criteria.centerId"
+              [(ngModel)]="criteria.caseRegLocation"
               (ngModelChange)="onCenterIdChange($event)"
               (input)="toggleCenterIdInput()"
               (focus)="toggleCenterIdInput()"
@@ -316,7 +316,7 @@
               id="centerName"
               name="centerName"
               type="text"
-              [(ngModel)]="criteria.centerName"
+              [(ngModel)]="criteria.caseRegLocation"
               (ngModelChange)="onCenterChange($event)"
               (input)="toggleCenterInput()"
               (focus)="toggleCenterInput()"
@@ -358,7 +358,7 @@
             id="caseNo"
             name="caseNo"
             type="text"
-            [(ngModel)]="criteria.caseNo"
+            [(ngModel)]="criteria.caseNumber"
             class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
           />
 
@@ -371,7 +371,7 @@
               id="doctorId"
               name="doctorId"
               type="text"
-              [(ngModel)]="criteria.doctorId"
+              [(ngModel)]="criteria.consultantID"
               (ngModelChange)="onDoctorIdChange($event)"
               (input)="toggleDoctorIdInput()"
               (focus)="toggleDoctorIdInput()"
@@ -408,7 +408,7 @@
               id="doctorName"
               name="doctorName"
               type="text"
-              [(ngModel)]="criteria.doctorName"
+              [(ngModel)]="criteria.consultantID"
               (ngModelChange)="onDoctorChange($event)"
               (input)="toggleDoctorInput()"
               (focus)="toggleDoctorInput()"
@@ -450,7 +450,7 @@
             id="cardNo"
             name="cardNo"
             type="text"
-            [(ngModel)]="criteria.cardNo"
+            [(ngModel)]="criteria.cardNumber"
             class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
           />
           <span class="hidden xl:block"></span>
@@ -467,17 +467,17 @@
               />
               <span>Bank Cases</span>
             </label>
-
+<!-- 
             <label class="flex items-center gap-2 text-sm whitespace-nowrap">
               <input
                 type="radio"
                 name="caseType"
-                [checked]="criteria.corporate"
+                [checked]="criteria.referenceID"
                 (change)="selectCaseType('corporate')"
                 class="size-4 border-slate-300 text-brand-600 focus:ring-brand-500 dark:border-gray-700 dark:bg-gray-900 dark:text-brand-400 dark:focus:ring-brand-500"
               />
               <span>Corporate</span>
-            </label>
+            </label> -->
 
             <div class="flex flex-wrap justify-start gap-2 xl:justify-end">
               <button
