@@ -66,28 +66,49 @@ export function createDefaultPatientSearchCriteriaModel(): PatientSearchCriteria
   };
 }
 
-export interface CaseApiRow {
-  caseID: number;
+export interface PatientSearchListItemApiModel {
   patientID: number;
   patientNumber: string;
-  patientName: string | null;
-  ageSex: string | null;
-  bloodGroup: string | null;
-  mobile: string;
-  caseNumber: string | null;
-  registrationDate: string;
-  centerName: string;
-  tests: TestApiRow[];
-}
-export interface TestApiRow {
+  patientName: string;
+  familyCard: boolean;
+  ageSex: string;
+  phone: string;
+  cardNumber: string | null;
   caseID: number;
-  caseDetailID: number;
-  testCode: string | null;
-  testName: string;
-  status: string;
-  comments: string | null;
-  testStatus: number;
-  templateId: number;
-  conductedAt: number;
-  isPrinted: boolean;
+  caseNumber: string;
+  caseRegistrationDate: string;
+  caseRegistrationLocation: string;
+  totalAmount: number;
+  discount: number;
+  less: number;
+  net: number;
+  paid: number;
+  due: number;
+  dueReceived: number;
+  bankDueReceived: number;
+  bankPaid: number;
+  createdBy: string;
+  createdDate: string;
+  medicalRecordNo: string | null;
+  cabgNo: string;
+  canDueReceive: boolean;
+  receivePayment: boolean;
+  allowCashierMenu: boolean;
+  allowFamilyCard: boolean;
+  allowPatientMapping: boolean;
+  centerID: number;
+}
+
+export interface PatientSearchListDataApiModel {
+  items: PatientSearchListItemApiModel[];
+  totalCount: number;
+  page: number;
+  pageSize: number;
+}
+
+export interface PatientSearchListResponseApiModel {
+  success: boolean;
+  data: PatientSearchListDataApiModel | null;
+  message: string | null;
+  errors: unknown;
 }

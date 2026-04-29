@@ -1,84 +1,108 @@
 import { Injectable } from '@angular/core';
 import {
+  GenericColumnType,
+  GenericTreeTableNode,
+} from '../shared/components/tree-table/tree-table.model';
+import { GlobalHttpService } from '../shared/services/global-http.service';
+import {
   createDefaultPatientSearchCriteriaModel,
+  PatientSearchListItemApiModel,
+  PatientSearchListResponseApiModel,
   PatientSearchCriteriaModel,
 } from './models/patient-search-criteria.model';
-
-export interface PatientCaseRowModel {
-  patientNo: string;
-  patientName: string;
-  age: number;
-  sex: 'Male' | 'Female';
-  phone: string;
-  cardNumber: string;
-  caseNumber: string;
-  caseRegDateTime: string;
-  hasFamilyCard: boolean;
-  address: string;
-  caseRegLocation: string;
-  totalAmount: number;
-  rowTone: 'emerald' | 'slate' | 'amber';
-}
 
 @Injectable({
   providedIn: 'root',
 })
 export class PatientListService {
-  patientSearchCriteria: PatientSearchCriteriaModel = createDefaultPatientSearchCriteriaModel();
-  readonly patientCaseRows: PatientCaseRowModel[] = []
-    
+  patientSearchCriteria: PatientSearchCriteriaModel =
+    createDefaultPatientSearchCriteriaModel();
+
+  readonly columnTypes: Record<string, GenericColumnType> = {
+    caseRegistrationDate: 'date',
+    createdDate: 'date',
+    familyCard: 'checkbox',
+    canDueReceive: 'checkbox',
+    receivePayment: 'checkbox',
+    allowCashierMenu: 'checkbox',
+    allowFamilyCard: 'checkbox',
+    allowPatientMapping: 'checkbox',
+  };
+
+  tableRows: GenericTreeTableNode[] = [];
+  hiddenColumns: string[] = [];
+  constructor(private readonly globalHttpService: GlobalHttpService) {}
+
   setPatientSearchCriteria(criteria: PatientSearchCriteriaModel): void {
     this.patientSearchCriteria = { ...criteria };
+    this.searchPatients();
   }
 
   resetPatientSearchCriteria(): void {
     this.patientSearchCriteria = createDefaultPatientSearchCriteriaModel();
   }
-  
+
   searchPatients(): void {
-    console.log('Searching patients with criteria:', this.patientSearchCriteria);
+    this.globalHttpService
+      .post<PatientSearchListResponseApiModel>(
+        '/api/patients/search-patient-list',
+        this.patientSearchCriteria,
+      )
+      .subscribe({
+        next: (response) => {
+          const apiRows = this.extractCaseRows(response);
+          this.tableRows = this.mapCasesToTreeTable(apiRows);
+        },
+        error: () => {
+          this.tableRows = [];
+        },
+      });
   }
 
-
-
-  getFilteredPatientCaseRows(): PatientCaseRowModel[] {
-    const criteria = this.patientSearchCriteria;
-    // return this.patientCaseRows.filter((row) => {
-    //   const matchesPatientNo = this.containsIgnoreCase(row.patientNo, criteria.patientNo);
-    //   const matchesPhone = this.containsIgnoreCase(row.phone, criteria.phone);
-    //   const matchesPatientName = this.containsIgnoreCase(row.patientName, criteria.patientName);
-    //   const matchesCaseNo = this.containsIgnoreCase(row.caseNumber, criteria.caseNo);
-    //   const matchesCardNo = this.containsIgnoreCase(row.cardNumber, criteria.cardNo);
-    //   const matchesSex =
-    //     criteria.sex === 'All' || row.sex.toLowerCase() === criteria.sex.toLowerCase();
-    //   const matchesCorporate =
-    //     !criteria.corporate || row.caseRegLocation.toLowerCase() === 'corporate';
-    //   const matchesCaseDateRange = this.isWithinDateTimeRange(
-    //     row.caseRegDateTime,
-    //     criteria.caseFromDateTime,
-    //     criteria.caseToDateTime,
-    //   );
-    //   const matchesIncludeDateRange =
-    //     !criteria.includeDate ||
-    //     this.isWithinDateRange(
-    //       row.caseRegDateTime.slice(0, 10),
-    //       criteria.includeFromDate,
-    //       criteria.includeToDate,
-    //     );
-
-    //   return (
-    //     matchesPatientNo &&
-    //     matchesPhone &&
-    //     matchesPatientName &&
-    //     matchesCaseNo &&
-    //     matchesCardNo &&
-    //     matchesSex &&
-    //     matchesCorporate &&
-    //     matchesCaseDateRange &&
-    //     matchesIncludeDateRange
-    //   );
-    // });
-    return this.patientCaseRows;
+  private extractCaseRows(
+    response: PatientSearchListResponseApiModel,
+  ): PatientSearchListItemApiModel[] {
+    return response?.data?.items || [];
   }
 
+  private mapCasesToTreeTable(
+    apiRows: PatientSearchListItemApiModel[],
+  ): GenericTreeTableNode[] {
+    return apiRows.map((item) => ({
+      id: item.caseID,
+      parent: {
+        caseID: item.caseID,
+        patientID: item.patientID,
+        patientNumber: item.patientNumber || '-',
+        patientName: item.patientName || '-',
+        familyCard: item.familyCard,
+        ageSex: item.ageSex || '-',
+        phone: item.phone?.trim() || '-',
+        cardNumber: item.cardNumber || '-',
+        caseNumber: item.caseNumber || '-',
+        caseRegistrationDate: item.caseRegistrationDate,
+        caseRegistrationLocation: item.caseRegistrationLocation || '-',
+        totalAmount: item.totalAmount,
+        discount: item.discount,
+        less: item.less,
+        net: item.net,
+        paid: item.paid,
+        due: item.due,
+        dueReceived: item.dueReceived,
+        bankDueReceived: item.bankDueReceived,
+        bankPaid: item.bankPaid,
+        createdBy: item.createdBy || '-',
+        createdDate: item.createdDate,
+        medicalRecordNo: item.medicalRecordNo || '-',
+        cabgNo: item.cabgNo || '-',
+        canDueReceive: item.canDueReceive,
+        receivePayment: item.receivePayment,
+        allowCashierMenu: item.allowCashierMenu,
+        allowFamilyCard: item.allowFamilyCard,
+        allowPatientMapping: item.allowPatientMapping,
+        centerID: item.centerID,
+      },
+      children: [],
+    }));
+  }
 }

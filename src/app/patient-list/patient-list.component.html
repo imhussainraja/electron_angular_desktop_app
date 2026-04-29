@@ -6,10 +6,11 @@
   <div class="min-h-0 overflow-hidden">
     <app-tree-table
       class="block h-full"
-      [rows]="tableRows"
+      [rows]="patientListService.tableRows"
       [actions]="actions"
       [autoGenerateColumns]="true"
-      [hiddenColumns]="hiddenColumns"
+      [hiddenColumns]="patientListService.hiddenColumns"
+      [columnTypes]="this.patientListService.columnTypes"
       emptyText="No patient cases found for current search criteria."
       minWidth="1320px"
       menuTrigger="click"

@@ -1,8 +1,7 @@
-import { Component } from '@angular/core';
-import { SearchCriteriaComponent } from "./components/search-criteria/search-criteria.component";
-import { InformationFooterComponent } from "./components/information-footer/information-footer.component";
-import { CaselistComponent } from "./components/case-list/case-list.component";
-import { CreateCaseDialogComponent } from "./components/create-case-dialog/create-case-dialog.component";
+import { Component, OnInit } from '@angular/core';
+import { SearchCriteriaComponent } from './components/search-criteria/search-criteria.component';
+import { InformationFooterComponent } from './components/information-footer/information-footer.component';
+import { CreateCaseDialogComponent } from './components/create-case-dialog/create-case-dialog.component';
 import { TreeTableComponent } from '../shared/components/tree-table/tree-table.component';
 import {
   GenericColumnType,
@@ -10,21 +9,23 @@ import {
   TreeTableAction,
   TreeTableActionEvent,
 } from '../shared/components/tree-table/tree-table.model';
+import { PatientListService } from './patient-list.service';
 
-import {
-  CaseApiRow,
-  TestApiRow
-} from './models/patient-search-criteria.model';
 @Component({
   selector: 'app-patient-list-page',
   templateUrl: './patient-list.component.html',
   styleUrl: './patient-list.component.css',
-  imports: [SearchCriteriaComponent, CaselistComponent, InformationFooterComponent, CreateCaseDialogComponent, TreeTableComponent],
+  imports: [
+    SearchCriteriaComponent,
+    InformationFooterComponent,
+    CreateCaseDialogComponent,
+    TreeTableComponent,
+  ],
 })
-export class PatientListComponent {
-  tableRows: GenericTreeTableNode[] = [];
-  hiddenColumns: string[] = [];
+export class PatientListComponent implements OnInit {
+
   createCaseDialogOpen = false;
+
   actions: TreeTableAction[] = [
     {
       id: 'newCase',
@@ -59,86 +60,10 @@ export class PatientListComponent {
     },
   ];
 
-  columnTypes: Record<string, GenericColumnType> = {
-    registrationDate: 'date',
-    isPrinted: 'checkbox',
-  };
-  constructor() {
-    const apiResponse: CaseApiRow[] = [
-      {
-        caseID: 3,
-        patientID: 3,
-        patientNumber: '1001-24-00003',
-        patientName: null,
-        ageSex: null,
-        bloodGroup: null,
-        mobile: '',
-        caseNumber: null,
-        registrationDate: '0001-01-01T00:00:00',
-        centerName: 'Main Lab',
-        tests: [],
-      },
-      {
-        caseID: 4,
-        patientID: 4,
-        patientNumber: '1001-24-00004',
-        patientName: null,
-        ageSex: null,
-        bloodGroup: null,
-        mobile: '',
-        caseNumber: null,
-        registrationDate: '0001-01-01T00:00:00',
-        centerName: 'Main Lab',
-        tests: [
-          {
-            caseID: 4,
-            caseDetailID: 10,
-            testCode: null,
-            testName: 'Blood Glucose (Fasting)',
-            status: 'Approved Report',
-            comments: null,
-            testStatus: 7,
-            templateId: 56,
-            conductedAt: 1001,
-            isPrinted: false,
-          },
-        ],
-      },
-    ];
+  constructor(public readonly patientListService: PatientListService) {}
 
-    this.tableRows = this.mapCasesToTreeTable(apiResponse);
-  }
-
-  mapCasesToTreeTable(apiRows: CaseApiRow[]): GenericTreeTableNode[] {
-    return apiRows.map((item) => ({
-      id: item.caseID,
-
-      parent: {
-        caseID: item.caseID,
-        patientID: item.patientID,
-        patientNumber: item.patientNumber || '-',
-        patientName: item.patientName || '-',
-        ageSex: item.ageSex || '-',
-        mobile: item.mobile || '-',
-        caseNumber: item.caseNumber || '-',
-        registrationDate: item.registrationDate,
-        centerName: item.centerName || '-',
-        totalTests: `${item.tests?.length || 0} Test(s)`,
-      },
-
-      children: (item.tests || []).map((test) => ({
-        caseID: test.caseID,
-        caseDetailID: test.caseDetailID,
-        testCode: test.testCode || '-',
-        testName: test.testName || '-',
-        status: test.status || '-',
-        comments: test.comments || '',
-        testStatus: test.testStatus,
-        templateId: test.templateId,
-        conductedAt: test.conductedAt,
-        isPrinted: test.isPrinted,
-      })),
-    }));
+  ngOnInit(): void {
+    this.patientListService.searchPatients();
   }
 
   onTableAction(event: TreeTableActionEvent): void {
@@ -190,19 +115,13 @@ export class PatientListComponent {
     console.log('Print Slip:', parent);
   }
 
-  editTest(
-    child: Record<string, any>,
-    parent: Record<string, any>,
-  ): void {
+  editTest(child: Record<string, any>, parent: Record<string, any>): void {
     console.log('Edit Test:', child);
     console.log('Parent Case:', parent);
     console.log('Case Detail ID:', child['caseDetailID']);
   }
 
-  printTest(
-    child: Record<string, any>,
-    parent: Record<string, any>,
-  ): void {
+  printTest(child: Record<string, any>, parent: Record<string, any>): void {
     console.log('Print Test:', child);
     console.log('Parent:', parent);
   }
