@@ -26,7 +26,17 @@ export interface PatientSearchCriteriaModel {
   pageSize: number;
 }
 
+function formatApiDateTime(date: Date): string {
+  return date.toISOString();
+}
+
 export function createDefaultPatientSearchCriteriaModel(): PatientSearchCriteriaModel {
+  const now = new Date();
+  const defaultCaseFrom = new Date(now);
+  const defaultCaseTo = new Date(now);
+  defaultCaseFrom.setHours(0, 0, 0, 0);
+  defaultCaseTo.setHours(23, 59, 0, 0);
+
   return {
     patientNumber: '',
     patientName: '',
@@ -43,8 +53,8 @@ export function createDefaultPatientSearchCriteriaModel(): PatientSearchCriteria
     caseRegLocation: 1001,
     consultantID: 0,
     referenceID: 0,
-    caseRegFromDate: '2025-04-24T11:08:57.362Z',
-    caseRegToDate: '2026-04-24T11:08:57.362Z',
+    caseRegFromDate: formatApiDateTime(defaultCaseFrom),
+    caseRegToDate: formatApiDateTime(defaultCaseTo),
     caseRegFilterByDate: true,
     userName: '',
     mrNo: '',
@@ -81,5 +91,3 @@ export interface TestApiRow {
   conductedAt: number;
   isPrinted: boolean;
 }
-
-

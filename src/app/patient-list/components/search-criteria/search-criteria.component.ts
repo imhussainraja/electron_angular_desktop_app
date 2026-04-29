@@ -2,6 +2,7 @@ import { Component, HostListener } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { PatientListService } from '../../patient-list.service';
 import { PatientSearchCriteriaModel } from '../../models/patient-search-criteria.model';
+import { DateTimeFormatService } from '../../../shared/services/date-time-format.service';
 
 @Component({
   selector: 'app-search-criteria',
@@ -70,7 +71,10 @@ export class SearchCriteriaComponent {
   corporateNameInput = '';
   sexInput = 'All';
 
-  constructor(private readonly patientListService: PatientListService) {
+  constructor(
+    private readonly patientListService: PatientListService,
+    public readonly dateTimeFormatService: DateTimeFormatService,
+  ) {
     this.criteria = { ...this.patientListService.patientSearchCriteria };
     this.syncCenterInputsFromCriteria();
     this.syncDoctorInputsFromCriteria();

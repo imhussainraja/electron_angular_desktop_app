@@ -174,116 +174,201 @@
       <legend class="px-1 text-sm font-semibold text-gray-700 dark:text-gray-300">Patient Case Search Criteria:</legend>
 
       <div class="space-y-1">
-        <div
-          class="grid gap-2 xl:items-center xl:[grid-template-columns:96px_minmax(140px,1fr)_64px_minmax(140px,1fr)_64px_100px_minmax(160px,1fr)]"
-        >
-          <label for="caseFromDateTime" class="text-sm whitespace-nowrap">From Date:</label>
-          <input
-            id="caseFromDateTime"
-            name="caseFromDateTime"
-            type="datetime-local"
-            [(ngModel)]="criteria.caseRegFilterByDate"
-            class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
-          />
-
-          <label for="caseToDateTime" class="text-sm whitespace-nowrap">To Date:</label>
-          <input
-            id="caseToDateTime"
-            name="caseToDateTime"
-            type="datetime-local"
-            [(ngModel)]="criteria.caseRegToDate"
-            class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
-          />
-
-          <label for="centerId" class="text-sm whitespace-nowrap">Center:</label>
-          <div class="relative" data-dropdown>
+        <div class="grid gap-2 xl:items-center xl:grid-cols-[minmax(220px,1fr)_minmax(420px,1.7fr)_minmax(220px,1fr)]">
+          <div class="grid gap-2 sm:grid-cols-[96px_minmax(0,1fr)] sm:items-center">
+            <label for="caseFromDateTime" class="text-sm whitespace-nowrap">From Date:</label>
             <input
-              id="centerId"
-              name="centerId"
-              type="text"
-              [(ngModel)]="centerIdInput"
-              (ngModelChange)="onCenterIdChange($event)"
-              (input)="toggleCenterIdInput()"
-              (focus)="toggleCenterIdInput()"
-              class="h-8 w-full rounded border border-slate-300 bg-white px-2 pr-10 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
-              role="combobox"
-              aria-controls="center-id-options"
-              [attr.aria-expanded]="isCenterIdOpen"
+              id="caseFromDateTime"
+              name="caseFromDateTime"
+              type="datetime-local"
+              [ngModel]="dateTimeFormatService.toDateTimeLocalValue(criteria.caseRegFromDate)"
+              (ngModelChange)="criteria.caseRegFromDate = dateTimeFormatService.toIsoUtcString($event)"
+              class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
             />
-            <button type="button" class="absolute inset-y-0 right-0 flex items-center rounded-r-md px-2 focus:outline-none" aria-label="Toggle center ID options" (click)="toggleCenterIdInput()">
-              <svg class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M10 3a.75.75 0 0 1 .55.24l3.25 3.5a.75.75 0 1 1-1.1 1.02L10 4.852 7.3 7.76a.75.75 0 0 1-1.1-1.02l3.25-3.5A.75.75 0 0 1 10 3zm-3.76 9.2a.75.75 0 0 1 1.06.04l2.7 2.908 2.7-2.908a.75.75 0 1 1 1.1 1.02l-3.25 3.5a.75.75 0 0 1-1.1 0l-3.25-3.5a.75.75 0 0 1 .04-1.06z" clip-rule="evenodd" />
-              </svg>
-            </button>
-            <ul
-              class="absolute z-[70] mt-1 max-h-56 w-full overflow-auto rounded-md bg-white py-1 text-sm text-gray-900 shadow-lg focus:outline-none dark:bg-gray-900 dark:text-gray-100"
-              [class.hidden]="!isCenterIdOpen"
-              id="center-id-options"
-              role="listbox"
-            >
-              @for (option of filteredCenterIdOptions; track option; let i = $index) {
-                <li class="relative cursor-pointer select-none py-2 pl-3 pr-9 hover:bg-slate-100 dark:hover:bg-gray-800" [id]="'center-id-option-' + i" role="option" tabindex="-1" (click)="selectCenterId(option)">
-                  <span class="block truncate">{{ option }}</span>
-                </li>
-              }
-              @if (filteredCenterIdOptions.length === 0) {
-                <li class="relative cursor-default select-none py-2 pl-3 pr-9 text-gray-500 dark:text-gray-400" role="option" tabindex="-1">
-                  <span class="block truncate">No matching records</span>
-                </li>
-              }
-            </ul>
           </div>
-          <div class="relative" data-dropdown>
+
+          <div class="grid gap-2 sm:grid-cols-[74px_minmax(60px,0.5fr)_minmax(180px,1.5fr)] sm:items-center">
+            <label for="centerId" class="text-sm whitespace-nowrap">Center:</label>
+            <div class="relative" data-dropdown>
+              <input
+                id="centerId"
+                name="centerId"
+                type="text"
+                [(ngModel)]="centerIdInput"
+                (ngModelChange)="onCenterIdChange($event)"
+                (input)="toggleCenterIdInput()"
+                (focus)="toggleCenterIdInput()"
+                class="h-8 w-full rounded border border-slate-300 bg-white px-2 pr-10 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
+                role="combobox"
+                aria-controls="center-id-options"
+                [attr.aria-expanded]="isCenterIdOpen"
+              />
+              <button type="button" class="absolute inset-y-0 right-0 flex items-center rounded-r-md px-2 focus:outline-none" aria-label="Toggle center ID options" (click)="toggleCenterIdInput()">
+                <svg class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M10 3a.75.75 0 0 1 .55.24l3.25 3.5a.75.75 0 1 1-1.1 1.02L10 4.852 7.3 7.76a.75.75 0 0 1-1.1-1.02l3.25-3.5A.75.75 0 0 1 10 3zm-3.76 9.2a.75.75 0 0 1 1.06.04l2.7 2.908 2.7-2.908a.75.75 0 1 1 1.1 1.02l-3.25 3.5a.75.75 0 0 1-1.1 0l-3.25-3.5a.75.75 0 0 1 .04-1.06z" clip-rule="evenodd" />
+                </svg>
+              </button>
+              <ul
+                class="absolute z-[70] mt-1 max-h-56 w-full overflow-auto rounded-md bg-white py-1 text-sm text-gray-900 shadow-lg focus:outline-none dark:bg-gray-900 dark:text-gray-100"
+                [class.hidden]="!isCenterIdOpen"
+                id="center-id-options"
+                role="listbox"
+              >
+                @for (option of filteredCenterIdOptions; track option; let i = $index) {
+                  <li class="relative cursor-pointer select-none py-2 pl-3 pr-9 hover:bg-slate-100 dark:hover:bg-gray-800" [id]="'center-id-option-' + i" role="option" tabindex="-1" (click)="selectCenterId(option)">
+                    <span class="block truncate">{{ option }}</span>
+                  </li>
+                }
+                @if (filteredCenterIdOptions.length === 0) {
+                  <li class="relative cursor-default select-none py-2 pl-3 pr-9 text-gray-500 dark:text-gray-400" role="option" tabindex="-1">
+                    <span class="block truncate">No matching records</span>
+                  </li>
+                }
+              </ul>
+            </div>
+            <div class="relative" data-dropdown>
+              <input
+                id="centerName"
+                name="centerName"
+                type="text"
+                [(ngModel)]="centerNameInput"
+                (ngModelChange)="onCenterChange($event)"
+                (input)="toggleCenterInput()"
+                (focus)="toggleCenterInput()"
+                class="h-8 w-full rounded border border-slate-300 bg-white px-2 pr-10 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
+                role="combobox"
+                aria-controls="center-options"
+                [attr.aria-expanded]="isCenterOpen"
+              />
+              <button type="button" class="absolute inset-y-0 right-0 flex items-center rounded-r-md px-2 focus:outline-none" aria-label="Toggle center options" (click)="toggleCenterInput()">
+                <svg class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M10 3a.75.75 0 0 1 .55.24l3.25 3.5a.75.75 0 1 1-1.1 1.02L10 4.852 7.3 7.76a.75.75 0 0 1-1.1-1.02l3.25-3.5A.75.75 0 0 1 10 3zm-3.76 9.2a.75.75 0 0 1 1.06.04l2.7 2.908 2.7-2.908a.75.75 0 1 1 1.1 1.02l-3.25 3.5a.75.75 0 0 1-1.1 0l-3.25-3.5a.75.75 0 0 1 .04-1.06z" clip-rule="evenodd" />
+                </svg>
+              </button>
+              <ul
+                class="absolute z-[70] mt-1 max-h-56 w-full overflow-auto rounded-md bg-white py-1 text-sm text-gray-900 shadow-lg focus:outline-none dark:bg-gray-900 dark:text-gray-100"
+                [class.hidden]="!isCenterOpen"
+                id="center-options"
+                role="listbox"
+              >
+                @for (option of filteredCenterOptions; track option; let i = $index) {
+                  <li class="relative cursor-pointer select-none py-2 pl-3 pr-9 hover:bg-slate-100 dark:hover:bg-gray-800" [id]="'center-option-' + i" role="option" tabindex="-1" (click)="selectCenter(option)">
+                    <span class="block truncate">{{ option }}</span>
+                  </li>
+                }
+                @if (filteredCenterOptions.length === 0) {
+                  <li class="relative cursor-default select-none py-2 pl-3 pr-9 text-gray-500 dark:text-gray-400" role="option" tabindex="-1">
+                    <span class="block truncate">No matching records</span>
+                  </li>
+                }
+              </ul>
+            </div>
+          </div>
+
+          <div class="grid gap-2 sm:grid-cols-[72px_minmax(0,1fr)] sm:items-center">
+            <label for="cardNo" class="text-sm whitespace-nowrap">Card #:</label>
             <input
-              id="centerName"
-              name="centerName"
+              id="cardNo"
+              name="cardNo"
               type="text"
-              [(ngModel)]="centerNameInput"
-              (ngModelChange)="onCenterChange($event)"
-              (input)="toggleCenterInput()"
-              (focus)="toggleCenterInput()"
-              class="h-8 w-full rounded border border-slate-300 bg-white px-2 pr-10 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
-              role="combobox"
-              aria-controls="center-options"
-              [attr.aria-expanded]="isCenterOpen"
+              [(ngModel)]="criteria.cardNumber"
+              class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
             />
-            <button type="button" class="absolute inset-y-0 right-0 flex items-center rounded-r-md px-2 focus:outline-none" aria-label="Toggle center options" (click)="toggleCenterInput()">
-              <svg class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M10 3a.75.75 0 0 1 .55.24l3.25 3.5a.75.75 0 1 1-1.1 1.02L10 4.852 7.3 7.76a.75.75 0 0 1-1.1-1.02l3.25-3.5A.75.75 0 0 1 10 3zm-3.76 9.2a.75.75 0 0 1 1.06.04l2.7 2.908 2.7-2.908a.75.75 0 1 1 1.1 1.02l-3.25 3.5a.75.75 0 0 1-1.1 0l-3.25-3.5a.75.75 0 0 1 .04-1.06z" clip-rule="evenodd" />
-              </svg>
-            </button>
-            <ul
-              class="absolute z-[70] mt-1 max-h-56 w-full overflow-auto rounded-md bg-white py-1 text-sm text-gray-900 shadow-lg focus:outline-none dark:bg-gray-900 dark:text-gray-100"
-              [class.hidden]="!isCenterOpen"
-              id="center-options"
-              role="listbox"
-            >
-              @for (option of filteredCenterOptions; track option; let i = $index) {
-                <li class="relative cursor-pointer select-none py-2 pl-3 pr-9 hover:bg-slate-100 dark:hover:bg-gray-800" [id]="'center-option-' + i" role="option" tabindex="-1" (click)="selectCenter(option)">
-                  <span class="block truncate">{{ option }}</span>
-                </li>
-              }
-              @if (filteredCenterOptions.length === 0) {
-                <li class="relative cursor-default select-none py-2 pl-3 pr-9 text-gray-500 dark:text-gray-400" role="option" tabindex="-1">
-                  <span class="block truncate">No matching records</span>
-                </li>
-              }
-            </ul>
           </div>
         </div>
 
-        <div
-          class="grid gap-2 xl:items-center xl:[grid-template-columns:96px_minmax(140px,1fr)_64px_minmax(140px,1fr)_64px_100px_minmax(160px,1fr)]"
-        >
-          <label for="caseNo" class="text-sm whitespace-nowrap">Case #:</label>
-          <input
-            id="caseNo"
-            name="caseNo"
-            type="text"
-            [(ngModel)]="criteria.caseNumber"
-            class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
-          />
-          <div class="flex items-center xl:col-span-2">
+        <div class="grid gap-2 xl:items-center xl:grid-cols-[minmax(220px,1fr)_minmax(420px,1.7fr)_minmax(220px,1fr)]">
+          <div class="grid gap-2 sm:grid-cols-[96px_minmax(0,1fr)] sm:items-center">
+            <label for="caseToDateTime" class="text-sm whitespace-nowrap">To Date:</label>
+            <input
+              id="caseToDateTime"
+              name="caseToDateTime"
+              type="datetime-local"
+              [ngModel]="dateTimeFormatService.toDateTimeLocalValue(criteria.caseRegToDate)"
+              (ngModelChange)="criteria.caseRegToDate = dateTimeFormatService.toIsoUtcString($event)"
+              class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
+            />
+          </div>
+
+          <div class="grid gap-2 sm:grid-cols-[74px_minmax(60px,0.5fr)_minmax(180px,1.5fr)] sm:items-center">
+            <label for="doctorId" class="text-sm whitespace-nowrap">Doctor:</label>
+            <div class="relative" data-dropdown>
+              <input
+                id="doctorId"
+                name="doctorId"
+                type="text"
+                [(ngModel)]="doctorIdInput"
+                (ngModelChange)="onDoctorIdChange($event)"
+                (input)="toggleDoctorIdInput()"
+                (focus)="toggleDoctorIdInput()"
+                class="h-8 w-full rounded border border-slate-300 bg-white px-2 pr-10 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
+                role="combobox"
+                aria-controls="doctor-id-options"
+                [attr.aria-expanded]="isDoctorIdOpen"
+              />
+              <button type="button" class="absolute inset-y-0 right-0 flex items-center rounded-r-md px-2 focus:outline-none" aria-label="Toggle doctor ID options" (click)="toggleDoctorIdInput()">
+                <svg class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M10 3a.75.75 0 0 1 .55.24l3.25 3.5a.75.75 0 1 1-1.1 1.02L10 4.852 7.3 7.76a.75.75 0 0 1-1.1-1.02l3.25-3.5A.75.75 0 0 1 10 3zm-3.76 9.2a.75.75 0 0 1 1.06.04l2.7 2.908 2.7-2.908a.75.75 0 1 1 1.1 1.02l-3.25 3.5a.75.75 0 0 1-1.1 0l-3.25-3.5a.75.75 0 0 1 .04-1.06z" clip-rule="evenodd" />
+                </svg>
+              </button>
+              <ul
+                class="absolute z-[70] mt-1 max-h-56 w-full overflow-auto rounded-md bg-white py-1 text-sm text-gray-900 shadow-lg focus:outline-none dark:bg-gray-900 dark:text-gray-100"
+                [class.hidden]="!isDoctorIdOpen"
+                id="doctor-id-options"
+                role="listbox"
+              >
+                @for (option of filteredDoctorIdOptions; track option; let i = $index) {
+                  <li class="relative cursor-pointer select-none py-2 pl-3 pr-9 hover:bg-slate-100 dark:hover:bg-gray-800" [id]="'doctor-id-option-' + i" role="option" tabindex="-1" (click)="selectDoctorId(option)">
+                    <span class="block truncate">{{ option }}</span>
+                  </li>
+                }
+                @if (filteredDoctorIdOptions.length === 0) {
+                  <li class="relative cursor-default select-none py-2 pl-3 pr-9 text-gray-500 dark:text-gray-400" role="option" tabindex="-1">
+                    <span class="block truncate">No matching records</span>
+                  </li>
+                }
+              </ul>
+            </div>
+            <div class="relative" data-dropdown>
+              <input
+                id="doctorName"
+                name="doctorName"
+                type="text"
+                [(ngModel)]="doctorNameInput"
+                (ngModelChange)="onDoctorChange($event)"
+                (input)="toggleDoctorInput()"
+                (focus)="toggleDoctorInput()"
+                class="h-8 w-full rounded border border-slate-300 bg-white px-2 pr-10 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
+                role="combobox"
+                aria-controls="doctor-options"
+                [attr.aria-expanded]="isDoctorOpen"
+              />
+              <button type="button" class="absolute inset-y-0 right-0 flex items-center rounded-r-md px-2 focus:outline-none" aria-label="Toggle doctor options" (click)="toggleDoctorInput()">
+                <svg class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M10 3a.75.75 0 0 1 .55.24l3.25 3.5a.75.75 0 1 1-1.1 1.02L10 4.852 7.3 7.76a.75.75 0 0 1-1.1-1.02l3.25-3.5A.75.75 0 0 1 10 3zm-3.76 9.2a.75.75 0 0 1 1.06.04l2.7 2.908 2.7-2.908a.75.75 0 1 1 1.1 1.02l-3.25 3.5a.75.75 0 0 1-1.1 0l-3.25-3.5a.75.75 0 0 1 .04-1.06z" clip-rule="evenodd" />
+                </svg>
+              </button>
+              <ul
+                class="absolute z-[70] mt-1 max-h-56 w-full overflow-auto rounded-md bg-white py-1 text-sm text-gray-900 shadow-lg focus:outline-none dark:bg-gray-900 dark:text-gray-100"
+                [class.hidden]="!isDoctorOpen"
+                id="doctor-options"
+                role="listbox"
+              >
+                @for (option of filteredDoctorOptions; track option; let i = $index) {
+                  <li class="relative cursor-pointer select-none py-2 pl-3 pr-9 hover:bg-slate-100 dark:hover:bg-gray-800" [id]="'doctor-option-' + i" role="option" tabindex="-1" (click)="selectDoctor(option)">
+                    <span class="block truncate">{{ option }}</span>
+                  </li>
+                }
+                @if (filteredDoctorOptions.length === 0) {
+                  <li class="relative cursor-default select-none py-2 pl-3 pr-9 text-gray-500 dark:text-gray-400" role="option" tabindex="-1">
+                    <span class="block truncate">No matching records</span>
+                  </li>
+                }
+              </ul>
+            </div>
+          </div>
+
+          <div class="flex h-8 items-center">
             <label class="flex items-center gap-2 text-sm whitespace-nowrap">
               <input
                 type="radio"
@@ -295,186 +380,113 @@
               <span>Bank Cases</span>
             </label>
           </div>
-
-          <label for="doctorId" class="text-sm whitespace-nowrap">Doctor:</label>
-          <div class="relative" data-dropdown>
-            <input
-              id="doctorId"
-              name="doctorId"
-              type="text"
-              [(ngModel)]="doctorIdInput"
-              (ngModelChange)="onDoctorIdChange($event)"
-              (input)="toggleDoctorIdInput()"
-              (focus)="toggleDoctorIdInput()"
-              class="h-8 w-full rounded border border-slate-300 bg-white px-2 pr-10 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
-              role="combobox"
-              aria-controls="doctor-id-options"
-              [attr.aria-expanded]="isDoctorIdOpen"
-            />
-            <button type="button" class="absolute inset-y-0 right-0 flex items-center rounded-r-md px-2 focus:outline-none" aria-label="Toggle doctor ID options" (click)="toggleDoctorIdInput()">
-              <svg class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M10 3a.75.75 0 0 1 .55.24l3.25 3.5a.75.75 0 1 1-1.1 1.02L10 4.852 7.3 7.76a.75.75 0 0 1-1.1-1.02l3.25-3.5A.75.75 0 0 1 10 3zm-3.76 9.2a.75.75 0 0 1 1.06.04l2.7 2.908 2.7-2.908a.75.75 0 1 1 1.1 1.02l-3.25 3.5a.75.75 0 0 1-1.1 0l-3.25-3.5a.75.75 0 0 1 .04-1.06z" clip-rule="evenodd" />
-              </svg>
-            </button>
-            <ul
-              class="absolute z-[70] mt-1 max-h-56 w-full overflow-auto rounded-md bg-white py-1 text-sm text-gray-900 shadow-lg focus:outline-none dark:bg-gray-900 dark:text-gray-100"
-              [class.hidden]="!isDoctorIdOpen"
-              id="doctor-id-options"
-              role="listbox"
-            >
-              @for (option of filteredDoctorIdOptions; track option; let i = $index) {
-                <li class="relative cursor-pointer select-none py-2 pl-3 pr-9 hover:bg-slate-100 dark:hover:bg-gray-800" [id]="'doctor-id-option-' + i" role="option" tabindex="-1" (click)="selectDoctorId(option)">
-                  <span class="block truncate">{{ option }}</span>
-                </li>
-              }
-              @if (filteredDoctorIdOptions.length === 0) {
-                <li class="relative cursor-default select-none py-2 pl-3 pr-9 text-gray-500 dark:text-gray-400" role="option" tabindex="-1">
-                  <span class="block truncate">No matching records</span>
-                </li>
-              }
-            </ul>
-          </div>
-          <div class="relative" data-dropdown>
-            <input
-              id="doctorName"
-              name="doctorName"
-              type="text"
-              [(ngModel)]="doctorNameInput"
-              (ngModelChange)="onDoctorChange($event)"
-              (input)="toggleDoctorInput()"
-              (focus)="toggleDoctorInput()"
-              class="h-8 w-full rounded border border-slate-300 bg-white px-2 pr-10 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
-              role="combobox"
-              aria-controls="doctor-options"
-              [attr.aria-expanded]="isDoctorOpen"
-            />
-            <button type="button" class="absolute inset-y-0 right-0 flex items-center rounded-r-md px-2 focus:outline-none" aria-label="Toggle doctor options" (click)="toggleDoctorInput()">
-              <svg class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M10 3a.75.75 0 0 1 .55.24l3.25 3.5a.75.75 0 1 1-1.1 1.02L10 4.852 7.3 7.76a.75.75 0 0 1-1.1-1.02l3.25-3.5A.75.75 0 0 1 10 3zm-3.76 9.2a.75.75 0 0 1 1.06.04l2.7 2.908 2.7-2.908a.75.75 0 1 1 1.1 1.02l-3.25 3.5a.75.75 0 0 1-1.1 0l-3.25-3.5a.75.75 0 0 1 .04-1.06z" clip-rule="evenodd" />
-              </svg>
-            </button>
-            <ul
-              class="absolute z-[70] mt-1 max-h-56 w-full overflow-auto rounded-md bg-white py-1 text-sm text-gray-900 shadow-lg focus:outline-none dark:bg-gray-900 dark:text-gray-100"
-              [class.hidden]="!isDoctorOpen"
-              id="doctor-options"
-              role="listbox"
-            >
-              @for (option of filteredDoctorOptions; track option; let i = $index) {
-                <li class="relative cursor-pointer select-none py-2 pl-3 pr-9 hover:bg-slate-100 dark:hover:bg-gray-800" [id]="'doctor-option-' + i" role="option" tabindex="-1" (click)="selectDoctor(option)">
-                  <span class="block truncate">{{ option }}</span>
-                </li>
-              }
-              @if (filteredDoctorOptions.length === 0) {
-                <li class="relative cursor-default select-none py-2 pl-3 pr-9 text-gray-500 dark:text-gray-400" role="option" tabindex="-1">
-                  <span class="block truncate">No matching records</span>
-                </li>
-              }
-            </ul>
-          </div>
         </div>
 
-        <div
-          class="grid gap-2 xl:items-center xl:[grid-template-columns:96px_minmax(140px,1fr)_64px_minmax(140px,1fr)_64px_100px_minmax(160px,1fr)]"
-        >
-          <label for="cardNo" class="text-sm whitespace-nowrap">Card #:</label>
-          <input
-            id="cardNo"
-            name="cardNo"
-            type="text"
-            [(ngModel)]="criteria.cardNumber"
-            class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
-          />
-          <label for="corporateId" class="text-sm whitespace-nowrap">Corporate:</label>
-          <div class="relative" data-dropdown>
+        <div class="grid gap-2 xl:items-center xl:grid-cols-[minmax(220px,1fr)_minmax(420px,1.7fr)_minmax(220px,1fr)]">
+          <div class="grid gap-2 sm:grid-cols-[96px_minmax(0,1fr)] sm:items-center">
+            <label for="caseNo" class="text-sm whitespace-nowrap">Case #:</label>
             <input
-              id="corporateId"
-              name="corporateId"
+              id="caseNo"
+              name="caseNo"
               type="text"
-              [(ngModel)]="corporateIdInput"
-              (ngModelChange)="onCorporateIdChange($event)"
-              (input)="toggleCorporateIdInput()"
-              (focus)="toggleCorporateIdInput()"
-              class="h-8 w-full rounded border border-slate-300 bg-white px-2 pr-10 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
-              role="combobox"
-              aria-controls="corporate-id-options"
-              [attr.aria-expanded]="isCorporateIdOpen"
+              [(ngModel)]="criteria.caseNumber"
+              class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
             />
-            <button type="button" class="absolute inset-y-0 right-0 flex items-center rounded-r-md px-2 focus:outline-none" aria-label="Toggle corporate ID options" (click)="toggleCorporateIdInput()">
-              <svg class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M10 3a.75.75 0 0 1 .55.24l3.25 3.5a.75.75 0 1 1-1.1 1.02L10 4.852 7.3 7.76a.75.75 0 0 1-1.1-1.02l3.25-3.5A.75.75 0 0 1 10 3zm-3.76 9.2a.75.75 0 0 1 1.06.04l2.7 2.908 2.7-2.908a.75.75 0 1 1 1.1 1.02l-3.25 3.5a.75.75 0 0 1-1.1 0l-3.25-3.5a.75.75 0 0 1 .04-1.06z" clip-rule="evenodd" />
-              </svg>
-            </button>
-            <ul
-              class="absolute z-[70] mt-1 max-h-56 w-full overflow-auto rounded-md bg-white py-1 text-sm text-gray-900 shadow-lg focus:outline-none dark:bg-gray-900 dark:text-gray-100"
-              [class.hidden]="!isCorporateIdOpen"
-              id="corporate-id-options"
-              role="listbox"
-            >
-              @for (option of filteredCorporateIdOptions; track option; let i = $index) {
-                <li class="relative cursor-pointer select-none py-2 pl-3 pr-9 hover:bg-slate-100 dark:hover:bg-gray-800" [id]="'corporate-id-option-' + i" role="option" tabindex="-1" (click)="selectCorporateId(option)">
-                  <span class="block truncate">{{ option }}</span>
-                </li>
-              }
-              @if (filteredCorporateIdOptions.length === 0) {
-                <li class="relative cursor-default select-none py-2 pl-3 pr-9 text-gray-500 dark:text-gray-400" role="option" tabindex="-1">
-                  <span class="block truncate">No matching records</span>
-                </li>
-              }
-            </ul>
           </div>
-          <div class="relative xl:col-span-3" data-dropdown>
-            <input
-              id="corporateName"
-              name="corporateName"
-              type="text"
-              [(ngModel)]="corporateNameInput"
-              (ngModelChange)="onCorporateChange($event)"
-              (input)="toggleCorporateInput()"
-              (focus)="toggleCorporateInput()"
-              class="h-8 w-full rounded border border-slate-300 bg-white px-2 pr-10 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
-              role="combobox"
-              aria-controls="corporate-options"
-              [attr.aria-expanded]="isCorporateOpen"
-            />
-            <button type="button" class="absolute inset-y-0 right-0 flex items-center rounded-r-md px-2 focus:outline-none" aria-label="Toggle corporate options" (click)="toggleCorporateInput()">
-              <svg class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M10 3a.75.75 0 0 1 .55.24l3.25 3.5a.75.75 0 1 1-1.1 1.02L10 4.852 7.3 7.76a.75.75 0 0 1-1.1-1.02l3.25-3.5A.75.75 0 0 1 10 3zm-3.76 9.2a.75.75 0 0 1 1.06.04l2.7 2.908 2.7-2.908a.75.75 0 1 1 1.1 1.02l-3.25 3.5a.75.75 0 0 1-1.1 0l-3.25-3.5a.75.75 0 0 1 .04-1.06z" clip-rule="evenodd" />
-              </svg>
-            </button>
-            <ul
-              class="absolute z-[70] mt-1 max-h-56 w-full overflow-auto rounded-md bg-white py-1 text-sm text-gray-900 shadow-lg focus:outline-none dark:bg-gray-900 dark:text-gray-100"
-              [class.hidden]="!isCorporateOpen"
-              id="corporate-options"
-              role="listbox"
-            >
-              @for (option of filteredCorporateOptions; track option; let i = $index) {
-                <li class="relative cursor-pointer select-none py-2 pl-3 pr-9 hover:bg-slate-100 dark:hover:bg-gray-800" [id]="'corporate-option-' + i" role="option" tabindex="-1" (click)="selectCorporate(option)">
-                  <span class="block truncate">{{ option }}</span>
-                </li>
-              }
-              @if (filteredCorporateOptions.length === 0) {
-                <li class="relative cursor-default select-none py-2 pl-3 pr-9 text-gray-500 dark:text-gray-400" role="option" tabindex="-1">
-                  <span class="block truncate">No matching records</span>
-                </li>
-              }
-            </ul>
-          </div>
-        </div>
 
-        <div class="flex flex-wrap justify-start gap-2 xl:justify-end">
-          <button
-            type="button"
-            class="h-8 min-w-24 rounded border border-slate-400 bg-slate-100 px-3 text-sm text-gray-700 hover:bg-slate-200 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
-            (click)="reset()"
-          >
-            Reset
-          </button>
-          <button
-            type="submit"
-            class="h-8 min-w-24 rounded border border-slate-400 bg-slate-100 px-3 text-sm text-gray-900 hover:bg-slate-200 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700"
-          >
-            Search
-          </button>
+          <div class="grid gap-2 sm:grid-cols-[74px_minmax(60px,0.5fr)_minmax(180px,1.5fr)] sm:items-center">
+            <label for="corporateId" class="text-sm whitespace-nowrap">Corporate:</label>
+            <div class="relative" data-dropdown>
+              <input
+                id="corporateId"
+                name="corporateId"
+                type="text"
+                [(ngModel)]="corporateIdInput"
+                (ngModelChange)="onCorporateIdChange($event)"
+                (input)="toggleCorporateIdInput()"
+                (focus)="toggleCorporateIdInput()"
+                class="h-8 w-full rounded border border-slate-300 bg-white px-2 pr-10 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
+                role="combobox"
+                aria-controls="corporate-id-options"
+                [attr.aria-expanded]="isCorporateIdOpen"
+              />
+              <button type="button" class="absolute inset-y-0 right-0 flex items-center rounded-r-md px-2 focus:outline-none" aria-label="Toggle corporate ID options" (click)="toggleCorporateIdInput()">
+                <svg class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M10 3a.75.75 0 0 1 .55.24l3.25 3.5a.75.75 0 1 1-1.1 1.02L10 4.852 7.3 7.76a.75.75 0 0 1-1.1-1.02l3.25-3.5A.75.75 0 0 1 10 3zm-3.76 9.2a.75.75 0 0 1 1.06.04l2.7 2.908 2.7-2.908a.75.75 0 1 1 1.1 1.02l-3.25 3.5a.75.75 0 0 1-1.1 0l-3.25-3.5a.75.75 0 0 1 .04-1.06z" clip-rule="evenodd" />
+                </svg>
+              </button>
+              <ul
+                class="absolute z-[70] mt-1 max-h-56 w-full overflow-auto rounded-md bg-white py-1 text-sm text-gray-900 shadow-lg focus:outline-none dark:bg-gray-900 dark:text-gray-100"
+                [class.hidden]="!isCorporateIdOpen"
+                id="corporate-id-options"
+                role="listbox"
+              >
+                @for (option of filteredCorporateIdOptions; track option; let i = $index) {
+                  <li class="relative cursor-pointer select-none py-2 pl-3 pr-9 hover:bg-slate-100 dark:hover:bg-gray-800" [id]="'corporate-id-option-' + i" role="option" tabindex="-1" (click)="selectCorporateId(option)">
+                    <span class="block truncate">{{ option }}</span>
+                  </li>
+                }
+                @if (filteredCorporateIdOptions.length === 0) {
+                  <li class="relative cursor-default select-none py-2 pl-3 pr-9 text-gray-500 dark:text-gray-400" role="option" tabindex="-1">
+                    <span class="block truncate">No matching records</span>
+                  </li>
+                }
+              </ul>
+            </div>
+            <div class="relative" data-dropdown>
+              <input
+                id="corporateName"
+                name="corporateName"
+                type="text"
+                [(ngModel)]="corporateNameInput"
+                (ngModelChange)="onCorporateChange($event)"
+                (input)="toggleCorporateInput()"
+                (focus)="toggleCorporateInput()"
+                class="h-8 w-full rounded border border-slate-300 bg-white px-2 pr-10 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
+                role="combobox"
+                aria-controls="corporate-options"
+                [attr.aria-expanded]="isCorporateOpen"
+              />
+              <button type="button" class="absolute inset-y-0 right-0 flex items-center rounded-r-md px-2 focus:outline-none" aria-label="Toggle corporate options" (click)="toggleCorporateInput()">
+                <svg class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M10 3a.75.75 0 0 1 .55.24l3.25 3.5a.75.75 0 1 1-1.1 1.02L10 4.852 7.3 7.76a.75.75 0 0 1-1.1-1.02l3.25-3.5A.75.75 0 0 1 10 3zm-3.76 9.2a.75.75 0 0 1 1.06.04l2.7 2.908 2.7-2.908a.75.75 0 1 1 1.1 1.02l-3.25 3.5a.75.75 0 0 1-1.1 0l-3.25-3.5a.75.75 0 0 1 .04-1.06z" clip-rule="evenodd" />
+                </svg>
+              </button>
+              <ul
+                class="absolute z-[70] mt-1 max-h-56 w-full overflow-auto rounded-md bg-white py-1 text-sm text-gray-900 shadow-lg focus:outline-none dark:bg-gray-900 dark:text-gray-100"
+                [class.hidden]="!isCorporateOpen"
+                id="corporate-options"
+                role="listbox"
+              >
+                @for (option of filteredCorporateOptions; track option; let i = $index) {
+                  <li class="relative cursor-pointer select-none py-2 pl-3 pr-9 hover:bg-slate-100 dark:hover:bg-gray-800" [id]="'corporate-option-' + i" role="option" tabindex="-1" (click)="selectCorporate(option)">
+                    <span class="block truncate">{{ option }}</span>
+                  </li>
+                }
+                @if (filteredCorporateOptions.length === 0) {
+                  <li class="relative cursor-default select-none py-2 pl-3 pr-9 text-gray-500 dark:text-gray-400" role="option" tabindex="-1">
+                    <span class="block truncate">No matching records</span>
+                  </li>
+                }
+              </ul>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-start gap-2 xl:justify-end">
+            <button
+              type="button"
+              class="h-8 min-w-24 rounded border border-slate-400 bg-slate-100 px-3 text-sm text-gray-700 hover:bg-slate-200 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
+              (click)="reset()"
+            >
+              Reset
+            </button>
+            <button
+              type="submit"
+              class="h-8 min-w-24 rounded border border-slate-400 bg-slate-100 px-3 text-sm text-gray-900 hover:bg-slate-200 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700"
+            >
+              Search
+            </button>
+          </div>
         </div>
       </div>
     </fieldset>

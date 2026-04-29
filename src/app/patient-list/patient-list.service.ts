@@ -34,6 +34,12 @@ export class PatientListService {
   resetPatientSearchCriteria(): void {
     this.patientSearchCriteria = createDefaultPatientSearchCriteriaModel();
   }
+  
+  searchPatients(): void {
+    console.log('Searching patients with criteria:', this.patientSearchCriteria);
+  }
+
+
 
   getFilteredPatientCaseRows(): PatientCaseRowModel[] {
     const criteria = this.patientSearchCriteria;
@@ -74,7 +80,7 @@ export class PatientListService {
     // });
     return this.patientCaseRows;
   }
-
+  
   private containsIgnoreCase(value: string, query: string): boolean {
     const trimmedQuery = query.trim().toLowerCase();
     return trimmedQuery === '' || value.toLowerCase().includes(trimmedQuery);
