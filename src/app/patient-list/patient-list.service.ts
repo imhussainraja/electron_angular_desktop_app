@@ -80,29 +80,5 @@ export class PatientListService {
     // });
     return this.patientCaseRows;
   }
-  
-  private containsIgnoreCase(value: string, query: string): boolean {
-    const trimmedQuery = query.trim().toLowerCase();
-    return trimmedQuery === '' || value.toLowerCase().includes(trimmedQuery);
-  }
 
-  private isWithinDateRange(value: string, fromDate: string, toDate: string): boolean {
-    if (fromDate !== '' && value < fromDate) {
-      return false;
-    }
-    if (toDate !== '' && value > toDate) {
-      return false;
-    }
-    return true;
-  }
-
-  private isWithinDateTimeRange(value: string, fromDateTime: string, toDateTime: string): boolean {
-    if (fromDateTime !== '' && value < fromDateTime) {
-      return false;
-    }
-    if (toDateTime !== '' && value > toDateTime) {
-      return false;
-    }
-    return true;
-  }
 }
