@@ -1,8 +1,9 @@
 import { HttpClient, HttpErrorResponse, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable, catchError, throwError } from 'rxjs';
+import { Observable, catchError, finalize, throwError } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { ToastService, ToastType } from './toast.service';
+import { LoaderService } from './loader.service';
 
 export interface RequestOptions {
   headers?: HttpHeaders | Record<string, string | string[]>;
@@ -18,36 +19,57 @@ export class GlobalHttpService {
   constructor(
     private readonly http: HttpClient,
     private readonly toastService: ToastService,
+    private readonly loaderService: LoaderService,
   ) {}
 
   get<T>(endpoint: string, options?: RequestOptions): Observable<T> {
+    this.loaderService.show();
     return this.http
       .get<T>(this.buildUrl(endpoint), options)
-      .pipe(catchError((error) => this.handleError(error)));
+      .pipe(
+        catchError((error) => this.handleError(error)),
+        finalize(() => this.loaderService.hide()),
+      );
   }
 
   post<T>(endpoint: string, body: unknown, options?: RequestOptions): Observable<T> {
+    this.loaderService.show();
     return this.http
       .post<T>(this.buildUrl(endpoint), body, options)
-      .pipe(catchError((error) => this.handleError(error)));
+      .pipe(
+        catchError((error) => this.handleError(error)),
+        finalize(() => this.loaderService.hide()),
+      );
   }
 
   put<T>(endpoint: string, body: unknown, options?: RequestOptions): Observable<T> {
+    this.loaderService.show();
     return this.http
       .put<T>(this.buildUrl(endpoint), body, options)
-      .pipe(catchError((error) => this.handleError(error)));
+      .pipe(
+        catchError((error) => this.handleError(error)),
+        finalize(() => this.loaderService.hide()),
+      );
   }
 
   patch<T>(endpoint: string, body: unknown, options?: RequestOptions): Observable<T> {
+    this.loaderService.show();
     return this.http
       .patch<T>(this.buildUrl(endpoint), body, options)
-      .pipe(catchError((error) => this.handleError(error)));
+      .pipe(
+        catchError((error) => this.handleError(error)),
+        finalize(() => this.loaderService.hide()),
+      );
   }
 
   delete<T>(endpoint: string, options?: RequestOptions): Observable<T> {
+    this.loaderService.show();
     return this.http
       .delete<T>(this.buildUrl(endpoint), options)
-      .pipe(catchError((error) => this.handleError(error)));
+      .pipe(
+        catchError((error) => this.handleError(error)),
+        finalize(() => this.loaderService.hide()),
+      );
   }
 
   private buildUrl(endpoint: string): string {
