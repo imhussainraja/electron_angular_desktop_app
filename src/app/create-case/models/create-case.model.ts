@@ -65,6 +65,77 @@ export interface CreateCaseModel {
   paymentInformation: PaymentInformationModel;
 }
 
+export interface CreateCaseDetailApiModel {
+  testId: number;
+  testName: string;
+  rate: number;
+  testStatus: number;
+  conductedAt: number;
+  reportingDate: string;
+  createdBy: string;
+  status: boolean;
+  templateId: number;
+  comments: string | null;
+  isDelayed: boolean;
+  conductedBy: string;
+  approvedBy: string;
+  externalSystemDetailId: number | null;
+  syncDateTime: string | null;
+  instrument: string | null;
+  outsource: string | null;
+}
+
+export interface CreateCasePaymentApiModel {
+  method: number;
+  type: number;
+  amount: number;
+  cno: string;
+  description: string;
+  createdBy: string;
+  centerId: number;
+}
+
+export interface CreateCaseInfoApiModel {
+  caseId: number;
+  server: string;
+  clientIp: string;
+  clientName: string;
+  userId: number;
+}
+
+export interface CreateCasePayloadApiModel {
+  patientId: number;
+  registrationLocation: number;
+  destinationLocation: number;
+  registrationDate: string;
+  reportingDate: string;
+  referenceId: number;
+  referenceName: string;
+  consultantId: number;
+  consultantName: string;
+  totalAmount: number;
+  discount: number;
+  less: number;
+  netAmount: number;
+  paidAmount: number;
+  bankPaid: number;
+  due: number;
+  dueReceived: number;
+  bankDueReceived: number;
+  comments: string;
+  completed: boolean;
+  createdBy: string;
+  details: CreateCaseDetailApiModel[];
+  payments: CreateCasePaymentApiModel[];
+  additionalSetting: unknown | null;
+  clinicalFindings: unknown | null;
+  caseInfo: CreateCaseInfoApiModel;
+  paymentOnline: unknown | null;
+  remarks: unknown | null;
+  setting: unknown | null;
+  corporatePaymentFinancial: unknown | null;
+}
+
 function pad(value: number): string {
   return value.toString().padStart(2, '0');
 }
@@ -153,5 +224,76 @@ export function createDefaultCreateCaseModel(): CreateCaseModel {
       bankPaidAmount: 0,
       dueReceived: 0,
     },
+  };
+}
+
+export function createDefaultCreateCasePayloadApiModel(): CreateCasePayloadApiModel {
+  return {
+    patientId: 2,
+    registrationLocation: 1001,
+    destinationLocation: 1001,
+    registrationDate: '2026-04-24T09:00:00Z',
+    reportingDate: '2026-04-25T17:00:00Z',
+    referenceId: 1,
+    referenceName: 'Dr Ahmed Referral',
+    consultantId: 1,
+    consultantName: 'Dr Salman Consultant',
+    totalAmount: 1000,
+    discount: 10,
+    less: 100,
+    netAmount: 800,
+    paidAmount: 600,
+    bankPaid: 0,
+    due: 200,
+    dueReceived: 0,
+    bankDueReceived: 0,
+    comments: 'Routine blood work and diabetes profile',
+    completed: false,
+    createdBy: 'admin',
+    details: [
+      {
+        testId: 5,
+        testName: 'Urine C/E',
+        rate: 500,
+        testStatus: 1,
+        conductedAt: 1001,
+        reportingDate: '2026-04-25T18:00:00Z',
+        createdBy: 'admin',
+        status: true,
+        templateId: 4,
+        comments: null,
+        isDelayed: false,
+        conductedBy: 'Lab Tech Ali',
+        approvedBy: '',
+        externalSystemDetailId: null,
+        syncDateTime: null,
+        instrument: null,
+        outsource: null,
+      },
+    ],
+    payments: [
+      {
+        method: 0,
+        type: 0,
+        amount: 600,
+        cno: '',
+        description: 'Paid Amount of Case',
+        createdBy: 'admin',
+        centerId: 1001,
+      },
+    ],
+    additionalSetting: null,
+    clinicalFindings: null,
+    caseInfo: {
+      caseId: 0,
+      server: 'NEXUS-SRV01',
+      clientIp: '192.168.1.25',
+      clientName: 'FrontDesk-PC',
+      userId: 1,
+    },
+    paymentOnline: null,
+    remarks: null,
+    setting: null,
+    corporatePaymentFinancial: null,
   };
 }

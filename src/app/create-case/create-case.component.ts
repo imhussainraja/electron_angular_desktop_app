@@ -3,6 +3,10 @@ import { PatientInformationComponent } from './components/patient-information/pa
 import { TestInformationComponent } from './components/test-information/test-information.component';
 import { PaymentInformationComponent } from './components/payment-information/payment-information.component';
 import { CommentsChargesComponent } from './components/comments-charges/comments-charges.component';
+import {
+  CreateCasePayloadApiModel,
+  createDefaultCreateCasePayloadApiModel,
+} from './models/create-case.model';
 
 type CreateCaseTabId = 'test' | 'comments';
 
@@ -24,6 +28,8 @@ interface CreateCaseTabModel {
 })
 export class CreateCaseComponent {
   activeTab: CreateCaseTabId = 'test';
+  createCasePayloadModel: CreateCasePayloadApiModel =
+    createDefaultCreateCasePayloadApiModel();
 
   readonly tabs: CreateCaseTabModel[] = [
     { id: 'test', label: 'Test' },

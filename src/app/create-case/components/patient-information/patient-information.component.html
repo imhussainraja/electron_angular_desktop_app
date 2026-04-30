@@ -230,48 +230,6 @@
       </div>
 
       <div class="grid gap-2 xl:grid-cols-2">
-        <div class="grid gap-2 xl:[grid-template-columns:104px_84px_minmax(140px,1fr)] xl:items-center">
-          <label for="corporate2ndCode" class="text-sm whitespace-nowrap">Corporate 2nd:</label>
-          <input
-            id="corporate2ndCode"
-            name="corporate2ndCode"
-            type="text"
-            [(ngModel)]="patientInfo.corporate2ndCode"
-            (ngModelChange)="syncPatientInformation()"
-            class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
-          />
-          <input
-            id="corporate2ndName"
-            name="corporate2ndName"
-            type="text"
-            [(ngModel)]="patientInfo.corporate2ndName"
-            (ngModelChange)="syncPatientInformation()"
-            class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
-          />
-        </div>
-
-        <div class="grid gap-2 xl:[grid-template-columns:104px_84px_minmax(140px,1fr)] xl:items-center">
-          <label for="doctor2ndCode" class="text-sm whitespace-nowrap">Doctor 2nd:</label>
-          <input
-            id="doctor2ndCode"
-            name="doctor2ndCode"
-            type="text"
-            [(ngModel)]="patientInfo.doctor2ndCode"
-            (ngModelChange)="syncPatientInformation()"
-            class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
-          />
-          <input
-            id="doctor2ndName"
-            name="doctor2ndName"
-            type="text"
-            [(ngModel)]="patientInfo.doctor2ndName"
-            (ngModelChange)="syncPatientInformation()"
-            class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
-          />
-        </div>
-      </div>
-
-      <div class="grid gap-2 xl:grid-cols-2">
         <div></div>
 
         <div class="grid gap-2 xl:[grid-template-columns:104px_minmax(240px,1fr)] xl:items-center">

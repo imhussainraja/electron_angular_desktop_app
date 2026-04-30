@@ -25,7 +25,7 @@ import { PatientListService } from './patient-list.service';
 })
 export class PatientListComponent implements OnInit {
 
-  createCaseDialogOpen = false;
+  createCaseDialogOpen = true;
 
   actions: TreeTableAction[] = [
     {
