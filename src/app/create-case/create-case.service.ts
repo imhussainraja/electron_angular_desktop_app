@@ -1,6 +1,10 @@
 import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { GlobalHttpService } from '../shared/services/global-http.service';
 import {
   CreateCaseModel,
+  TestRateResponseItemApiModel,
+  TestRatesResponseApiModel,
   createDefaultCreateCaseModel,
   PatientInformationModel,
   PaymentInformationModel,
@@ -12,6 +16,7 @@ import {
 })
 export class CreateCaseService {
   createCaseData: CreateCaseModel = createDefaultCreateCaseModel();
+  constructor(private readonly globalHttpService: GlobalHttpService) {}
 
   setPatientInformation(patientInformation: PatientInformationModel): void {
     this.createCaseData = {
@@ -36,5 +41,26 @@ export class CreateCaseService {
 
   resetCreateCaseData(): void {
     this.createCaseData = createDefaultCreateCaseModel();
+  }
+
+  getTestRates(
+    referenceId: number,
+    rateTypeId: number,
+    gender: number,
+    centerId: number,
+  ): Observable<TestRatesResponseApiModel | TestRateResponseItemApiModel[]> {
+    return this.globalHttpService.get<
+      TestRatesResponseApiModel | TestRateResponseItemApiModel[]
+    >(
+      '/api/tests/rates',
+      {
+        params: {
+          referenceId,
+          rateTypeId,
+          gender,
+          centerId,
+        },
+      },
+    );
   }
 }

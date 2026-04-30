@@ -65,6 +65,28 @@ export interface CreateCaseModel {
   paymentInformation: PaymentInformationModel;
 }
 
+export interface TestRateApiModel {
+  id: number;
+  Name: string;
+  rate: number;
+  reportDate: string;
+}
+
+export interface TestRateResponseItemApiModel {
+  id: number;
+  code: string;
+  name: string;
+  rate: number;
+  reportDate: string;
+}
+
+export interface TestRatesResponseApiModel {
+  success: boolean;
+  data: TestRateResponseItemApiModel[] | null;
+  message: string | null;
+  errors: unknown;
+}
+
 export interface CreateCaseDetailApiModel {
   testId: number;
   testName: string;

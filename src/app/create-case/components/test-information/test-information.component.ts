@@ -1,10 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CreateCaseService } from '../../create-case.service';
 import {
+  TestRateApiModel,
+  TestRateResponseItemApiModel,
+  TestRatesResponseApiModel,
   TestInformationModel,
   TestInformationRowModel,
 } from '../../models/create-case.model';
+import { LocalStorageService } from '../../../shared/services/local-storage.service';
 
 @Component({
   selector: 'app-test-information',
@@ -12,15 +16,39 @@ import {
   templateUrl: './test-information.component.html',
   styleUrl: './test-information.component.css',
 })
-export class TestInformationComponent {
+export class TestInformationComponent implements OnInit {
+  private readonly testRatesStorageKey = 'create-case-test-rates';
   testInfo: TestInformationModel;
+  testRates: TestRateApiModel[] = [];
 
-  constructor(private readonly createCaseService: CreateCaseService) {
+  constructor(
+    private readonly createCaseService: CreateCaseService,
+    private readonly localStorageService: LocalStorageService,
+  ) {
     const testInformation = this.createCaseService.createCaseData.testInformation;
     this.testInfo = {
       ...testInformation,
       testRows: [...testInformation.testRows],
     };
+  }
+
+  ngOnInit(): void {
+    const cachedTestRates = this.localStorageService.extract<TestRateApiModel[]>(
+      this.testRatesStorageKey,
+    );
+
+    if (Array.isArray(cachedTestRates) && cachedTestRates.length > 0) {
+      this.testRates = cachedTestRates;
+      return;
+    }
+
+    this.createCaseService.getTestRates(1, 1, 0, 1001).subscribe({
+      next: (response) => {
+        const mappedRates = this.extractTestRates(response);
+        this.testRates = mappedRates;
+        this.localStorageService.store(this.testRatesStorageKey, mappedRates);
+      },
+    });
   }
 
   syncTestInformation(): void {
@@ -77,5 +105,29 @@ export class TestInformationComponent {
     const hours = date.getHours().toString().padStart(2, '0');
     const minutes = date.getMinutes().toString().padStart(2, '0');
     return `${day}/${month}/${year} ${hours}:${minutes}`;
+  }
+
+  private extractTestRates(
+    response: TestRatesResponseApiModel | TestRateResponseItemApiModel[],
+  ): TestRateApiModel[] {
+    if (Array.isArray(response)) {
+      return response.map((item) => ({
+        id: item.id,
+        Name: `${item.code}-${item.name}`,
+        rate: item.rate,
+        reportDate: item.reportDate,
+      }));
+    }
+
+    if (Array.isArray(response?.data)) {
+      return response.data.map((item) => ({
+        id: item.id,
+        Name: `${item.code}-${item.name}`,
+        rate: item.rate,
+        reportDate: item.reportDate,
+      }));
+    }
+
+    return [];
   }
 }
