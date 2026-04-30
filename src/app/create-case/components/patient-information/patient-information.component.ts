@@ -2,7 +2,7 @@ import { Component, HostListener } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CreateCaseService } from '../../create-case.service';
 import { PatientInformationModel } from '../../models/create-case.model';
-
+import { DateTimeFormatService } from '../../../shared/services/date-time-format.service';
 @Component({
   selector: 'app-patient-information',
   imports: [FormsModule],
@@ -67,14 +67,11 @@ export class PatientInformationComponent {
   doctorNameInput = '';
 
   constructor(
-    public readonly createCaseService: CreateCaseService,
+    public createCaseService: CreateCaseService,
+    public dateTimeFormatService: DateTimeFormatService
   ) {
     this.patientInfo = this.createCaseService.createCaseData.patientInformation;
     this.syncLookupInputsFromPatientInfo();
-  }
-
-  syncPatientInformation(): void {
-    this.assignPatientInfoToService();
   }
 
   toggleRegLocationCodeInput(): void {
@@ -170,7 +167,7 @@ export class PatientInformationComponent {
       this.filteredRegLocationOptions = [exactMatch.name];
       this.patientInfo.regLocationCode = exactMatch.id.toString();
       this.patientInfo.regLocationName = exactMatch.name;
-      this.assignPatientInfoToService();
+      this.createCaseService.createCasePayloadModel.registrationLocation = exactMatch.id;
       return;
     }
 
@@ -178,7 +175,6 @@ export class PatientInformationComponent {
       .filter((option) => option.id.toString().toLowerCase().includes(normalized))
       .map((option) => option.name);
     this.patientInfo.regLocationCode = value;
-    this.assignPatientInfoToService();
   }
 
   onRegLocationChange(value: string): void {
@@ -194,7 +190,7 @@ export class PatientInformationComponent {
       this.filteredRegLocationCodeOptions = [exactMatch.id.toString()];
       this.patientInfo.regLocationCode = exactMatch.id.toString();
       this.patientInfo.regLocationName = exactMatch.name;
-      this.assignPatientInfoToService();
+      this.createCaseService.createCasePayloadModel.registrationLocation = exactMatch.id;
       return;
     }
 
@@ -218,7 +214,7 @@ export class PatientInformationComponent {
       this.filteredDestLocationOptions = [exactMatch.name];
       this.patientInfo.destLocationCode = exactMatch.id.toString();
       this.patientInfo.destLocationName = exactMatch.name;
-      this.assignPatientInfoToService();
+      this.createCaseService.createCasePayloadModel.destinationLocation = exactMatch.id;
       return;
     }
 
@@ -242,7 +238,7 @@ export class PatientInformationComponent {
       this.filteredDestLocationCodeOptions = [exactMatch.id.toString()];
       this.patientInfo.destLocationCode = exactMatch.id.toString();
       this.patientInfo.destLocationName = exactMatch.name;
-      this.assignPatientInfoToService();
+      this.createCaseService.createCasePayloadModel.destinationLocation = exactMatch.id;
       return;
     }
 
@@ -266,7 +262,10 @@ export class PatientInformationComponent {
       this.filteredCorporateOptions = [exactMatch.name];
       this.patientInfo.corporateCode = exactMatch.id.toString();
       this.patientInfo.corporateName = exactMatch.name;
-      this.assignPatientInfoToService();
+
+      this.createCaseService.createCasePayloadModel.referenceId = exactMatch.id;
+      this.createCaseService.createCasePayloadModel.referenceName = exactMatch.name;
+      
       return;
     }
 
@@ -290,7 +289,10 @@ export class PatientInformationComponent {
       this.filteredCorporateCodeOptions = [exactMatch.id.toString()];
       this.patientInfo.corporateCode = exactMatch.id.toString();
       this.patientInfo.corporateName = exactMatch.name;
-      this.assignPatientInfoToService();
+
+      this.createCaseService.createCasePayloadModel.referenceId = exactMatch.id;
+      this.createCaseService.createCasePayloadModel.referenceName = exactMatch.name;
+      
       return;
     }
 
@@ -314,7 +316,10 @@ export class PatientInformationComponent {
       this.filteredDoctorOptions = [exactMatch.name];
       this.patientInfo.doctorCode = exactMatch.id.toString();
       this.patientInfo.doctorName = exactMatch.name;
-      this.assignPatientInfoToService();
+
+      this.createCaseService.createCasePayloadModel.consultantId = exactMatch.id;
+      this.createCaseService.createCasePayloadModel.consultantName = exactMatch.name;
+      
       return;
     }
 
@@ -338,7 +343,10 @@ export class PatientInformationComponent {
       this.filteredDoctorCodeOptions = [exactMatch.id.toString()];
       this.patientInfo.doctorCode = exactMatch.id.toString();
       this.patientInfo.doctorName = exactMatch.name;
-      this.assignPatientInfoToService();
+
+      this.createCaseService.createCasePayloadModel.consultantId = exactMatch.id;
+      this.createCaseService.createCasePayloadModel.consultantName = exactMatch.name;
+     
       return;
     }
 

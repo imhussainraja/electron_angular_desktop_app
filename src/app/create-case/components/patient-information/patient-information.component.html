@@ -36,7 +36,6 @@
           name="medicalRecordNo"
           type="text"
           [(ngModel)]="this.createCaseService.createCaseData.patientInformation.medicalRecordNo"
-          (ngModelChange)="syncPatientInformation()"
           class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
         />
       </div>
@@ -126,8 +125,8 @@
             id="caseDateTime"
             name="caseDateTime"
             type="datetime-local"
-            [(ngModel)]="patientInfo.caseDateTime"
-            (ngModelChange)="syncPatientInformation()"
+            [ngModel]="dateTimeFormatService.toDateTimeLocalValue(this.createCaseService.createCaseData.patientInformation.caseDateTime)"
+            (ngModelChange)="this.createCaseService.createCaseData.patientInformation.caseDateTime = dateTimeFormatService.toIsoUtcString($event)"
             class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
           />
         </div>
@@ -459,7 +458,6 @@
             name="comments"
             type="text"
             [(ngModel)]="patientInfo.comments"
-            (ngModelChange)="syncPatientInformation()"
             class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
           />
         </div>
@@ -467,4 +465,3 @@
     </div>
   </fieldset>
 </section>
-
