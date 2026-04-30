@@ -107,7 +107,7 @@ export interface CreateCaseDetailApiModel {
   comments: string | null;
   isDelayed: boolean;
   conductedBy: string;
-  approvedBy: string;
+  approvedBy: string | null;
   externalSystemDetailId: number | null;
   syncDateTime: string | null;
   instrument: string | null;

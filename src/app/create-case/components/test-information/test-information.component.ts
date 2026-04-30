@@ -2,6 +2,7 @@ import { Component, HostListener, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CreateCaseService } from '../../create-case.service';
 import {
+  CreateCaseDetailApiModel,
   TestRateApiModel,
   TestRateResponseItemApiModel,
   TestRatesResponseApiModel,
@@ -19,6 +20,7 @@ import { LocalStorageService } from '../../../shared/services/local-storage.serv
 export class TestInformationComponent implements OnInit {
   private readonly testRatesStorageKey = 'create-case-test-rates';
   testInfo: TestInformationModel;
+  dataSource: TestInformationRowModel[] = [];
   testRates: TestRateApiModel[] = [];
   filteredTestRates: TestRateApiModel[] = [];
   testNameInput = '';
@@ -33,6 +35,7 @@ export class TestInformationComponent implements OnInit {
       ...testInformation,
       testRows: [...testInformation.testRows],
     };
+    this.dataSource = [...this.testInfo.testRows];
     if (this.testInfo.testCode.trim() !== '' || this.testInfo.testName.trim() !== '') {
       this.testNameInput = `${this.testInfo.testCode}-${this.testInfo.testName}`;
     }
@@ -40,9 +43,7 @@ export class TestInformationComponent implements OnInit {
 
   ngOnInit(): void {
     const cachedTestRates = this.localStorageService.extract<
-      Array<
-        TestRateApiModel | (Partial<TestRateResponseItemApiModel> & { Name?: string })
-      >
+      Array< TestRateApiModel | (Partial<TestRateResponseItemApiModel> & { Name?: string })>
     >(
       this.testRatesStorageKey,
     );
@@ -71,6 +72,7 @@ export class TestInformationComponent implements OnInit {
       ...testInformation,
       testRows: [...testInformation.testRows],
     };
+    this.dataSource = [...this.testInfo.testRows];
   }
 
   addTestRow(): void {
@@ -88,6 +90,26 @@ export class TestInformationComponent implements OnInit {
       rate: Number.isFinite(parsedRate) ? parsedRate : 0,
       reportingDate: this.testInfo.reportingDate,
     };
+    const parsedTestId = Number.parseInt(testCode, 10);
+    const detail: CreateCaseDetailApiModel = {
+      testId: Number.isFinite(parsedTestId) ? parsedTestId : 0,
+      testName,
+      rate: row.rate,
+      testStatus: 0,
+      conductedAt: 0,
+      reportingDate: row.reportingDate,
+      createdBy: this.createCaseService.createCasePayloadModel.createdBy || 'admin',
+      status: true,
+      templateId: 0,
+      comments: null,
+      isDelayed: false,
+      conductedBy: '',
+      approvedBy: null,
+      externalSystemDetailId: null,
+      syncDateTime: null,
+      instrument: null,
+      outsource: null,
+    };
 
     this.testInfo = {
       ...this.testInfo,
@@ -99,6 +121,10 @@ export class TestInformationComponent implements OnInit {
     };
     this.testNameInput = '';
     this.filteredTestRates = [...this.testRates];
+    this.createCaseService.createCasePayloadModel.details = [
+      detail,
+      ...this.createCaseService.createCasePayloadModel.details,
+    ];
     this.syncTestInformation();
   }
 
@@ -144,13 +170,16 @@ export class TestInformationComponent implements OnInit {
   }
 
   removeTestRow(index: number): void {
-    if (index < 0 || index >= this.testInfo.testRows.length) {
+    if (index < 0 || index >= this.dataSource.length) {
       return;
     }
 
+    this.createCaseService.createCasePayloadModel.details =
+      this.createCaseService.createCasePayloadModel.details.filter((_, rowIndex) => rowIndex !== index);
+
     this.testInfo = {
       ...this.testInfo,
-      testRows: this.testInfo.testRows.filter((_, rowIndex) => rowIndex !== index),
+      testRows: this.dataSource.filter((_, rowIndex) => rowIndex !== index),
     };
     this.syncTestInformation();
   }
