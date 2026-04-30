@@ -26,6 +26,13 @@ export interface PatientInformationModel {
   comments: string;
 }
 
+export interface PatientBasicInfoInputModel {
+  patientNumber: string;
+  patientName: string;
+  ageSex: string;
+  phone: string;
+}
+
 export interface TestInformationModel {
   testCode: string;
   testName: string;
@@ -126,14 +133,14 @@ export interface CreateCaseInfoApiModel {
 }
 
 export interface CreateCasePayloadApiModel {
-  patientId: number;
-  registrationLocation: number;
-  destinationLocation: number;
+  patientId: number | null;
+  registrationLocation: number | null;
+  destinationLocation: number | null;
   registrationDate: string;
   reportingDate: string;
-  referenceId: number;
+  referenceId: number | null;
   referenceName: string;
-  consultantId: number;
+  consultantId: number | null;
   consultantName: string;
   totalAmount: number;
   discount: number;
@@ -151,7 +158,7 @@ export interface CreateCasePayloadApiModel {
   payments: CreateCasePaymentApiModel[];
   additionalSetting: unknown | null;
   clinicalFindings: unknown | null;
-  caseInfo: CreateCaseInfoApiModel;
+  caseInfo: CreateCaseInfoApiModel | null;
   paymentOnline: unknown | null;
   remarks: unknown | null;
   setting: unknown | null;
@@ -248,74 +255,46 @@ export function createDefaultCreateCaseModel(): CreateCaseModel {
     },
   };
 }
+export class CreateCasePayload implements CreateCasePayloadApiModel {
+  patientId: number | null = null;
+  registrationLocation: number | null = null;
+  destinationLocation: number | null = null;
 
-export function createDefaultCreateCasePayloadApiModel(): CreateCasePayloadApiModel {
-  return {
-    patientId: 2,
-    registrationLocation: 1001,
-    destinationLocation: 1001,
-    registrationDate: '2026-04-24T09:00:00Z',
-    reportingDate: '2026-04-25T17:00:00Z',
-    referenceId: 1,
-    referenceName: 'Dr Ahmed Referral',
-    consultantId: 1,
-    consultantName: 'Dr Salman Consultant',
-    totalAmount: 1000,
-    discount: 10,
-    less: 100,
-    netAmount: 800,
-    paidAmount: 600,
-    bankPaid: 0,
-    due: 200,
-    dueReceived: 0,
-    bankDueReceived: 0,
-    comments: 'Routine blood work and diabetes profile',
-    completed: false,
-    createdBy: 'admin',
-    details: [
-      {
-        testId: 5,
-        testName: 'Urine C/E',
-        rate: 500,
-        testStatus: 1,
-        conductedAt: 1001,
-        reportingDate: '2026-04-25T18:00:00Z',
-        createdBy: 'admin',
-        status: true,
-        templateId: 4,
-        comments: null,
-        isDelayed: false,
-        conductedBy: 'Lab Tech Ali',
-        approvedBy: '',
-        externalSystemDetailId: null,
-        syncDateTime: null,
-        instrument: null,
-        outsource: null,
-      },
-    ],
-    payments: [
-      {
-        method: 0,
-        type: 0,
-        amount: 600,
-        cno: '',
-        description: 'Paid Amount of Case',
-        createdBy: 'admin',
-        centerId: 1001,
-      },
-    ],
-    additionalSetting: null,
-    clinicalFindings: null,
-    caseInfo: {
-      caseId: 0,
-      server: 'NEXUS-SRV01',
-      clientIp: '192.168.1.25',
-      clientName: 'FrontDesk-PC',
-      userId: 1,
-    },
-    paymentOnline: null,
-    remarks: null,
-    setting: null,
-    corporatePaymentFinancial: null,
-  };
+  registrationDate: string = new Date().toISOString();
+  reportingDate: string = new Date().toISOString();
+
+  referenceId: number | null = null;
+  referenceName: string = '';
+  consultantId: number | null = null;
+  consultantName: string = '';
+
+  totalAmount: number = 0;
+  discount: number = 0;
+  less: number = 0;
+  netAmount: number = 0;
+
+  paidAmount: number = 0;
+  bankPaid: number = 0;
+  due: number = 0;
+  dueReceived: number = 0;
+  bankDueReceived: number = 0;
+
+  comments: string = '';
+  completed: boolean = false;
+  createdBy: string = 'admin';
+
+  details: CreateCaseDetailApiModel[] = [];
+  payments: CreateCasePaymentApiModel[] = [];
+
+  additionalSetting: unknown | null = null;
+  clinicalFindings: unknown | null = null;
+  caseInfo: CreateCaseInfoApiModel | null = null;
+  paymentOnline: unknown | null = null;
+  remarks: unknown | null = null;
+  setting: unknown | null = null;
+  corporatePaymentFinancial: unknown | null = null;
+
+  constructor(init?: Partial<CreateCasePayloadApiModel>) {
+    Object.assign(this, init);
+  }
 }

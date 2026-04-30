@@ -67,16 +67,14 @@ export class PatientInformationComponent {
   doctorNameInput = '';
 
   constructor(
-    private readonly createCaseService: CreateCaseService,
+    public readonly createCaseService: CreateCaseService,
   ) {
-    this.patientInfo = { ...this.createCaseService.createCaseData.patientInformation };
+    this.patientInfo = this.createCaseService.createCaseData.patientInformation;
     this.syncLookupInputsFromPatientInfo();
   }
 
   syncPatientInformation(): void {
-    this.createCaseService.setPatientInformation(this.patientInfo);
-    this.patientInfo = { ...this.createCaseService.createCaseData.patientInformation };
-    this.syncLookupInputsFromPatientInfo();
+    this.assignPatientInfoToService();
   }
 
   toggleRegLocationCodeInput(): void {
@@ -172,7 +170,7 @@ export class PatientInformationComponent {
       this.filteredRegLocationOptions = [exactMatch.name];
       this.patientInfo.regLocationCode = exactMatch.id.toString();
       this.patientInfo.regLocationName = exactMatch.name;
-      this.syncPatientInformation();
+      this.assignPatientInfoToService();
       return;
     }
 
@@ -180,7 +178,7 @@ export class PatientInformationComponent {
       .filter((option) => option.id.toString().toLowerCase().includes(normalized))
       .map((option) => option.name);
     this.patientInfo.regLocationCode = value;
-    this.syncPatientInformation();
+    this.assignPatientInfoToService();
   }
 
   onRegLocationChange(value: string): void {
@@ -196,7 +194,7 @@ export class PatientInformationComponent {
       this.filteredRegLocationCodeOptions = [exactMatch.id.toString()];
       this.patientInfo.regLocationCode = exactMatch.id.toString();
       this.patientInfo.regLocationName = exactMatch.name;
-      this.syncPatientInformation();
+      this.assignPatientInfoToService();
       return;
     }
 
@@ -204,7 +202,7 @@ export class PatientInformationComponent {
       .filter((option) => option.name.toLowerCase().includes(normalized))
       .map((option) => option.id.toString());
     this.patientInfo.regLocationName = value;
-    this.syncPatientInformation();
+    this.assignPatientInfoToService();
   }
 
   onDestLocationCodeChange(value: string): void {
@@ -220,7 +218,7 @@ export class PatientInformationComponent {
       this.filteredDestLocationOptions = [exactMatch.name];
       this.patientInfo.destLocationCode = exactMatch.id.toString();
       this.patientInfo.destLocationName = exactMatch.name;
-      this.syncPatientInformation();
+      this.assignPatientInfoToService();
       return;
     }
 
@@ -228,7 +226,7 @@ export class PatientInformationComponent {
       .filter((option) => option.id.toString().toLowerCase().includes(normalized))
       .map((option) => option.name);
     this.patientInfo.destLocationCode = value;
-    this.syncPatientInformation();
+    this.assignPatientInfoToService();
   }
 
   onDestLocationChange(value: string): void {
@@ -244,7 +242,7 @@ export class PatientInformationComponent {
       this.filteredDestLocationCodeOptions = [exactMatch.id.toString()];
       this.patientInfo.destLocationCode = exactMatch.id.toString();
       this.patientInfo.destLocationName = exactMatch.name;
-      this.syncPatientInformation();
+      this.assignPatientInfoToService();
       return;
     }
 
@@ -252,7 +250,7 @@ export class PatientInformationComponent {
       .filter((option) => option.name.toLowerCase().includes(normalized))
       .map((option) => option.id.toString());
     this.patientInfo.destLocationName = value;
-    this.syncPatientInformation();
+    this.assignPatientInfoToService();
   }
 
   onCorporateCodeChange(value: string): void {
@@ -268,7 +266,7 @@ export class PatientInformationComponent {
       this.filteredCorporateOptions = [exactMatch.name];
       this.patientInfo.corporateCode = exactMatch.id.toString();
       this.patientInfo.corporateName = exactMatch.name;
-      this.syncPatientInformation();
+      this.assignPatientInfoToService();
       return;
     }
 
@@ -276,7 +274,7 @@ export class PatientInformationComponent {
       .filter((option) => option.id.toString().toLowerCase().includes(normalized))
       .map((option) => option.name);
     this.patientInfo.corporateCode = value;
-    this.syncPatientInformation();
+    this.assignPatientInfoToService();
   }
 
   onCorporateChange(value: string): void {
@@ -292,7 +290,7 @@ export class PatientInformationComponent {
       this.filteredCorporateCodeOptions = [exactMatch.id.toString()];
       this.patientInfo.corporateCode = exactMatch.id.toString();
       this.patientInfo.corporateName = exactMatch.name;
-      this.syncPatientInformation();
+      this.assignPatientInfoToService();
       return;
     }
 
@@ -300,7 +298,7 @@ export class PatientInformationComponent {
       .filter((option) => option.name.toLowerCase().includes(normalized))
       .map((option) => option.id.toString());
     this.patientInfo.corporateName = value;
-    this.syncPatientInformation();
+    this.assignPatientInfoToService();
   }
 
   onDoctorCodeChange(value: string): void {
@@ -316,7 +314,7 @@ export class PatientInformationComponent {
       this.filteredDoctorOptions = [exactMatch.name];
       this.patientInfo.doctorCode = exactMatch.id.toString();
       this.patientInfo.doctorName = exactMatch.name;
-      this.syncPatientInformation();
+      this.assignPatientInfoToService();
       return;
     }
 
@@ -324,7 +322,7 @@ export class PatientInformationComponent {
       .filter((option) => option.id.toString().toLowerCase().includes(normalized))
       .map((option) => option.name);
     this.patientInfo.doctorCode = value;
-    this.syncPatientInformation();
+    this.assignPatientInfoToService();
   }
 
   onDoctorChange(value: string): void {
@@ -340,7 +338,7 @@ export class PatientInformationComponent {
       this.filteredDoctorCodeOptions = [exactMatch.id.toString()];
       this.patientInfo.doctorCode = exactMatch.id.toString();
       this.patientInfo.doctorName = exactMatch.name;
-      this.syncPatientInformation();
+      this.assignPatientInfoToService();
       return;
     }
 
@@ -348,7 +346,7 @@ export class PatientInformationComponent {
       .filter((option) => option.name.toLowerCase().includes(normalized))
       .map((option) => option.id.toString());
     this.patientInfo.doctorName = value;
-    this.syncPatientInformation();
+    this.assignPatientInfoToService();
   }
 
   @HostListener('document:click', ['$event'])
@@ -384,6 +382,10 @@ export class PatientInformationComponent {
       return [...options];
     }
     return options.filter((option) => option.toLowerCase().includes(normalized));
+  }
+
+  private assignPatientInfoToService(): void {
+    this.createCaseService.createCaseData.patientInformation = this.patientInfo;
   }
 
   private syncLookupInputsFromPatientInfo(): void {

@@ -5,7 +5,7 @@ import {
 } from '../shared/components/tree-table/tree-table.model';
 import { GlobalHttpService } from '../shared/services/global-http.service';
 import {
-  createDefaultPatientSearchCriteriaModel,
+  PatientSearchCriteria,
   PatientSearchListItemApiModel,
   PatientSearchListResponseApiModel,
   PatientSearchCriteriaModel,
@@ -15,8 +15,7 @@ import {
   providedIn: 'root',
 })
 export class PatientListService {
-  patientSearchCriteria: PatientSearchCriteriaModel =
-    createDefaultPatientSearchCriteriaModel();
+  patientSearchCriteria: PatientSearchCriteriaModel = new PatientSearchCriteria();
 
   readonly columnTypes: Record<string, GenericColumnType> = {
     caseRegistrationDate: 'date',
@@ -46,7 +45,7 @@ export class PatientListService {
   }
 
   resetPatientSearchCriteria(): void {
-    this.patientSearchCriteria = createDefaultPatientSearchCriteriaModel();
+    this.patientSearchCriteria = new PatientSearchCriteria();
   }
 
   searchPatients(): void {

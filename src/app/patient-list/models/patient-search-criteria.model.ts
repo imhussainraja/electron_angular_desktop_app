@@ -30,40 +30,51 @@ function formatApiDateTime(date: Date): string {
   return date.toISOString();
 }
 
-export function createDefaultPatientSearchCriteriaModel(): PatientSearchCriteriaModel {
-  const now = new Date();
-  const defaultCaseFrom = new Date(now);
-  const defaultCaseTo = new Date(now);
-  defaultCaseFrom.setHours(0, 0, 0, 0);
-  defaultCaseTo.setHours(23, 59, 0, 0);
+export class PatientSearchCriteria implements PatientSearchCriteriaModel {
+  patientNumber: string = '';
+  patientName: string = '';
+  sex: number = 3;
+  bloodGroup: string = 'All';
+  phone: string = '';
+  nic: string = '';
+  registrationCenter: number = 0;
 
-  return {
-    patientNumber: '',
-    patientName: '',
-    sex: 3,
-    bloodGroup: 'All',
-    phone: '',
-    nic: '',
-    registrationCenter: 0,
-    registrationDateFrom: '2026-04-24',
-    registrationDateTo: '2026-04-24',
-    filterByDate: false,
-    caseNumber: '',
-    bankCases: false,
-    caseRegLocation: 1001,
-    consultantID: 0,
-    referenceID: 0,
-    caseRegFromDate: formatApiDateTime(defaultCaseFrom),
-    caseRegToDate: formatApiDateTime(defaultCaseTo),
-    caseRegFilterByDate: true,
-    userName: '',
-    mrNo: '',
-    cabgNo: '',
-    userID: 0,
-    cardNumber: '',
-    page: 0,
-    pageSize: 0,
-  };
+  registrationDateFrom: string = new Date().toISOString().split('T')[0];
+  registrationDateTo: string = new Date().toISOString().split('T')[0];
+  filterByDate: boolean = false;
+
+  caseNumber: string = '';
+  bankCases: boolean = false;
+  caseRegLocation: number = 1001;
+  consultantID: number = 0;
+  referenceID: number = 0;
+
+  caseRegFromDate: string = (() => {
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    return formatApiDateTime(d);
+  })();
+
+  caseRegToDate: string = (() => {
+    const d = new Date();
+    d.setHours(23, 59, 0, 0);
+    return formatApiDateTime(d);
+  })();
+
+  caseRegFilterByDate: boolean = true;
+
+  userName: string = '';
+  mrNo: string = '';
+  cabgNo: string = '';
+  userID: number = 0;
+  cardNumber: string = '';
+
+  page: number = 0;
+  pageSize: number = 0;
+
+  constructor(init?: Partial<PatientSearchCriteriaModel>) {
+    Object.assign(this, init);
+  }
 }
 
 export interface PatientSearchListItemApiModel {

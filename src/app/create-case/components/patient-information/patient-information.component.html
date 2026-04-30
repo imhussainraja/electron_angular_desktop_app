@@ -16,7 +16,7 @@
           name="patientNumber"
           type="text"
           [readonly]="true"
-          [(ngModel)]="patientInfo.patientNumber"
+          [(ngModel)]="this.createCaseService.createCaseData.patientInformation.patientNumber"
           class="h-8 w-full rounded border border-slate-300 bg-slate-50 px-2 text-sm text-slate-700 outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300"
         />
 
@@ -26,7 +26,7 @@
           name="registrationDate"
           type="text"
           [readonly]="true"
-          [(ngModel)]="patientInfo.registrationDate"
+          [(ngModel)]="this.createCaseService.createCaseData.patientInformation.registrationDate"
           class="h-8 w-full rounded border border-slate-300 bg-slate-50 px-2 text-sm text-slate-700 outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300"
         />
 
@@ -35,7 +35,7 @@
           id="medicalRecordNo"
           name="medicalRecordNo"
           type="text"
-          [(ngModel)]="patientInfo.medicalRecordNo"
+          [(ngModel)]="this.createCaseService.createCaseData.patientInformation.medicalRecordNo"
           (ngModelChange)="syncPatientInformation()"
           class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
         />
@@ -50,7 +50,7 @@
           name="name"
           type="text"
           [readonly]="true"
-          [(ngModel)]="patientInfo.name"
+          [(ngModel)]="this.createCaseService.createCaseData.patientInformation.name"
           class="h-8 w-full rounded border border-slate-300 bg-slate-50 px-2 text-sm text-slate-700 outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300"
         />
 
@@ -59,8 +59,7 @@
           id="dateOfBirth"
           name="dateOfBirth"
           type="date"
-          [(ngModel)]="patientInfo.dateOfBirth"
-          (ngModelChange)="syncPatientInformation()"
+          [(ngModel)]="this.createCaseService.createCaseData.patientInformation.dateOfBirth"
           class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
         />
 
@@ -69,8 +68,7 @@
           id="email"
           name="email"
           type="email"
-          [(ngModel)]="patientInfo.email"
-          (ngModelChange)="syncPatientInformation()"
+          [(ngModel)]="this.createCaseService.createCaseData.patientInformation.email"
           class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
         />
       </div>
@@ -84,7 +82,7 @@
           name="phone"
           type="text"
           [readonly]="true"
-          [(ngModel)]="patientInfo.phone"
+          [(ngModel)]="this.createCaseService.createCaseData.patientInformation.phone"
           class="h-8 w-full rounded border border-slate-300 bg-slate-50 px-2 text-sm text-slate-700 outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300"
         />
 
@@ -94,7 +92,7 @@
           name="ageSex"
           type="text"
           [readonly]="true"
-          [(ngModel)]="patientInfo.ageSex"
+          [(ngModel)]="this.createCaseService.createCaseData.patientInformation.ageSex"
           class="h-8 w-full rounded border border-slate-300 bg-slate-50 px-2 text-sm text-slate-700 outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300"
         />
 
@@ -103,8 +101,7 @@
           id="address"
           name="address"
           type="text"
-          [(ngModel)]="patientInfo.address"
-          (ngModelChange)="syncPatientInformation()"
+          [(ngModel)]="this.createCaseService.createCaseData.patientInformation.address"
           class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
         />
       </div>
@@ -118,17 +115,8 @@
             id="caseIdCode"
             name="caseIdCode"
             type="text"
-            [(ngModel)]="patientInfo.caseIdCode"
-            (ngModelChange)="syncPatientInformation()"
+            [(ngModel)]="this.createCaseService.createCaseData.patientInformation.caseIdCode"
             class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-right text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
-          />
-          <input
-            id="caseIdSuffix"
-            name="caseIdSuffix"
-            type="text"
-            [(ngModel)]="patientInfo.caseIdSuffix"
-            (ngModelChange)="syncPatientInformation()"
-            class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-brand-400 dark:focus:ring-brand-500/20"
           />
         </div>
 

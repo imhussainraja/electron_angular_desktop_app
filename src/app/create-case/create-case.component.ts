@@ -5,8 +5,8 @@ import { PaymentInformationComponent } from './components/payment-information/pa
 import { CommentsChargesComponent } from './components/comments-charges/comments-charges.component';
 import {
   CreateCasePayloadApiModel,
-  createDefaultCreateCasePayloadApiModel,
 } from './models/create-case.model';
+import { CreateCaseService } from './create-case.service';
 
 type CreateCaseTabId = 'test' | 'comments';
 
@@ -28,8 +28,9 @@ interface CreateCaseTabModel {
 })
 export class CreateCaseComponent {
   activeTab: CreateCaseTabId = 'test';
-  createCasePayloadModel: CreateCasePayloadApiModel =
-    createDefaultCreateCasePayloadApiModel();
+  constructor(private createCaseService: CreateCaseService) 
+  {
+  }
 
   readonly tabs: CreateCaseTabModel[] = [
     { id: 'test', label: 'Test' },
@@ -47,4 +48,6 @@ export class CreateCaseComponent {
     }
     this.activeTab = tabId;
   }
+
+
 }

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CreateCaseService } from '../../create-case.service';
 import {
@@ -20,6 +20,9 @@ export class TestInformationComponent implements OnInit {
   private readonly testRatesStorageKey = 'create-case-test-rates';
   testInfo: TestInformationModel;
   testRates: TestRateApiModel[] = [];
+  filteredTestRates: TestRateApiModel[] = [];
+  testNameInput = '';
+  isTestNameOpen = false;
 
   constructor(
     private readonly createCaseService: CreateCaseService,
@@ -30,15 +33,24 @@ export class TestInformationComponent implements OnInit {
       ...testInformation,
       testRows: [...testInformation.testRows],
     };
+    if (this.testInfo.testCode.trim() !== '' || this.testInfo.testName.trim() !== '') {
+      this.testNameInput = `${this.testInfo.testCode}-${this.testInfo.testName}`;
+    }
   }
 
   ngOnInit(): void {
-    const cachedTestRates = this.localStorageService.extract<TestRateApiModel[]>(
+    const cachedTestRates = this.localStorageService.extract<
+      Array<
+        TestRateApiModel | (Partial<TestRateResponseItemApiModel> & { Name?: string })
+      >
+    >(
       this.testRatesStorageKey,
     );
 
     if (Array.isArray(cachedTestRates) && cachedTestRates.length > 0) {
-      this.testRates = cachedTestRates;
+      const normalizedCachedRates = this.normalizeCachedTestRates(cachedTestRates);
+      this.testRates = normalizedCachedRates;
+      this.filteredTestRates = [...normalizedCachedRates];
       return;
     }
 
@@ -46,6 +58,7 @@ export class TestInformationComponent implements OnInit {
       next: (response) => {
         const mappedRates = this.extractTestRates(response);
         this.testRates = mappedRates;
+        this.filteredTestRates = [...mappedRates];
         this.localStorageService.store(this.testRatesStorageKey, mappedRates);
       },
     });
@@ -84,11 +97,62 @@ export class TestInformationComponent implements OnInit {
       testDay: '',
       rate: '',
     };
+    this.testNameInput = '';
+    this.filteredTestRates = [...this.testRates];
     this.syncTestInformation();
+  }
+
+  toggleTestNameInput(): void {
+    this.closeAllDropdowns();
+    this.isTestNameOpen = true;
+  }
+
+  selectTestRate(option: TestRateApiModel): void {
+    this.testNameInput = option.Name;
+    this.isTestNameOpen = false;
+    this.filteredTestRates = [option];
+
+    const [testCode, ...testNameParts] = option.Name.split('-');
+    this.testInfo = {
+      ...this.testInfo,
+      testCode: (testCode || '').trim(),
+      testName: testNameParts.join('-').trim(),
+      rate: option.rate.toString(),
+      testDay: option.reportDate || '',
+    };
+    this.syncTestInformation();
+  }
+
+  onTestNameChange(value: string): void {
+    this.testNameInput = value;
+    this.filteredTestRates = this.filterTestRatesByRegex(value);
+    this.isTestNameOpen = true;
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    this.closeDropdownsIfOutside(event.target);
+  }
+
+  @HostListener('document:focusin', ['$event'])
+  onDocumentFocusIn(event: FocusEvent): void {
+    this.closeDropdownsIfOutside(event.target);
   }
 
   trackByTestRow(index: number, row: TestInformationRowModel): string {
     return `${row.testCode}-${row.testName}-${row.reportingDate}-${index}`;
+  }
+
+  removeTestRow(index: number): void {
+    if (index < 0 || index >= this.testInfo.testRows.length) {
+      return;
+    }
+
+    this.testInfo = {
+      ...this.testInfo,
+      testRows: this.testInfo.testRows.filter((_, rowIndex) => rowIndex !== index),
+    };
+    this.syncTestInformation();
   }
 
   formatReportingDate(value: string): string {
@@ -129,5 +193,64 @@ export class TestInformationComponent implements OnInit {
     }
 
     return [];
+  }
+
+  private normalizeCachedTestRates(
+    cachedItems: Array<TestRateApiModel | (Partial<TestRateResponseItemApiModel> & { Name?: string })>,
+  ): TestRateApiModel[] {
+    return cachedItems
+      .map((item) => {
+        const typedItem = item as Partial<TestRateResponseItemApiModel> & {
+          id?: number;
+          Name?: string;
+          rate?: number;
+          reportDate?: string;
+        };
+
+        const id = Number(typedItem.id);
+        const nameFromPair =
+          (typedItem.code || typedItem.name)
+            ? `${typedItem.code || ''}-${typedItem.name || ''}`.replace(/^-|-$/g, '')
+            : '';
+        const mergedName = (typedItem.Name || nameFromPair).trim();
+
+        if (!Number.isFinite(id) || mergedName === '') {
+          return null;
+        }
+
+        return {
+          id,
+          Name: mergedName,
+          rate: Number.isFinite(Number(typedItem.rate)) ? Number(typedItem.rate) : 0,
+          reportDate: (typedItem.reportDate || '').toString(),
+        };
+      })
+      .filter((item): item is TestRateApiModel => item !== null);
+  }
+
+  private closeAllDropdowns(): void {
+    this.isTestNameOpen = false;
+  }
+
+  private closeDropdownsIfOutside(target: EventTarget | null): void {
+    if (!(target instanceof Element) || !target.closest('[data-dropdown]')) {
+      this.closeAllDropdowns();
+    }
+  }
+
+  private filterTestRatesByRegex(query: string): TestRateApiModel[] {
+    const normalized = query.trim();
+    if (normalized === '') {
+      return [...this.testRates];
+    }
+
+    try {
+      const regex = new RegExp(normalized, 'i');
+      return this.testRates.filter((option) => regex.test(option.Name));
+    } catch {
+      return this.testRates.filter((option) =>
+        option.Name.toLowerCase().includes(normalized.toLowerCase()),
+      );
+    }
   }
 }

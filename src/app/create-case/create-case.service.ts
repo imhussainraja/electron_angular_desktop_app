@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, input } from '@angular/core';
 import { Observable } from 'rxjs';
 import { GlobalHttpService } from '../shared/services/global-http.service';
 import {
@@ -9,6 +9,8 @@ import {
   PatientInformationModel,
   PaymentInformationModel,
   TestInformationModel,
+  CreateCasePayloadApiModel,
+  CreateCasePayload,
 } from './models/create-case.model';
 
 @Injectable({
@@ -16,7 +18,9 @@ import {
 })
 export class CreateCaseService {
   createCaseData: CreateCaseModel = createDefaultCreateCaseModel();
-  constructor(private readonly globalHttpService: GlobalHttpService) {}
+  public createCasePayloadModel: CreateCasePayloadApiModel = new CreateCasePayload();
+  constructor(private readonly globalHttpService: GlobalHttpService) {
+  }
 
   setPatientInformation(patientInformation: PatientInformationModel): void {
     this.createCaseData = {
