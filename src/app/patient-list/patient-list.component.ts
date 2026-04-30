@@ -105,6 +105,7 @@ export class PatientListComponent implements OnInit {
 
   newCase(parent: Record<string, any>): void {
     console.log('New Case:', parent);
+    this.openCreateCaseDialog();
   }
 
   editCase(parent: Record<string, any>): void {
