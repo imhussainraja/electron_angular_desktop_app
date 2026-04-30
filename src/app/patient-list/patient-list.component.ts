@@ -13,6 +13,7 @@ import { PatientListService } from './patient-list.service';
 
 @Component({
   selector: 'app-patient-list-page',
+  providers : [PatientListService],
   templateUrl: './patient-list.component.html',
   styleUrl: './patient-list.component.css',
   imports: [

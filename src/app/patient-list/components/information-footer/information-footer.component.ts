@@ -1,9 +1,5 @@
 import { Component } from '@angular/core';
-
-interface InformationFooterMetricModel {
-  label: string;
-  value: number;
-}
+import { PatientListService } from '../../patient-list.service';
 
 @Component({
   selector: 'app-information-footer',
@@ -12,12 +8,5 @@ interface InformationFooterMetricModel {
   styleUrl: './information-footer.component.css',
 })
 export class InformationFooterComponent {
-  readonly metrics: InformationFooterMetricModel[] = [
-    { label: 'Total Cases:', value: 10 },
-    { label: 'Net:', value: 49260 },
-    { label: 'Paid:', value: 0 },
-    { label: 'Due:', value: 27990 },
-    { label: 'Due Rec.:', value: 20280 },
-    { label: 'Bank Rec.:', value: 0 },
-  ];
+  constructor(public readonly patientListService: PatientListService) {}
 }
