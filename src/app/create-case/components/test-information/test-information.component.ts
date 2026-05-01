@@ -9,6 +9,7 @@ import {
   TestRatesResponseApiModel,
 } from '../../models/create-case.model';
 import { LocalStorageService } from '../../../shared/services/local-storage.service';
+import { DateTimeFormatService } from '../../../shared/services/date-time-format.service';
 
 interface TestRateOptionModel extends TestRateApiModel {
   code: string;
@@ -34,6 +35,7 @@ export class TestInformationComponent implements OnInit {
   constructor(
     private readonly createCaseService: CreateCaseService,
     private readonly localStorageService: LocalStorageService,
+    public readonly dateTimeFormatService: DateTimeFormatService,
   ) {}
 
   ngOnInit(): void {
@@ -66,7 +68,7 @@ export class TestInformationComponent implements OnInit {
       testName: selectedOption.name,
       testDay: this.testInfo.testDay || selectedOption.reportDate || '',
       rate: Number.isFinite(parsedRate) ? parsedRate.toString() : selectedOption.rate.toString(),
-      reportingDate: this.testInfo.reportingDate || selectedOption.reportDate || '',
+      reportingDate: this.testInfo.reportingDate || this.getCurrentIsoDateTime(),
     };
 
     this.dataSource = [row, ...this.dataSource];
@@ -97,7 +99,15 @@ export class TestInformationComponent implements OnInit {
       testName: option.name,
       rate: option.rate.toString(),
       testDay: option.reportDate || '',
-      reportingDate: this.testInfo.reportingDate || option.reportDate || '',
+      reportingDate: this.testInfo.reportingDate || this.getCurrentIsoDateTime(),
+    };
+  }
+
+  onReportingDateChange(value: string): void {
+    const isoDateValue = this.dateTimeFormatService.toIsoUtcString(value);
+    this.testInfo = {
+      ...this.testInfo,
+      reportingDate: isoDateValue || this.getCurrentIsoDateTime(),
     };
   }
 
@@ -130,21 +140,6 @@ export class TestInformationComponent implements OnInit {
       this.createCaseService.createCasePayloadModel.details.filter((_, rowIndex) => rowIndex !== index);
   }
 
-  formatReportingDate(value: string): string {
-    if (value === '') {
-      return '';
-    }
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) {
-      return value;
-    }
-    const day = date.getDate().toString().padStart(2, '0');
-    const month = (date.getMonth() + 1).toString().padStart(2, '0');
-    const year = date.getFullYear();
-    const hours = date.getHours().toString().padStart(2, '0');
-    const minutes = date.getMinutes().toString().padStart(2, '0');
-    return `${day}/${month}/${year} ${hours}:${minutes}`;
-  }
 
   toNumber(value: string): number {
     const parsed = Number(value);
@@ -182,7 +177,7 @@ export class TestInformationComponent implements OnInit {
       rate: this.toNumber(row.rate),
       testStatus: 0,
       conductedAt: 0,
-      reportingDate: row.reportingDate,
+      reportingDate: row.reportingDate || this.getCurrentIsoDateTime(),
       createdBy: this.createCaseService.createCasePayloadModel.createdBy || 'admin',
       status: true,
       templateId: 0,
@@ -280,7 +275,11 @@ export class TestInformationComponent implements OnInit {
       testName: '',
       testDay: '',
       rate: '',
-      reportingDate: '',
+      reportingDate: this.getCurrentIsoDateTime(),
     };
+  }
+
+  private getCurrentIsoDateTime(): string {
+    return new Date().toISOString();
   }
 }
