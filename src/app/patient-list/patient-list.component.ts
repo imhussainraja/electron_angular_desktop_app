@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { SearchCriteriaComponent } from './components/search-criteria/search-criteria.component';
 import { InformationFooterComponent } from './components/information-footer/information-footer.component';
-import { CreateCaseDialogComponent } from './components/create-case-dialog/create-case-dialog.component';
 import { TreeTableComponent } from '../shared/components/tree-table/tree-table.component';
+import { DialogBoxComponent } from '../shared/components/ui/dialog-box/dialog-box.component';
+import { CreateCaseComponent } from '../create-case/create-case.component';
 import {
   GenericColumnType,
   GenericTreeTableNode,
@@ -20,13 +21,14 @@ import { PatientInformationHeaderInputModel } from '../create-case/models/create
   imports: [
     SearchCriteriaComponent,
     InformationFooterComponent,
-    CreateCaseDialogComponent,
+    DialogBoxComponent,
+    CreateCaseComponent,
     TreeTableComponent,
   ],
 })
 export class PatientListComponent implements OnInit {
   patientInformation : PatientInformationHeaderInputModel = new PatientInformationHeaderInputModel();
-  createCaseDialogOpen = true;
+  createCaseDialogOpen = false;
 
   actions: TreeTableAction[] = [
     {

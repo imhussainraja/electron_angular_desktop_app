@@ -22,7 +22,11 @@
     <app-information-footer class="block h-full"></app-information-footer>
   </div>
 
-  @if (createCaseDialogOpen) {
-    <app-create-case-dialog (closeDialog)="closeCreateCaseDialog()"></app-create-case-dialog>
-  }
+  <app-dialog-box
+    [isOpen]="createCaseDialogOpen"
+    [title]="'Create Case'"
+    (closeDialog)="closeCreateCaseDialog()"
+  >
+    <app-create-case [patientHeaderInput]="patientInformation"></app-create-case>
+  </app-dialog-box>
 </div>
