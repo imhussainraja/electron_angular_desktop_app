@@ -32,10 +32,13 @@ export class CreateCaseService {
 
     const discountPercent = Math.round(this.toNumber(payload.discount));
     const discountAmount = Math.round((payload.totalAmount * discountPercent) / 100);
-    payload.netAmount = payload.totalAmount - discountAmount;
-
     payload.less = Math.round(this.toNumber(payload.less));
-    payload.paidAmount = payload.less;
+    payload.netAmount = payload.totalAmount - discountAmount - payload.less;
+    if (payload.netAmount < 0) {
+      payload.netAmount = 0;
+    }
+
+    payload.paidAmount = Math.round(this.toNumber(payload.paidAmount));
     payload.due = payload.netAmount - payload.paidAmount;
 
     if (payload.due < 0) {
