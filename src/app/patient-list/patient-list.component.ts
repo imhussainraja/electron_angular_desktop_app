@@ -67,7 +67,7 @@ export class PatientListComponent implements OnInit {
   constructor(public readonly patientListService: PatientListService) {}
 
   ngOnInit(): void {
-    this.patientListService.searchPatients();
+    // this.patientListService.searchPatients();
   }
 
   onTableAction(event: TreeTableActionEvent): void {
