@@ -232,6 +232,14 @@ layer(base);
   @apply relative flex items-center w-full gap-3 px-3 py-2 font-medium rounded-lg text-theme-sm;
 }
 
+@utility bg-blueGrade {
+  background-color: #1b5192;
+}
+@utility bg-blueGrade-100 {
+  background-color: #0c3d78;
+}
+
+
 @utility menu-item-active {
   @apply bg-[#1F67C6] text-white shadow-[0_6px_16px_rgba(7,46,96,0.35)] dark:bg-brand-500/[0.12] dark:text-brand-400 dark:shadow-none;
 }
