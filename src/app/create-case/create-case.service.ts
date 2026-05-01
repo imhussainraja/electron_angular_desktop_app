@@ -6,6 +6,7 @@ import {
   TestRatesResponseApiModel,
   CreateCasePayloadApiModel,
   CreateCasePayload,
+  PatientInformationHeaderInputModel,
 } from './models/create-case.model';
 
 @Injectable({
@@ -14,6 +15,7 @@ import {
 export class CreateCaseService {
   public totalTests = 0;
   public createCasePayloadModel: CreateCasePayloadApiModel = new CreateCasePayload();
+  public paymentInformation : PatientInformationHeaderInputModel = new PatientInformationHeaderInputModel();
   constructor(private readonly globalHttpService: GlobalHttpService) {
   }
 

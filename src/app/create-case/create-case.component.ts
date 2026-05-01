@@ -1,15 +1,15 @@
-import { Component } from '@angular/core';
+import { Component,Input, OnChanges } from '@angular/core';
 import { PatientInformationComponent } from './components/patient-information/patient-information.component';
 import { TestInformationComponent } from './components/test-information/test-information.component';
 import { PaymentInformationComponent } from './components/payment-information/payment-information.component';
 import { CommentsChargesComponent } from './components/comments-charges/comments-charges.component';
 import {
   CreateCasePayloadApiModel,
+  PatientInformationHeaderInputModel,
 } from './models/create-case.model';
 import { CreateCaseService } from './create-case.service';
 
 type CreateCaseTabId = 'test' | 'comments';
-
 interface CreateCaseTabModel {
   id: CreateCaseTabId | 'disabled';
   label: string;
@@ -26,11 +26,23 @@ interface CreateCaseTabModel {
   templateUrl: './create-case.component.html',
   styleUrl: './create-case.component.css',
 })
-export class CreateCaseComponent {
+export class CreateCaseComponent implements OnChanges {
   activeTab: CreateCaseTabId = 'test';
+
+  @Input() patientHeaderInput: PatientInformationHeaderInputModel = new PatientInformationHeaderInputModel();
   constructor(private createCaseService: CreateCaseService) 
   {
-    
+
+  }
+
+  ngOnChanges(changes: any): void {
+    if ('patientHeaderInput' in changes) {
+      const nextValue = changes['patientHeaderInput'].currentValue as PatientInformationHeaderInputModel | null | undefined;
+      if (!nextValue) {
+        return;
+      }
+      this.createCaseService.paymentInformation = { ...nextValue };
+    }
   }
 
   readonly tabs: CreateCaseTabModel[] = [

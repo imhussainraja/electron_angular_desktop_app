@@ -12,18 +12,7 @@ import { DateTimeFormatService } from '../../../shared/services/date-time-format
   styleUrl: './patient-information.component.css',
 })
 export class PatientInformationComponent implements OnChanges {
-  @Input() patientHeaderInput: PatientInformationHeaderInputModel = {
-    patientId: null,
-    patientNumber: '',
-    registrationDate: '',
-    medicalRecordNo: '',
-    name: '',
-    dateOfBirth: '',
-    email: '',
-    phone: '',
-    ageSex: '',
-    address: '',
-  };
+  @Input() patientHeaderInput: PatientInformationHeaderInputModel = new PatientInformationHeaderInputModel();
 
   private readonly centerLookupOptions: Array<{ id: number; name: string }> = [
     { id: 1, name: 'Default' },

@@ -27,6 +27,22 @@ export interface PatientInformationModel {
   comments: string;
 }
 
+export interface PaymentInformationModel {
+  reportingDate: string;
+  paymentBy: string;
+  bankPaid: boolean;
+  bankPaidPhone: string;
+  totalTests: number;
+  discount: number;
+  lessAmount: number;
+  totalAmount: number;
+  grandTotal: number;
+  totalPaid: number;
+  balance: number;
+  paidAmount: number;
+  bankPaidAmount: number;
+  dueReceived: number;
+}
 export interface PatientInformationInputModel {
   patientId: number | null;
   patientNumber: string;
@@ -64,18 +80,7 @@ export interface PatientBasicInfoInputModel {
   phone: string;
 }
 
-export interface PatientInformationHeaderInputModel {
-  patientId: number | null;
-  patientNumber: string;
-  registrationDate: string;
-  medicalRecordNo: string ;
-  name: string;
-  dateOfBirth: string;
-  email: string;
-  phone: string;
-  ageSex: string;
-  address: string;
-}
+
 
 export interface TestInformationModel {
   testCode: string;
@@ -91,23 +96,6 @@ export interface TestInformationRowModel {
   testName: string;
   rate: number;
   reportingDate: string;
-}
-
-export interface PaymentInformationModel {
-  reportingDate: string;
-  paymentBy: string;
-  bankPaid: boolean;
-  bankPaidPhone: string;
-  totalTests: number;
-  discount: number;
-  lessAmount: number;
-  totalAmount: number;
-  grandTotal: number;
-  totalPaid: number;
-  balance: number;
-  paidAmount: number;
-  bankPaidAmount: number;
-  dueReceived: number;
 }
 
 export interface CreateCaseModel {
@@ -343,6 +331,36 @@ export class CreateCasePayload implements CreateCasePayloadApiModel {
     Object.assign(this, init);
   }
 }
+
+export interface PatientInformationHeaderInputModel {
+  caseId :number;
+  patientId: number | null;
+  CaseNumber: string;
+  patientNumber: string;
+  registrationDate: string;
+  medicalRecordNo: string ;
+  name: string;
+  dateOfBirth: string;
+  email: string;
+  phone: string;
+  ageSex: string;
+  address: string;
+}
+export class PatientInformationHeaderInputModel implements PatientInformationHeaderInputModel {
+  patientId: number | null = null;
+  patientNumber: string = '';
+  registrationDate: string = new Date().toISOString();
+  medicalRecordNo: string = '';
+  name: string = '';
+  dateOfBirth: string = '';
+  email: string = '';
+  phone: string = '';
+  ageSex: string = '';
+  address: string = '';
+  caseId: number = 0;
+  CaseNumber: string = '';
+}
+
 
 export interface tableDataModel {
   id: number;

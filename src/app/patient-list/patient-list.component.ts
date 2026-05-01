@@ -10,6 +10,7 @@ import {
   TreeTableActionEvent,
 } from '../shared/components/tree-table/tree-table.model';
 import { PatientListService } from './patient-list.service';
+import { PatientInformationHeaderInputModel } from '../create-case/models/create-case.model';
 
 @Component({
   selector: 'app-patient-list-page',
@@ -24,7 +25,7 @@ import { PatientListService } from './patient-list.service';
   ],
 })
 export class PatientListComponent implements OnInit {
-
+  patientInformation : PatientInformationHeaderInputModel = new PatientInformationHeaderInputModel();
   createCaseDialogOpen = true;
 
   actions: TreeTableAction[] = [
@@ -105,6 +106,16 @@ export class PatientListComponent implements OnInit {
 
   newCase(parent: Record<string, any>): void {
     console.log('New Case:', parent);
+    if (parent) {
+      console.log('Patient ID for new case:', parent['patientID']);
+      this.patientInformation.patientId = parent['patientID'];
+      this.patientInformation.name = parent['patientName'];
+      this.patientInformation.ageSex = parent['ageSex'];
+      this.patientInformation.phone = parent['phone'];
+      this.patientInformation.caseId =  parent['caseID'];
+      this.patientInformation.CaseNumber = parent['caseNumber'];
+    }
+
     this.openCreateCaseDialog();
   }
 
