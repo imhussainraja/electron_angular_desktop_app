@@ -76,17 +76,11 @@ export class SearchCriteriaComponent {
     public readonly dateTimeFormatService: DateTimeFormatService,
   ) {
     this.criteria = { ...this.patientListService.patientSearchCriteria };
-    this.syncCenterInputsFromCriteria();
-    this.syncDoctorInputsFromCriteria();
-    this.syncCorporateInputsFromCriteria();
   }
 
   search(): void {
     this.patientListService.setPatientSearchCriteria(this.criteria);
     this.criteria = { ...this.patientListService.patientSearchCriteria };
-    this.syncCenterInputsFromCriteria();
-    this.syncDoctorInputsFromCriteria();
-    this.syncCorporateInputsFromCriteria();
   }
 
   reset(): void {
@@ -98,9 +92,6 @@ export class SearchCriteriaComponent {
     this.filteredDoctorOptions = [...this.doctorOptions];
     this.filteredCorporateIdOptions = [...this.corporateIdOptions];
     this.filteredCorporateOptions = [...this.corporateOptions];
-    this.syncCenterInputsFromCriteria();
-    this.syncDoctorInputsFromCriteria();
-    this.syncCorporateInputsFromCriteria();
     this.closeAllDropdowns();
   }
 
@@ -347,50 +338,11 @@ export class SearchCriteriaComponent {
     return options.filter((option) => option.toLowerCase().includes(normalized));
   }
 
-  private syncCenterInputsFromCriteria(): void {
-    const selectedCenter = this.centerLookupOptions.find(
-      (option) => option.id === Number(this.criteria.caseRegLocation),
-    );
 
-    if (!selectedCenter) {
-      this.centerIdInput = '';
-      this.centerNameInput = '';
-      return;
-    }
 
-    this.centerIdInput = selectedCenter.id.toString();
-    this.centerNameInput = selectedCenter.name;
-  }
 
-  private syncDoctorInputsFromCriteria(): void {
-    const selectedDoctor = this.doctorLookupOptions.find(
-      (option) => option.id === Number(this.criteria.consultantID),
-    );
 
-    if (!selectedDoctor) {
-      this.doctorIdInput = '';
-      this.doctorNameInput = '';
-      return;
-    }
 
-    this.doctorIdInput = selectedDoctor.id.toString();
-    this.doctorNameInput = selectedDoctor.name;
-  }
-
-  private syncCorporateInputsFromCriteria(): void {
-    const selectedCorporate = this.corporateLookupOptions.find(
-      (option) => option.id === Number(this.criteria.referenceID),
-    );
-
-    if (!selectedCorporate) {
-      this.corporateIdInput = '';
-      this.corporateNameInput = '';
-      return;
-    }
-
-    this.corporateIdInput = selectedCorporate.id.toString();
-    this.corporateNameInput = selectedCorporate.name;
-  }
 }
 
 

@@ -1,4 +1,34 @@
 export interface PatientInformationModel {
+  patientId: number | null;
+  patientNumber: string;
+  registrationDate: string;
+  medicalRecordNo: string;
+  name: string;
+  dateOfBirth: string;
+  email: string;
+  phone: string;
+  ageSex: string;
+  address: string;
+  caseIdCode: string;
+  caseIdSuffix: string;
+  caseDateTime: string;
+  regLocationCode: string;
+  regLocationName: string;
+  destLocationCode: string;
+  destLocationName: string;
+  corporateCode: string;
+  corporateName: string;
+  doctorCode: string;
+  doctorName: string;
+  corporate2ndCode: string;
+  corporate2ndName: string;
+  doctor2ndCode: string;
+  doctor2ndName: string;
+  comments: string;
+}
+
+export interface PatientInformationInputModel {
+  patientId: number | null;
   patientNumber: string;
   registrationDate: string;
   medicalRecordNo: string;
@@ -27,10 +57,24 @@ export interface PatientInformationModel {
 }
 
 export interface PatientBasicInfoInputModel {
+  patientId: number | null;
   patientNumber: string;
   patientName: string;
   ageSex: string;
   phone: string;
+}
+
+export interface PatientInformationHeaderInputModel {
+  patientId: number | null;
+  patientNumber: string;
+  registrationDate: string;
+  medicalRecordNo: string ;
+  name: string;
+  dateOfBirth: string;
+  email: string;
+  phone: string;
+  ageSex: string;
+  address: string;
 }
 
 export interface TestInformationModel {
@@ -190,6 +234,7 @@ export function createDefaultCreateCaseModel(): CreateCaseModel {
 
   return {
     patientInformation: {
+      patientId: null,
       patientNumber: '1001-26-33338',
       registrationDate: formatDateTimeInput(now),
       medicalRecordNo: '',
@@ -297,4 +342,13 @@ export class CreateCasePayload implements CreateCasePayloadApiModel {
   constructor(init?: Partial<CreateCasePayloadApiModel>) {
     Object.assign(this, init);
   }
+}
+
+export interface tableDataModel {
+  id: number;
+  testCode: string;
+  testName: string;
+  rate: string;
+  reportingDate: string;
+  testDay?: string;
 }

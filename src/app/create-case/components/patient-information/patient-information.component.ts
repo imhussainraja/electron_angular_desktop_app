@@ -1,7 +1,9 @@
-import { Component, HostListener } from '@angular/core';
+import { Component, HostListener, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CreateCaseService } from '../../create-case.service';
-import { PatientInformationModel } from '../../models/create-case.model';
+import {
+  PatientInformationHeaderInputModel,
+} from '../../models/create-case.model';
 import { DateTimeFormatService } from '../../../shared/services/date-time-format.service';
 @Component({
   selector: 'app-patient-information',
@@ -9,7 +11,20 @@ import { DateTimeFormatService } from '../../../shared/services/date-time-format
   templateUrl: './patient-information.component.html',
   styleUrl: './patient-information.component.css',
 })
-export class PatientInformationComponent {
+export class PatientInformationComponent implements OnChanges {
+  @Input() patientHeaderInput: PatientInformationHeaderInputModel = {
+    patientId: null,
+    patientNumber: '',
+    registrationDate: '',
+    medicalRecordNo: '',
+    name: '',
+    dateOfBirth: '',
+    email: '',
+    phone: '',
+    ageSex: '',
+    address: '',
+  };
+
   private readonly centerLookupOptions: Array<{ id: number; name: string }> = [
     { id: 1, name: 'Default' },
     { id: 3, name: 'FinalTest' },
@@ -37,7 +52,7 @@ export class PatientInformationComponent {
   readonly corporateIdOptions: string[] = this.corporateLookupOptions.map((option) => option.id.toString());
   readonly corporateOptions: string[] = this.corporateLookupOptions.map((option) => option.name);
 
-  patientInfo: PatientInformationModel;
+  caseIdCode = '';
 
   isRegLocationCodeOpen = false;
   isRegLocationOpen = false;
@@ -70,8 +85,20 @@ export class PatientInformationComponent {
     public createCaseService: CreateCaseService,
     public dateTimeFormatService: DateTimeFormatService
   ) {
-    this.patientInfo = this.createCaseService.createCaseData.patientInformation;
-    this.syncLookupInputsFromPatientInfo();
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if ('patientHeaderInput' in changes) {
+      const nextValue = changes['patientHeaderInput'].currentValue as PatientInformationHeaderInputModel | null | undefined;
+      if (!nextValue) {
+        return;
+      }
+      this.createCaseService.createCasePayloadModel.patientId = nextValue.patientId;
+    }
+  }
+
+  onCaseDateTimeChange(value: string): void {
+    this.createCaseService.createCasePayloadModel.registrationDate = this.dateTimeFormatService.toIsoUtcString(value);
   }
 
   toggleRegLocationCodeInput(): void {
@@ -165,8 +192,6 @@ export class PatientInformationComponent {
       this.regLocationNameInput = exactMatch.name;
       this.filteredRegLocationCodeOptions = [exactMatch.id.toString()];
       this.filteredRegLocationOptions = [exactMatch.name];
-      this.patientInfo.regLocationCode = exactMatch.id.toString();
-      this.patientInfo.regLocationName = exactMatch.name;
       this.createCaseService.createCasePayloadModel.registrationLocation = exactMatch.id;
       return;
     }
@@ -174,7 +199,7 @@ export class PatientInformationComponent {
     this.filteredRegLocationOptions = this.centerLookupOptions
       .filter((option) => option.id.toString().toLowerCase().includes(normalized))
       .map((option) => option.name);
-    this.patientInfo.regLocationCode = value;
+    this.createCaseService.createCasePayloadModel.registrationLocation = null;
   }
 
   onRegLocationChange(value: string): void {
@@ -188,8 +213,6 @@ export class PatientInformationComponent {
       this.regLocationCodeInput = exactMatch.id.toString();
       this.filteredRegLocationOptions = [exactMatch.name];
       this.filteredRegLocationCodeOptions = [exactMatch.id.toString()];
-      this.patientInfo.regLocationCode = exactMatch.id.toString();
-      this.patientInfo.regLocationName = exactMatch.name;
       this.createCaseService.createCasePayloadModel.registrationLocation = exactMatch.id;
       return;
     }
@@ -197,8 +220,7 @@ export class PatientInformationComponent {
     this.filteredRegLocationCodeOptions = this.centerLookupOptions
       .filter((option) => option.name.toLowerCase().includes(normalized))
       .map((option) => option.id.toString());
-    this.patientInfo.regLocationName = value;
-    this.assignPatientInfoToService();
+    this.createCaseService.createCasePayloadModel.registrationLocation = null;
   }
 
   onDestLocationCodeChange(value: string): void {
@@ -212,8 +234,6 @@ export class PatientInformationComponent {
       this.destLocationNameInput = exactMatch.name;
       this.filteredDestLocationCodeOptions = [exactMatch.id.toString()];
       this.filteredDestLocationOptions = [exactMatch.name];
-      this.patientInfo.destLocationCode = exactMatch.id.toString();
-      this.patientInfo.destLocationName = exactMatch.name;
       this.createCaseService.createCasePayloadModel.destinationLocation = exactMatch.id;
       return;
     }
@@ -221,8 +241,7 @@ export class PatientInformationComponent {
     this.filteredDestLocationOptions = this.centerLookupOptions
       .filter((option) => option.id.toString().toLowerCase().includes(normalized))
       .map((option) => option.name);
-    this.patientInfo.destLocationCode = value;
-    this.assignPatientInfoToService();
+    this.createCaseService.createCasePayloadModel.destinationLocation = null;
   }
 
   onDestLocationChange(value: string): void {
@@ -236,8 +255,6 @@ export class PatientInformationComponent {
       this.destLocationCodeInput = exactMatch.id.toString();
       this.filteredDestLocationOptions = [exactMatch.name];
       this.filteredDestLocationCodeOptions = [exactMatch.id.toString()];
-      this.patientInfo.destLocationCode = exactMatch.id.toString();
-      this.patientInfo.destLocationName = exactMatch.name;
       this.createCaseService.createCasePayloadModel.destinationLocation = exactMatch.id;
       return;
     }
@@ -245,8 +262,7 @@ export class PatientInformationComponent {
     this.filteredDestLocationCodeOptions = this.centerLookupOptions
       .filter((option) => option.name.toLowerCase().includes(normalized))
       .map((option) => option.id.toString());
-    this.patientInfo.destLocationName = value;
-    this.assignPatientInfoToService();
+    this.createCaseService.createCasePayloadModel.destinationLocation = null;
   }
 
   onCorporateCodeChange(value: string): void {
@@ -260,20 +276,18 @@ export class PatientInformationComponent {
       this.corporateNameInput = exactMatch.name;
       this.filteredCorporateCodeOptions = [exactMatch.id.toString()];
       this.filteredCorporateOptions = [exactMatch.name];
-      this.patientInfo.corporateCode = exactMatch.id.toString();
-      this.patientInfo.corporateName = exactMatch.name;
 
       this.createCaseService.createCasePayloadModel.referenceId = exactMatch.id;
       this.createCaseService.createCasePayloadModel.referenceName = exactMatch.name;
-      
+
       return;
     }
 
     this.filteredCorporateOptions = this.corporateLookupOptions
       .filter((option) => option.id.toString().toLowerCase().includes(normalized))
       .map((option) => option.name);
-    this.patientInfo.corporateCode = value;
-    this.assignPatientInfoToService();
+    this.createCaseService.createCasePayloadModel.referenceId = null;
+    this.createCaseService.createCasePayloadModel.referenceName = this.corporateNameInput;
   }
 
   onCorporateChange(value: string): void {
@@ -287,20 +301,18 @@ export class PatientInformationComponent {
       this.corporateCodeInput = exactMatch.id.toString();
       this.filteredCorporateOptions = [exactMatch.name];
       this.filteredCorporateCodeOptions = [exactMatch.id.toString()];
-      this.patientInfo.corporateCode = exactMatch.id.toString();
-      this.patientInfo.corporateName = exactMatch.name;
 
       this.createCaseService.createCasePayloadModel.referenceId = exactMatch.id;
       this.createCaseService.createCasePayloadModel.referenceName = exactMatch.name;
-      
+
       return;
     }
 
     this.filteredCorporateCodeOptions = this.corporateLookupOptions
       .filter((option) => option.name.toLowerCase().includes(normalized))
       .map((option) => option.id.toString());
-    this.patientInfo.corporateName = value;
-    this.assignPatientInfoToService();
+    this.createCaseService.createCasePayloadModel.referenceId = null;
+    this.createCaseService.createCasePayloadModel.referenceName = value;
   }
 
   onDoctorCodeChange(value: string): void {
@@ -314,20 +326,18 @@ export class PatientInformationComponent {
       this.doctorNameInput = exactMatch.name;
       this.filteredDoctorCodeOptions = [exactMatch.id.toString()];
       this.filteredDoctorOptions = [exactMatch.name];
-      this.patientInfo.doctorCode = exactMatch.id.toString();
-      this.patientInfo.doctorName = exactMatch.name;
 
       this.createCaseService.createCasePayloadModel.consultantId = exactMatch.id;
       this.createCaseService.createCasePayloadModel.consultantName = exactMatch.name;
-      
+
       return;
     }
 
     this.filteredDoctorOptions = this.doctorLookupOptions
       .filter((option) => option.id.toString().toLowerCase().includes(normalized))
       .map((option) => option.name);
-    this.patientInfo.doctorCode = value;
-    this.assignPatientInfoToService();
+    this.createCaseService.createCasePayloadModel.consultantId = null;
+    this.createCaseService.createCasePayloadModel.consultantName = this.doctorNameInput;
   }
 
   onDoctorChange(value: string): void {
@@ -341,20 +351,18 @@ export class PatientInformationComponent {
       this.doctorCodeInput = exactMatch.id.toString();
       this.filteredDoctorOptions = [exactMatch.name];
       this.filteredDoctorCodeOptions = [exactMatch.id.toString()];
-      this.patientInfo.doctorCode = exactMatch.id.toString();
-      this.patientInfo.doctorName = exactMatch.name;
 
       this.createCaseService.createCasePayloadModel.consultantId = exactMatch.id;
       this.createCaseService.createCasePayloadModel.consultantName = exactMatch.name;
-     
+
       return;
     }
 
     this.filteredDoctorCodeOptions = this.doctorLookupOptions
       .filter((option) => option.name.toLowerCase().includes(normalized))
       .map((option) => option.id.toString());
-    this.patientInfo.doctorName = value;
-    this.assignPatientInfoToService();
+    this.createCaseService.createCasePayloadModel.consultantId = null;
+    this.createCaseService.createCasePayloadModel.consultantName = value;
   }
 
   @HostListener('document:click', ['$event'])
@@ -390,60 +398,5 @@ export class PatientInformationComponent {
       return [...options];
     }
     return options.filter((option) => option.toLowerCase().includes(normalized));
-  }
-
-  private assignPatientInfoToService(): void {
-    this.createCaseService.createCaseData.patientInformation = this.patientInfo;
-  }
-
-  private syncLookupInputsFromPatientInfo(): void {
-    this.syncRegLocationInputsFromPatientInfo();
-    this.syncDestLocationInputsFromPatientInfo();
-    this.syncCorporateInputsFromPatientInfo();
-    this.syncDoctorInputsFromPatientInfo();
-  }
-
-  private syncRegLocationInputsFromPatientInfo(): void {
-    const selectedLocation = this.centerLookupOptions.find(
-      (option) =>
-        option.id.toString() === this.patientInfo.regLocationCode ||
-        option.name.toLowerCase() === this.patientInfo.regLocationName.trim().toLowerCase(),
-    );
-
-    this.regLocationCodeInput = selectedLocation?.id.toString() ?? this.patientInfo.regLocationCode;
-    this.regLocationNameInput = selectedLocation?.name ?? this.patientInfo.regLocationName;
-  }
-
-  private syncDestLocationInputsFromPatientInfo(): void {
-    const selectedLocation = this.centerLookupOptions.find(
-      (option) =>
-        option.id.toString() === this.patientInfo.destLocationCode ||
-        option.name.toLowerCase() === this.patientInfo.destLocationName.trim().toLowerCase(),
-    );
-
-    this.destLocationCodeInput = selectedLocation?.id.toString() ?? this.patientInfo.destLocationCode;
-    this.destLocationNameInput = selectedLocation?.name ?? this.patientInfo.destLocationName;
-  }
-
-  private syncCorporateInputsFromPatientInfo(): void {
-    const selectedCorporate = this.corporateLookupOptions.find(
-      (option) =>
-        option.id.toString() === this.patientInfo.corporateCode ||
-        option.name.toLowerCase() === this.patientInfo.corporateName.trim().toLowerCase(),
-    );
-
-    this.corporateCodeInput = selectedCorporate?.id.toString() ?? this.patientInfo.corporateCode;
-    this.corporateNameInput = selectedCorporate?.name ?? this.patientInfo.corporateName;
-  }
-
-  private syncDoctorInputsFromPatientInfo(): void {
-    const selectedDoctor = this.doctorLookupOptions.find(
-      (option) =>
-        option.id.toString() === this.patientInfo.doctorCode ||
-        option.name.toLowerCase() === this.patientInfo.doctorName.trim().toLowerCase(),
-    );
-
-    this.doctorCodeInput = selectedDoctor?.id.toString() ?? this.patientInfo.doctorCode;
-    this.doctorNameInput = selectedDoctor?.name ?? this.patientInfo.doctorName;
   }
 }

@@ -3,13 +3,17 @@ import { FormsModule } from '@angular/forms';
 import { CreateCaseService } from '../../create-case.service';
 import {
   CreateCaseDetailApiModel,
+  tableDataModel,
   TestRateApiModel,
   TestRateResponseItemApiModel,
   TestRatesResponseApiModel,
-  TestInformationModel,
-  TestInformationRowModel,
 } from '../../models/create-case.model';
 import { LocalStorageService } from '../../../shared/services/local-storage.service';
+
+interface TestRateOptionModel extends TestRateApiModel {
+  code: string;
+  name: string;
+}
 
 @Component({
   selector: 'app-test-information',
@@ -19,113 +23,61 @@ import { LocalStorageService } from '../../../shared/services/local-storage.serv
 })
 export class TestInformationComponent implements OnInit {
   private readonly testRatesStorageKey = 'create-case-test-rates';
-  testInfo: TestInformationModel;
-  dataSource: TestInformationRowModel[] = [];
-  testRates: TestRateApiModel[] = [];
-  filteredTestRates: TestRateApiModel[] = [];
+
+  testInfo: tableDataModel = this.createEmptyTestInfo();
+  dataSource: tableDataModel[] = [];
+  testRates: TestRateOptionModel[] = [];
+  filteredTestRates: TestRateOptionModel[] = [];
   testNameInput = '';
   isTestNameOpen = false;
 
   constructor(
     private readonly createCaseService: CreateCaseService,
     private readonly localStorageService: LocalStorageService,
-  ) {
-    const testInformation = this.createCaseService.createCaseData.testInformation;
-    this.testInfo = {
-      ...testInformation,
-      testRows: [...testInformation.testRows],
-    };
-    this.dataSource = [...this.testInfo.testRows];
-    if (this.testInfo.testCode.trim() !== '' || this.testInfo.testName.trim() !== '') {
-      this.testNameInput = `${this.testInfo.testCode}-${this.testInfo.testName}`;
-    }
-  }
+  ) {}
 
   ngOnInit(): void {
-    const cachedTestRates = this.localStorageService.extract<
-      Array< TestRateApiModel | (Partial<TestRateResponseItemApiModel> & { Name?: string })>
-    >(
-      this.testRatesStorageKey,
-    );
+    const cachedTestRates = this.localStorageService.extract<any>(this.testRatesStorageKey);
 
     if (Array.isArray(cachedTestRates) && cachedTestRates.length > 0) {
-      const normalizedCachedRates = this.normalizeCachedTestRates(cachedTestRates);
-      this.testRates = normalizedCachedRates;
-      this.filteredTestRates = [...normalizedCachedRates];
+      this.setTestRates(cachedTestRates as TestRateOptionModel[]);
       return;
     }
 
     this.createCaseService.getTestRates(1, 1, 0, 1001).subscribe({
       next: (response) => {
-        const mappedRates = this.extractTestRates(response);
-        this.testRates = mappedRates;
-        this.filteredTestRates = [...mappedRates];
-        this.localStorageService.store(this.testRatesStorageKey, mappedRates);
+        const apiRates = this.extractTestRates(response);
+        this.localStorageService.store(this.testRatesStorageKey, apiRates);
+        this.setTestRates(apiRates);
       },
     });
   }
 
-  syncTestInformation(): void {
-    this.createCaseService.setTestInformation(this.testInfo);
-    const testInformation = this.createCaseService.createCaseData.testInformation;
-    this.testInfo = {
-      ...testInformation,
-      testRows: [...testInformation.testRows],
-    };
-    this.dataSource = [...this.testInfo.testRows];
-  }
-
-  addTestRow(): void {
-    const testCode = this.testInfo.testCode.trim();
-    const testName = this.testInfo.testName.trim();
-
-    if (testCode === '' || testName === '') {
+  addTestRow(selectedTestId?: number): void {
+    const selectedOption = this.findTestRateById(selectedTestId ?? this.testInfo.id);
+    if (!selectedOption) {
       return;
     }
 
-    const parsedRate = Number.parseFloat(this.testInfo.rate);
-    const row: TestInformationRowModel = {
-      testCode,
-      testName,
-      rate: Number.isFinite(parsedRate) ? parsedRate : 0,
-      reportingDate: this.testInfo.reportingDate,
-    };
-    const parsedTestId = Number.parseInt(testCode, 10);
-    const detail: CreateCaseDetailApiModel = {
-      testId: Number.isFinite(parsedTestId) ? parsedTestId : 0,
-      testName,
-      rate: row.rate,
-      testStatus: 0,
-      conductedAt: 0,
-      reportingDate: row.reportingDate,
-      createdBy: this.createCaseService.createCasePayloadModel.createdBy || 'admin',
-      status: true,
-      templateId: 0,
-      comments: null,
-      isDelayed: false,
-      conductedBy: '',
-      approvedBy: null,
-      externalSystemDetailId: null,
-      syncDateTime: null,
-      instrument: null,
-      outsource: null,
+    const parsedRate = Number.parseFloat(this.testInfo.rate || selectedOption.rate.toString());
+    const row: tableDataModel = {
+      id: selectedOption.id,
+      testCode: selectedOption.code,
+      testName: selectedOption.name,
+      testDay: this.testInfo.testDay || selectedOption.reportDate || '',
+      rate: Number.isFinite(parsedRate) ? parsedRate.toString() : selectedOption.rate.toString(),
+      reportingDate: this.testInfo.reportingDate || selectedOption.reportDate || '',
     };
 
-    this.testInfo = {
-      ...this.testInfo,
-      testRows: [row, ...this.testInfo.testRows],
-      testCode: '',
-      testName: '',
-      testDay: '',
-      rate: '',
-    };
-    this.testNameInput = '';
-    this.filteredTestRates = [...this.testRates];
+    this.dataSource = [row, ...this.dataSource];
     this.createCaseService.createCasePayloadModel.details = [
-      detail,
+      this.mapRowToDetail(row),
       ...this.createCaseService.createCasePayloadModel.details,
     ];
-    this.syncTestInformation();
+
+    this.testInfo = this.createEmptyTestInfo();
+    this.testNameInput = '';
+    this.filteredTestRates = [...this.testRates];
   }
 
   toggleTestNameInput(): void {
@@ -133,20 +85,20 @@ export class TestInformationComponent implements OnInit {
     this.isTestNameOpen = true;
   }
 
-  selectTestRate(option: TestRateApiModel): void {
+  selectTestRate(option: TestRateOptionModel): void {
     this.testNameInput = option.Name;
     this.isTestNameOpen = false;
     this.filteredTestRates = [option];
 
-    const [testCode, ...testNameParts] = option.Name.split('-');
     this.testInfo = {
       ...this.testInfo,
-      testCode: (testCode || '').trim(),
-      testName: testNameParts.join('-').trim(),
+      id: option.id,
+      testCode: option.code,
+      testName: option.name,
       rate: option.rate.toString(),
       testDay: option.reportDate || '',
+      reportingDate: this.testInfo.reportingDate || option.reportDate || '',
     };
-    this.syncTestInformation();
   }
 
   onTestNameChange(value: string): void {
@@ -165,23 +117,17 @@ export class TestInformationComponent implements OnInit {
     this.closeDropdownsIfOutside(event.target);
   }
 
-  trackByTestRow(index: number, row: TestInformationRowModel): string {
-    return `${row.testCode}-${row.testName}-${row.reportingDate}-${index}`;
+  trackByTestRow(index: number, row: tableDataModel): string {
+    return `${row.id}-${row.testCode}-${row.testName}-${index}`;
   }
 
   removeTestRow(index: number): void {
     if (index < 0 || index >= this.dataSource.length) {
       return;
     }
-
+    this.dataSource = this.dataSource.filter((_, rowIndex) => rowIndex !== index);
     this.createCaseService.createCasePayloadModel.details =
       this.createCaseService.createCasePayloadModel.details.filter((_, rowIndex) => rowIndex !== index);
-
-    this.testInfo = {
-      ...this.testInfo,
-      testRows: this.dataSource.filter((_, rowIndex) => rowIndex !== index),
-    };
-    this.syncTestInformation();
   }
 
   formatReportingDate(value: string): string {
@@ -200,61 +146,55 @@ export class TestInformationComponent implements OnInit {
     return `${day}/${month}/${year} ${hours}:${minutes}`;
   }
 
-  private extractTestRates(
-    response: TestRatesResponseApiModel | TestRateResponseItemApiModel[],
-  ): TestRateApiModel[] {
-    if (Array.isArray(response)) {
-      return response.map((item) => ({
-        id: item.id,
-        Name: `${item.code}-${item.name}`,
-        rate: item.rate,
-        reportDate: item.reportDate,
-      }));
-    }
-
-    if (Array.isArray(response?.data)) {
-      return response.data.map((item) => ({
-        id: item.id,
-        Name: `${item.code}-${item.name}`,
-        rate: item.rate,
-        reportDate: item.reportDate,
-      }));
-    }
-
-    return [];
+  toNumber(value: string): number {
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? parsed : 0;
   }
 
-  private normalizeCachedTestRates(
-    cachedItems: Array<TestRateApiModel | (Partial<TestRateResponseItemApiModel> & { Name?: string })>,
-  ): TestRateApiModel[] {
-    return cachedItems
-      .map((item) => {
-        const typedItem = item as Partial<TestRateResponseItemApiModel> & {
-          id?: number;
-          Name?: string;
-          rate?: number;
-          reportDate?: string;
-        };
+  private setTestRates(rates: any[]): void {
+    const reshapedRates = this.reshapeTestRatesForDropdown(rates);
+    this.testRates = reshapedRates;
+    this.filteredTestRates = [...reshapedRates];
+  }
 
-        const id = Number(typedItem.id);
-        const nameFromPair =
-          (typedItem.code || typedItem.name)
-            ? `${typedItem.code || ''}-${typedItem.name || ''}`.replace(/^-|-$/g, '')
-            : '';
-        const mergedName = (typedItem.Name || nameFromPair).trim();
+  private extractTestRates(
+    response: TestRatesResponseApiModel | TestRateResponseItemApiModel[],
+  ): TestRateResponseItemApiModel[] {
+    let sourceItems: TestRateResponseItemApiModel[] = [];
 
-        if (!Number.isFinite(id) || mergedName === '') {
-          return null;
-        }
+    if (Array.isArray(response)) {
+      sourceItems = response;
+    }
 
-        return {
-          id,
-          Name: mergedName,
-          rate: Number.isFinite(Number(typedItem.rate)) ? Number(typedItem.rate) : 0,
-          reportDate: (typedItem.reportDate || '').toString(),
-        };
-      })
-      .filter((item): item is TestRateApiModel => item !== null);
+    if (!Array.isArray(response) && Array.isArray(response.data) && sourceItems.length === 0) {
+      sourceItems = response.data;
+    }
+
+    return sourceItems;
+  }
+
+  private mapRowToDetail(row: tableDataModel): CreateCaseDetailApiModel {
+    const resolvedTestId = Number.isFinite(row.id) && row.id > 0 ? row.id : 0;
+
+    return {
+      testId: resolvedTestId,
+      testName: row.testName,
+      rate: this.toNumber(row.rate),
+      testStatus: 0,
+      conductedAt: 0,
+      reportingDate: row.reportingDate,
+      createdBy: this.createCaseService.createCasePayloadModel.createdBy || 'admin',
+      status: true,
+      templateId: 0,
+      comments: null,
+      isDelayed: false,
+      conductedBy: '',
+      approvedBy: null,
+      externalSystemDetailId: null,
+      syncDateTime: null,
+      instrument: null,
+      outsource: null,
+    };
   }
 
   private closeAllDropdowns(): void {
@@ -267,7 +207,7 @@ export class TestInformationComponent implements OnInit {
     }
   }
 
-  private filterTestRatesByRegex(query: string): TestRateApiModel[] {
+  private filterTestRatesByRegex(query: string): TestRateOptionModel[] {
     const normalized = query.trim();
     if (normalized === '') {
       return [...this.testRates];
@@ -281,5 +221,66 @@ export class TestInformationComponent implements OnInit {
         option.Name.toLowerCase().includes(normalized.toLowerCase()),
       );
     }
+  }
+
+  private findTestRateById(id: number): TestRateOptionModel | undefined {
+    const normalizedId = Number(id);
+    if (!Number.isFinite(normalizedId) || normalizedId <= 0) {
+      return undefined;
+    }
+    return this.testRates.find((option) => option.id === normalizedId);
+  }
+
+  private reshapeTestRatesForDropdown(items: any[]): TestRateOptionModel[] {
+    const options: TestRateOptionModel[] = [];
+    for (const rawItem of items) {
+      const item = rawItem || {};
+      const id = item.id;
+      if (!id) {
+        continue;
+      }
+
+      let code = (item.code || '').toString().trim();
+      let name = (item.name || '').toString().trim();
+      const displayName = (item.Name || `${code}-${name}`).toString().trim();
+
+      if (!displayName) {
+        continue;
+      }
+
+      if (!code || !name) {
+        const separatorIndex = displayName.indexOf('-');
+        if (separatorIndex > -1) {
+          code = displayName.slice(0, separatorIndex).trim();
+          name = displayName.slice(separatorIndex + 1).trim();
+        }
+      }
+
+      if (!code || !name) {
+        continue;
+      }
+
+      options.push({
+        id,
+        code,
+        name,
+        Name: displayName,
+        rate: item.rate ?? 0,
+        reportDate: (item.reportDate || '').toString(),
+      });
+    }
+
+    return options;
+  }
+
+  private createEmptyTestInfo(): tableDataModel {
+    return {
+      id: 0,
+      testCode: '',
+      testName: '',
+      testDay: '',
+      rate: '',
+      reportingDate: '',
+    };
   }
 }
