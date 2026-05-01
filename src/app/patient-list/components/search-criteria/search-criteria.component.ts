@@ -76,6 +76,7 @@ export class SearchCriteriaComponent {
     public readonly dateTimeFormatService: DateTimeFormatService,
   ) {
     this.criteria = { ...this.patientListService.patientSearchCriteria };
+    this.onCenterIdChange(this.criteria.caseRegLocation.toString());
   }
 
   search(): void {
@@ -337,11 +338,6 @@ export class SearchCriteriaComponent {
     }
     return options.filter((option) => option.toLowerCase().includes(normalized));
   }
-
-
-
-
-
 
 }
 

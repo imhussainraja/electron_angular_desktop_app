@@ -30,6 +30,7 @@ export class CreateCaseComponent {
   activeTab: CreateCaseTabId = 'test';
   constructor(private createCaseService: CreateCaseService) 
   {
+    
   }
 
   readonly tabs: CreateCaseTabModel[] = [
