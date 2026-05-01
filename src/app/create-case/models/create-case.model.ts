@@ -176,7 +176,7 @@ export interface CreateCaseInfoApiModel {
   userId: number;
 }
 
-export interface CreateCasePayloadApiModel {
+export interface  CreateCasePayloadApiModel {
   patientId: number | null;
   registrationLocation: number | null;
   destinationLocation: number | null;

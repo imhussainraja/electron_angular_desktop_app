@@ -12,8 +12,35 @@ import {
   providedIn: 'root',
 })
 export class CreateCaseService {
+  public totalTests = 0;
   public createCasePayloadModel: CreateCasePayloadApiModel = new CreateCasePayload();
   constructor(private readonly globalHttpService: GlobalHttpService) {
+  }
+
+  calculatePayment(): void {
+    const payload = this.createCasePayloadModel;
+    const details = Array.isArray(payload.details) ? payload.details : [];
+
+    this.totalTests = details.length;
+
+    let totalAmount = 0;
+    for (const detail of details) {
+      totalAmount += this.toNumber(detail?.rate);
+    }
+
+    payload.totalAmount = Math.round(totalAmount);
+
+    const discountPercent = Math.round(this.toNumber(payload.discount));
+    const discountAmount = Math.round((payload.totalAmount * discountPercent) / 100);
+    payload.netAmount = payload.totalAmount - discountAmount;
+
+    payload.less = Math.round(this.toNumber(payload.less));
+    payload.paidAmount = payload.less;
+    payload.due = payload.netAmount - payload.paidAmount;
+
+    if (payload.due < 0) {
+      payload.due = 0;
+    }
   }
 
   getTestRates(
@@ -35,5 +62,10 @@ export class CreateCaseService {
         },
       },
     );
+  }
+
+  private toNumber(value: unknown): number {
+    const numericValue = Number(value);
+    return Number.isFinite(numericValue) ? numericValue : 0;
   }
 }

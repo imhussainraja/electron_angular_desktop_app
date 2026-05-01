@@ -76,10 +76,10 @@ export class TestInformationComponent implements OnInit {
       this.mapRowToDetail(row),
       ...this.createCaseService.createCasePayloadModel.details,
     ];
-
     this.testInfo = this.createEmptyTestInfo();
     this.testNameInput = '';
     this.filteredTestRates = [...this.testRates];
+    this.createCaseService.calculatePayment();
   }
 
   toggleTestNameInput(): void {
@@ -138,6 +138,7 @@ export class TestInformationComponent implements OnInit {
     this.dataSource = this.dataSource.filter((_, rowIndex) => rowIndex !== index);
     this.createCaseService.createCasePayloadModel.details =
       this.createCaseService.createCasePayloadModel.details.filter((_, rowIndex) => rowIndex !== index);
+    this.createCaseService.calculatePayment();
   }
 
 
