@@ -27,6 +27,6 @@
     [title]="'Create Case'"
     (closeDialog)="closeCreateCaseDialog()"
   >
-    <app-create-case [patientHeaderInput]="this.patientInformation"></app-create-case>
+    <app-create-case [patientHeaderInput]="this.patientInformation"  (caseCreated)="closeCreateCaseDialog()"></app-create-case>
   </app-dialog-box>
 </div>

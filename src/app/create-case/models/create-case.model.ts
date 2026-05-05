@@ -186,6 +186,7 @@ export interface  CreateCasePayloadApiModel {
   comments: string;
   completed: boolean;
   createdBy: string;
+  modifiedBy: string;
   details: CreateCaseDetailApiModel[];
   payments: CreateCasePaymentApiModel[];
   additionalSetting: unknown | null;
@@ -315,15 +316,16 @@ export class CreateCasePayload implements CreateCasePayloadApiModel {
   comments: string = '';
   completed: boolean = false;
   createdBy: string = 'admin';
+  modifiedBy: string = 'admin';
 
   details: CreateCaseDetailApiModel[] = [];
   payments: CreateCasePaymentApiModel[] = [];
 
   additionalSetting: unknown | null = null;
-  clinicalFindings: unknown | null = null;
+  clinicalFindings: unknown | null = [];
   caseInfo: CreateCaseInfoApiModel | null = null;
   paymentOnline: unknown | null = null;
-  remarks: unknown | null = null;
+  remarks: unknown | null = [];
   setting: unknown | null = null;
   corporatePaymentFinancial: unknown | null = null;
 

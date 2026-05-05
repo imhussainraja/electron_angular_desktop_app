@@ -8,6 +8,7 @@ import {
   CreateCasePayload,
   PatientInformationHeaderInputModel,
 } from './models/create-case.model';
+import { ToastService, ToastType } from '../shared/services/toast.service';
 
 @Injectable({
   providedIn: 'root',
@@ -16,7 +17,7 @@ export class CreateCaseService {
   public totalTests = 0;
   public createCasePayloadModel: CreateCasePayloadApiModel = new CreateCasePayload();
   public paymentInformation : PatientInformationHeaderInputModel = new PatientInformationHeaderInputModel();
-  constructor(private readonly globalHttpService: GlobalHttpService) {
+  constructor(private readonly globalHttpService: GlobalHttpService, private readonly toastService: ToastService) {
   }
 
   calculatePayment(): void {
@@ -48,7 +49,7 @@ export class CreateCaseService {
     }
   }
 
-  createCase(): void {
+  createCase(): any {
     this.globalHttpService
       .post<any>(
         '/api/cases',
@@ -56,10 +57,11 @@ export class CreateCaseService {
       )
       .subscribe({
         next: (response) => {
-          console.log(response);
+          this.toastService.showToast('Case created successfully', 'Success', ToastType.success);
+          return true;
         },
         error: (e) => {
-          console.error('Error creating case', e);
+          return false;
         },
       });
   }

@@ -1,9 +1,10 @@
-import { Component,Input, OnChanges } from '@angular/core';
+import { Component,Input, OnChanges, EventEmitter, Output } from '@angular/core';
 import { PatientInformationComponent } from './components/patient-information/patient-information.component';
 import { TestInformationComponent } from './components/test-information/test-information.component';
 import { PaymentInformationComponent } from './components/payment-information/payment-information.component';
 import { CommentsChargesComponent } from './components/comments-charges/comments-charges.component';
 import {
+  CreateCasePayload,
   CreateCasePayloadApiModel,
   PatientInformationHeaderInputModel,
 } from './models/create-case.model';
@@ -29,6 +30,7 @@ interface CreateCaseTabModel {
 export class CreateCaseComponent implements OnChanges {
   activeTab: CreateCaseTabId = 'test';
 
+  @Output() caseCreated = new EventEmitter<boolean>();
   @Input() patientHeaderInput: PatientInformationHeaderInputModel = new PatientInformationHeaderInputModel();
   constructor(private createCaseService: CreateCaseService) 
   {
@@ -64,9 +66,11 @@ export class CreateCaseComponent implements OnChanges {
 
   saveCase(input: any): void {
     console.log(this.createCaseService.createCasePayloadModel);
-    this.createCaseService.createCasePayloadModel.clinicalFindings = "";
-    this,this.createCaseService.createCasePayloadModel.remarks = "";
-    this.createCaseService.createCase();
+    let success = this.createCaseService.createCase();
+    if(success) {
+      this.caseCreated.emit(success);
+      this.createCaseService.createCasePayloadModel = new CreateCasePayload();
+    }
   }
 
 }

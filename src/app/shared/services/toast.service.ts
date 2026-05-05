@@ -9,20 +9,21 @@ export class ToastService {
 
   showToast(message: string, title: string, type: ToastType): ActiveToast<unknown> {
     let toastRef: ActiveToast<unknown>;
+    const toastClass = this.getToastClass(type);
 
     switch (type) {
       case ToastType.success:
-        toastRef = this.toastr.success(message, title, { toastClass: type });
+        toastRef = this.toastr.success(message, title, { toastClass });
         break;
       case ToastType.info:
-        toastRef = this.toastr.info(message, title, { toastClass: type });
+        toastRef = this.toastr.info(message, title, { toastClass });
         break;
       case ToastType.warning:
-        toastRef = this.toastr.warning(message, title, { toastClass: type });
+        toastRef = this.toastr.warning(message, title, { toastClass });
         break;
       case ToastType.danger:
       default:
-        toastRef = this.toastr.error(message, title, { toastClass: type });
+        toastRef = this.toastr.error(message, title, { toastClass });
         break;
     }
 
@@ -33,6 +34,10 @@ export class ToastService {
   public toastClick(): void {
     // not implemented
   }
+
+  private getToastClass(type: ToastType): string {
+    return `ngx-toastr ${type}`;
+  }
 }
 
 export enum ToastType {
@@ -41,4 +46,3 @@ export enum ToastType {
   danger = 'e-toast-danger',
   warning = 'e-toast-warning',
 }
-

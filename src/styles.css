@@ -710,6 +710,17 @@ pre[class*="language-"] {
   color: #98a2b3;
 }
 
+/* Toast sizing */
+.toast-container .ngx-toastr {
+  width: 263px;
+  max-width: calc(100vw - 1rem);
+}
+
+.toast-container .ngx-toastr .toast-title,
+.toast-container .ngx-toastr .toast-message {
+  font-size: var(--text-sm);
+}
+
 .line-numbers .line-numbers-rows {
   border-right: 0 !important;
 }
