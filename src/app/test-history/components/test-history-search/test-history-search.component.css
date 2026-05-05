@@ -1,0 +1,15 @@
+
+:host input.show-date-picker[type="date"]::-webkit-calendar-picker-indicator {
+  display: block !important;
+  -webkit-appearance: auto !important;
+  opacity: 1 !important;
+}
+
+:host input.show-date-picker[type="date"]::-webkit-inner-spin-button {
+  display: block !important;
+  -webkit-appearance: auto !important;
+}
+
+:host input.show-date-picker[type="date"] {
+  padding-right: 0.5rem;
+}

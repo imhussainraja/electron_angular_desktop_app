@@ -7,6 +7,7 @@ import { SignInComponent } from './pages/auth-pages/sign-in/sign-in.component';
 import { SignUpComponent } from './pages/auth-pages/sign-up/sign-up.component';
 import { PatientListComponent } from './patient-list/patient-list.component';
 import { CreateCaseComponent } from './create-case/create-case.component';
+import { TestHistoryComponent } from './test-history/test-history.component';
 
 export const routes: Routes = [
   {
@@ -25,13 +26,13 @@ export const routes: Routes = [
           'Nexus Pro Workspace',
       },
       {
-        path:'calendar',
-        component:CreateCaseComponent,
+        path:'test-history',
+        component:TestHistoryComponent,
         data: {
           reuse: true,
-          tabLabel: 'Create Case',
+          tabLabel: 'Test History',
         },
-        title:'Nexus Pro Workspace - Create Case',
+        title:'Nexus Pro Workspace - Test History',
       },
       {
         path:'profile',
