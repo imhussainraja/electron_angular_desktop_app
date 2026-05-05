@@ -33,6 +33,18 @@ export class LocalStorageService {
     }
   }
 
+  remove(key: string): void {
+    if (!this.isStorageAvailable()) {
+      return;
+    }
+
+    try {
+      window.localStorage.removeItem(key);
+    } catch {
+      // Ignore storage delete failures.
+    }
+  }
+
   private isStorageAvailable(): boolean {
     return typeof window !== 'undefined' && typeof window.localStorage !== 'undefined';
   }

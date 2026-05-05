@@ -4,15 +4,17 @@ import { BlankComponent } from './pages/blank/blank.component';
 import { NotFoundComponent } from './pages/other-page/not-found/not-found.component';
 import { AppLayoutComponent } from './shared/layout/app-layout/app-layout.component';
 import { SignInComponent } from './pages/auth-pages/sign-in/sign-in.component';
-import { SignUpComponent } from './pages/auth-pages/sign-up/sign-up.component';
 import { PatientListComponent } from './patient-list/patient-list.component';
 import { CreateCaseComponent } from './create-case/create-case.component';
 import { TestHistoryComponent } from './test-history/test-history.component';
+import { authChildGuard, authGuard } from './shared/services/auth.guard';
 
 export const routes: Routes = [
   {
     path:'',
     component:AppLayoutComponent,
+    canActivate: [authGuard],
+    canActivateChild: [authChildGuard],
     children:[
       {
         path: '',
@@ -58,11 +60,6 @@ export const routes: Routes = [
     path:'signin',
     component:SignInComponent,
     title:'Nexus Pro Workspace - Sign In'
-  },
-  {
-    path:'signup',
-    component:SignUpComponent,
-    title:'Nexus Pro Workspace - Sign Up'
   },
   // error pages
   {
