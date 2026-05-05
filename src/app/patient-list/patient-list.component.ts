@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { SearchCriteriaComponent } from './components/search-criteria/search-criteria.component';
+import { SearchCriteriaComponent } from './components/patient-list-search/search-criteria.component';
 import { InformationFooterComponent } from './components/information-footer/information-footer.component';
 import { TreeTableComponent } from '../shared/components/tree-table/tree-table.component';
 import { DialogBoxComponent } from '../shared/components/ui/dialog-box/dialog-box.component';
