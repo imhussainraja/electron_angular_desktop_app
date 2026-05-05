@@ -24,9 +24,13 @@
 
   <app-dialog-box
     [isOpen]="this.createCaseDialogOpen"
-    [title]="'Create Case'"
+    [title]="this.caseFormMode === 'edit' ? 'Edit Case' : 'Create Case'"
     (closeDialog)="closeCreateCaseDialog()"
   >
-    <app-create-case [patientHeaderInput]="this.patientInformation"  (caseCreated)="closeCreateCaseDialog()"></app-create-case>
+    <app-create-case
+      [patientHeaderInput]="this.patientInformation"
+      [mode]="this.caseFormMode"
+      (caseCreated)="closeCreateCaseDialog()"
+    ></app-create-case>
   </app-dialog-box>
 </div>

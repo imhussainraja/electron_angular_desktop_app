@@ -12,6 +12,7 @@ import {
 } from '../shared/components/tree-table/tree-table.model';
 import { PatientListService } from './patient-list.service';
 import { PatientInformationHeaderInputModel } from '../create-case/models/create-case.model';
+import { CaseFormMode } from '../create-case/create-case.component';
 
 @Component({
   selector: 'app-patient-list-page',
@@ -29,6 +30,7 @@ import { PatientInformationHeaderInputModel } from '../create-case/models/create
 export class PatientListComponent implements OnInit {
   patientInformation : PatientInformationHeaderInputModel = new PatientInformationHeaderInputModel();
   createCaseDialogOpen = false;
+  caseFormMode: CaseFormMode = 'create';
 
   actions: TreeTableAction[] = [
     {
@@ -108,6 +110,7 @@ export class PatientListComponent implements OnInit {
 
   newCase(parent: Record<string, any>): void {
     console.log('New Case:', parent);
+    this.caseFormMode = 'create';
     if (parent) {
       console.log('Patient ID for new case:', parent['patientID']);
       this.patientInformation = {
@@ -128,6 +131,22 @@ export class PatientListComponent implements OnInit {
   editCase(parent: Record<string, any>): void {
     console.log('Edit Case:', parent);
     console.log('Case ID:', parent['caseID']);
+    this.caseFormMode = 'edit';
+
+    if (parent) {
+      this.patientInformation = {
+        ...this.patientInformation,
+        patientId: parent['patientID'] ?? null,
+        name: parent['patientName'] ?? '',
+        ageSex: parent['ageSex'] ?? '',
+        phone: parent['phone'] ?? '',
+        caseId: parent['caseID'] ?? 0,
+        CaseNumber: parent['caseNumber'] ?? '',
+        patientNumber: parent['patientNumber'] ?? '',
+      };
+    }
+
+    this.openCreateCaseDialog();
   }
 
   printSlip(parent: Record<string, any>): void {

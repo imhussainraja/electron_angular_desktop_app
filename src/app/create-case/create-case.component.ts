@@ -15,6 +15,7 @@ interface CreateCaseTabModel {
   id: CreateCaseTabId | 'disabled';
   label: string;
 }
+export type CaseFormMode = 'create' | 'edit';
 
 @Component({
   selector: 'app-create-case',
@@ -32,9 +33,16 @@ export class CreateCaseComponent implements OnChanges {
 
   @Output() caseCreated = new EventEmitter<boolean>();
   @Input() patientHeaderInput: PatientInformationHeaderInputModel = new PatientInformationHeaderInputModel();
+  @Input() mode: CaseFormMode = 'create';
   constructor(private createCaseService: CreateCaseService) 
   {
-
+    if (this.mode === 'edit') {
+        this.createCaseService.getCaseInformation(this.createCaseService.paymentInformation.caseId).subscribe((caseInformation) => {
+          if (!caseInformation) {
+            return;
+          }
+        });
+      }
   }
 
   ngOnChanges(changes: any): void {
@@ -66,6 +74,9 @@ export class CreateCaseComponent implements OnChanges {
 
   saveCase(input: any): void {
     console.log(this.createCaseService.createCasePayloadModel);
+    if (this.mode === 'edit') {
+      console.log('Edit mode selected. Update API call can be wired here.');
+    }
     this.createCaseService.createCase().subscribe((success) => {
       if (!success) {
         return;
