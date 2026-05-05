@@ -23,10 +23,10 @@
   </div>
 
   <app-dialog-box
-    [isOpen]="true"
+    [isOpen]="this.createCaseDialogOpen"
     [title]="'Create Case'"
     (closeDialog)="closeCreateCaseDialog()"
   >
-    <app-create-case [patientHeaderInput]="patientInformation"></app-create-case>
+    <app-create-case [patientHeaderInput]="this.patientInformation"></app-create-case>
   </app-dialog-box>
 </div>

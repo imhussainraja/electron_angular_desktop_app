@@ -6,7 +6,7 @@
       class="w-max border-collapse text-sm"
       [style.min-width]="minWidth"
     >
-      <thead class="bg-slate-600 text-white dark:border-brand-800 dark:bg-brand-500/15 dark:text-brand-300">
+      <thead class="bg-blueGrade text-white dark:border-brand-800 dark:bg-brand-500/15 dark:text-brand-300">
         <tr class="h-9">
           @for (column of parentDisplayColumns; track trackColumn($index, column)) {
             <th [class]="getHeaderClass(column)">
@@ -75,7 +75,7 @@
           </tr>
 
           @if (isExpanded(node)) {
-            <tr class="border-slate-200 bg-slate-50 dark:border-gray-800 dark:bg-gray-950/60">
+            <tr class="border-slate-200 bg-table-Blue dark:border-gray-800 dark:bg-gray-950/60">
               <td [attr.colspan]="getParentColspan()" class="p-0">
                 <div class="pl-7">
                   <table class="w-max border-collapse text-sm">
