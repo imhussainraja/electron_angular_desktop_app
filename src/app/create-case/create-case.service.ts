@@ -70,6 +70,23 @@ export class CreateCaseService {
       );
   }
 
+  updateCase(caseId: number): Observable<boolean> {
+    return this.globalHttpService
+      .put<any>(
+        `/api/cases/${caseId}`,
+        this.createCasePayloadModel,
+      )
+      .pipe(
+        map(() => {
+          this.toastService.showToast('Case updated successfully', 'Success', ToastType.success);
+          return true;
+        }),
+        catchError(() => {
+          return of(false);
+        }),
+      );
+  }
+
   getCaseInformation(caseId: number): Observable<CaseInformationApiModel | null> {
     return this.globalHttpService
       .get<ApiResponseModel<CaseInformationApiModel>>(

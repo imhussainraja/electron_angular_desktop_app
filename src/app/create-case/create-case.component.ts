@@ -43,7 +43,7 @@ export class CreateCaseComponent implements OnChanges, AfterViewInit {
 
   ngAfterViewInit(): void {
     this.viewInitialized = true;
-    if (this.refreshChildrenPending) {
+    if (this.isEditMode() && this.refreshChildrenPending) {
       this.refreshChildSections();
     }
   }
@@ -81,9 +81,23 @@ export class CreateCaseComponent implements OnChanges, AfterViewInit {
 
   saveCase(): void {
     console.log(this.createCaseService.createCasePayloadModel);
-    if (this.mode === 'edit') {
-      console.log('Edit mode selected. Update API call can be wired here.');
+    if (this.isEditMode()) {
+      const caseId = this.createCaseService.editingCaseId ?? this.patientHeaderInput?.caseId ?? 0;
+      if (caseId <= 0) {
+        return;
+      }
+
+      this.createCaseService.updateCase(caseId).subscribe((success) => {
+        if (!success) {
+          return;
+        }
+
+        this.caseCreated.emit(success);
+        this.resetCreatePayload();
+      });
+      return;
     }
+
     this.createCaseService.createCase().subscribe((success) => {
       if (!success) {
         return;
@@ -218,5 +232,9 @@ export class CreateCaseComponent implements OnChanges, AfterViewInit {
   private toNumber(value: unknown): number {
     const numericValue = Number(value);
     return Number.isFinite(numericValue) ? numericValue : 0;
+  }
+
+  private isEditMode(): boolean {
+    return this.mode === 'edit';
   }
 }
