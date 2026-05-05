@@ -62,5 +62,11 @@ export class CreateCaseComponent implements OnChanges {
     this.activeTab = tabId;
   }
 
+  saveCase(input: any): void {
+    console.log(this.createCaseService.createCasePayloadModel);
+    this.createCaseService.createCasePayloadModel.clinicalFindings = "";
+    this,this.createCaseService.createCasePayloadModel.remarks = "";
+    this.createCaseService.createCase();
+  }
 
 }

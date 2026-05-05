@@ -48,6 +48,22 @@ export class CreateCaseService {
     }
   }
 
+  createCase(): void {
+    this.globalHttpService
+      .post<any>(
+        '/api/cases',
+        this.createCasePayloadModel,
+      )
+      .subscribe({
+        next: (response) => {
+          console.log(response);
+        },
+        error: (e) => {
+          console.error('Error creating case', e);
+        },
+      });
+  }
+
   getTestRates(
     referenceId: number,
     rateTypeId: number,

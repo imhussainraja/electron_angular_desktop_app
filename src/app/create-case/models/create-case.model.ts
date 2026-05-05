@@ -290,8 +290,8 @@ export function createDefaultCreateCaseModel(): CreateCaseModel {
 }
 export class CreateCasePayload implements CreateCasePayloadApiModel {
   patientId: number | null = null;
-  registrationLocation: number | null = null;
-  destinationLocation: number | null = null;
+  registrationLocation: number | null = 1001;
+  destinationLocation: number | null = 1001;
 
   registrationDate: string = new Date().toISOString();
   reportingDate: string = new Date().toISOString();

@@ -75,6 +75,10 @@ export class PatientInformationComponent implements OnChanges {
     public dateTimeFormatService: DateTimeFormatService
   ) {
   }
+  ngOnInit(): void {
+    this.onRegLocationCodeChange(this.createCaseService.createCasePayloadModel.registrationLocation?.toString() || '');
+    this.onDestLocationCodeChange(this.createCaseService.createCasePayloadModel.destinationLocation?.toString() || '');
+  }
 
   ngOnChanges(changes: SimpleChanges): void {
     if ('patientHeaderInput' in changes) {

@@ -110,12 +110,16 @@ export class PatientListComponent implements OnInit {
     console.log('New Case:', parent);
     if (parent) {
       console.log('Patient ID for new case:', parent['patientID']);
-      this.patientInformation.patientId = parent['patientID'];
-      this.patientInformation.name = parent['patientName'];
-      this.patientInformation.ageSex = parent['ageSex'];
-      this.patientInformation.phone = parent['phone'];
-      this.patientInformation.caseId =  parent['caseID'];
-      this.patientInformation.CaseNumber = parent['caseNumber'];
+      this.patientInformation = {
+        ...this.patientInformation,
+        patientId: parent['patientID'] ?? null,
+        name: parent['patientName'] ?? '',
+        ageSex: parent['ageSex'] ?? '',
+        phone: parent['phone'] ?? '',
+        caseId: parent['caseID'] ?? 0,
+        CaseNumber: parent['caseNumber'] ?? '',
+        patientNumber: parent['patientNumber'] ?? '',
+      };
     }
 
     this.openCreateCaseDialog();
