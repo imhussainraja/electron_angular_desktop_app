@@ -1,8 +1,20 @@
-import { Component, HostListener } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TestHistoryService } from '../../test-history.service';
 import { TestHistorySearchCriteriaModel } from '../../models/test-history.model';
 import { DateTimeFormatService } from '../../../shared/services/date-time-format.service';
+import { CreateCaseService } from '../../../create-case/create-case.service';
+import {
+  TestRateApiModel,
+  TestRateResponseItemApiModel,
+  TestRatesResponseApiModel,
+} from '../../../create-case/models/create-case.model';
+import { LocalStorageService } from '../../../shared/services/local-storage.service';
+
+interface TestNameOptionModel extends TestRateApiModel {
+  code: string;
+  name: string;
+}
 
 @Component({
   selector: 'app-test-history-search',
@@ -10,7 +22,9 @@ import { DateTimeFormatService } from '../../../shared/services/date-time-format
   templateUrl: './test-history-search.component.html',
   styleUrl: './test-history-search.component.css',
 })
-export class TestHistorySearchComponent {
+
+export class TestHistorySearchComponent implements OnInit {
+  private readonly testRatesStorageKey = 'create-case-test-rates';
   private readonly centerLookupOptions: Array<{ id: number; name: string }> = [
     { id: 0, name: 'All' },
     { id: 1, name: 'Default' },
@@ -39,11 +53,13 @@ export class TestHistorySearchComponent {
   ];
 
   private readonly testStatusLookupOptions: Array<{ id: string; name: string }> = [
-    { id: '-4', name: 'All' },
     { id: '0', name: 'Pending' },
-    { id: '1', name: 'In Progress' },
-    { id: '2', name: 'Completed' },
-    { id: '3', name: 'Cancelled' },
+    { id: '-2', name: 'Registered' },
+    { id: '0', name: 'Dispatched' },
+    { id: '1', name: 'Received Sample' },
+    { id: '5', name: 'Test Delayed' },
+    { id: '6', name: 'Conducted' },
+    { id: '7', name: 'Approved Report' },
   ];
 
   readonly sexOptions: string[] = this.sexLookupOptions.map((option) => option.name);
@@ -70,6 +86,7 @@ export class TestHistorySearchComponent {
   isConsultantNameOpen = false;
   isReferenceIdOpen = false;
   isReferenceNameOpen = false;
+  isTestNameOpen = false;
 
   filteredRegistrationCenterIdOptions: string[] = [...this.centerIdOptions];
   filteredRegistrationCenterNameOptions: string[] = [...this.centerNameOptions];
@@ -79,6 +96,7 @@ export class TestHistorySearchComponent {
   filteredConsultantNameOptions: string[] = [...this.consultantNameOptions];
   filteredReferenceIdOptions: string[] = [...this.referenceIdOptions];
   filteredReferenceNameOptions: string[] = [...this.referenceNameOptions];
+  filteredTestNameOptions: TestNameOptionModel[] = [];
 
   registrationCenterIdInput = '';
   registrationCenterNameInput = '';
@@ -88,16 +106,37 @@ export class TestHistorySearchComponent {
   consultantNameInput = '';
   referenceIdInput = '';
   referenceNameInput = '';
+  testNameInput = '';
   sexInput = 'All';
   bloodGroupInput = 'All';
   testStatusInput = 'All';
+  testNameOptions: TestNameOptionModel[] = [];
 
   constructor(
     private readonly testHistoryService: TestHistoryService,
     public readonly dateTimeFormatService: DateTimeFormatService,
+    private readonly createCaseService: CreateCaseService,
+    private readonly localStorageService: LocalStorageService,
   ) {
     this.criteria = { ...this.testHistoryService.testHistorySearchCriteria };
     this.syncAllLookupInputsFromCriteria();
+  }
+
+  ngOnInit(): void {
+    const cachedTestRates = this.localStorageService.extract<any>(this.testRatesStorageKey);
+
+    if (Array.isArray(cachedTestRates) && cachedTestRates.length > 0) {
+      this.setTestNameOptions(cachedTestRates as TestNameOptionModel[]);
+      return;
+    }
+
+    this.createCaseService.getTestRates(1, 1, 0, 1001).subscribe({
+      next: (response) => {
+        const apiRates = this.extractTestRates(response);
+        this.localStorageService.store(this.testRatesStorageKey, apiRates);
+        this.setTestNameOptions(apiRates);
+      },
+    });
   }
 
   search(): void {
@@ -196,6 +235,11 @@ export class TestHistorySearchComponent {
     this.isReferenceNameOpen = true;
   }
 
+  toggleTestNameInput(): void {
+    this.closeAllDropdowns();
+    this.isTestNameOpen = true;
+  }
+
   selectRegistrationCenterId(option: string): void {
     this.onRegistrationCenterIdChange(option);
     this.isRegistrationCenterIdOpen = false;
@@ -234,6 +278,13 @@ export class TestHistorySearchComponent {
   selectReferenceName(option: string): void {
     this.onReferenceNameChange(option);
     this.isReferenceNameOpen = false;
+  }
+
+  selectTestName(option: TestNameOptionModel): void {
+    this.testNameInput = option.Name;
+    this.criteria.testName = option.name;
+    this.filteredTestNameOptions = [option];
+    this.isTestNameOpen = false;
   }
 
   onRegistrationCenterIdChange(value: string): void {
@@ -404,6 +455,13 @@ export class TestHistorySearchComponent {
     this.criteria.referenceID = 0;
   }
 
+  onTestNameChange(value: string): void {
+    this.testNameInput = value;
+    this.criteria.testName = value;
+    this.filteredTestNameOptions = this.filterTestNamesByRegex(value);
+    this.isTestNameOpen = true;
+  }
+
   toDateInputValue(value: string): string {
     const localDateTimeValue = this.dateTimeFormatService.toDateTimeLocalValue(value);
     return localDateTimeValue ? localDateTimeValue.split('T')[0] : '';
@@ -445,6 +503,7 @@ export class TestHistorySearchComponent {
     this.isConsultantNameOpen = false;
     this.isReferenceIdOpen = false;
     this.isReferenceNameOpen = false;
+    this.isTestNameOpen = false;
   }
 
   private syncAllLookupInputsFromCriteria(): void {
@@ -457,6 +516,7 @@ export class TestHistorySearchComponent {
     this.bloodGroupInput = this.criteria.bloodGroup || 'All';
     this.testStatusInput =
       this.testStatusLookupOptions.find((option) => option.id === this.criteria.testStatus)?.name ?? 'All';
+    this.testNameInput = this.criteria.testName;
   }
 
   private closeDropdownsIfOutside(target: EventTarget | null): void {
@@ -471,5 +531,85 @@ export class TestHistorySearchComponent {
       return [...options];
     }
     return options.filter((option) => option.toLowerCase().includes(normalized));
+  }
+
+  private setTestNameOptions(rates: any[]): void {
+    const reshapedRates = this.reshapeTestRatesForDropdown(rates);
+    this.testNameOptions = reshapedRates;
+    this.filteredTestNameOptions = this.filterTestNamesByRegex(this.testNameInput);
+  }
+
+  private extractTestRates(
+    response: TestRatesResponseApiModel | TestRateResponseItemApiModel[],
+  ): TestRateResponseItemApiModel[] {
+    let sourceItems: TestRateResponseItemApiModel[] = [];
+
+    if (Array.isArray(response)) {
+      sourceItems = response;
+    }
+
+    if (!Array.isArray(response) && Array.isArray(response.data) && sourceItems.length === 0) {
+      sourceItems = response.data;
+    }
+
+    return sourceItems;
+  }
+
+  private reshapeTestRatesForDropdown(items: any[]): TestNameOptionModel[] {
+    const options: TestNameOptionModel[] = [];
+    for (const rawItem of items) {
+      const item = rawItem || {};
+      const id = item.id;
+      if (!id) {
+        continue;
+      }
+
+      let code = (item.code || '').toString().trim();
+      let name = (item.name || '').toString().trim();
+      const displayName = (item.Name || `${code}-${name}`).toString().trim();
+
+      if (!displayName) {
+        continue;
+      }
+
+      if (!code || !name) {
+        const separatorIndex = displayName.indexOf('-');
+        if (separatorIndex > -1) {
+          code = displayName.slice(0, separatorIndex).trim();
+          name = displayName.slice(separatorIndex + 1).trim();
+        }
+      }
+
+      if (!code || !name) {
+        continue;
+      }
+
+      options.push({
+        id,
+        code,
+        name,
+        Name: displayName,
+        rate: item.rate ?? 0,
+        reportDate: (item.reportDate || '').toString(),
+      });
+    }
+
+    return options;
+  }
+
+  private filterTestNamesByRegex(query: string): TestNameOptionModel[] {
+    const normalized = query.trim();
+    if (normalized === '') {
+      return [...this.testNameOptions];
+    }
+
+    try {
+      const regex = new RegExp(normalized, 'i');
+      return this.testNameOptions.filter((option) => regex.test(option.Name));
+    } catch {
+      return this.testNameOptions.filter((option) =>
+        option.Name.toLowerCase().includes(normalized.toLowerCase()),
+      );
+    }
   }
 }

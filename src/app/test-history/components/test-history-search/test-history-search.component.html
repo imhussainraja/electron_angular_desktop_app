@@ -222,7 +222,38 @@
           <input id="testCodeTo" name="testCodeTo" type="text" [(ngModel)]="criteria.testCodeTo" class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none" />
 
           <label for="testName" class="text-sm whitespace-nowrap">Test Name:</label>
-          <input id="testName" name="testName" type="text" [(ngModel)]="criteria.testName" class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none" />
+          <div class="relative" data-dropdown>
+            <input
+              id="testName"
+              name="testName"
+              type="text"
+              [(ngModel)]="testNameInput"
+              (ngModelChange)="onTestNameChange($event)"
+              (input)="toggleTestNameInput()"
+              (focus)="toggleTestNameInput()"
+              class="h-8 w-full rounded border border-slate-300 bg-white px-2 pr-10 text-sm outline-none"
+              role="combobox"
+              aria-controls="test-name-options"
+              [attr.aria-expanded]="isTestNameOpen"
+            />
+            <button type="button" class="absolute inset-y-0 right-0 flex items-center rounded-r-md px-2" (click)="toggleTestNameInput()">
+              <svg class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M10 3a.75.75 0 0 1 .55.24l3.25 3.5a.75.75 0 1 1-1.1 1.02L10 4.852 7.3 7.76a.75.75 0 0 1-1.1-1.02l3.25-3.5A.75.75 0 0 1 10 3zm-3.76 9.2a.75.75 0 0 1 1.06.04l2.7 2.908 2.7-2.908a.75.75 0 1 1 1.1 1.02l-3.25 3.5a.75.75 0 0 1-1.1 0l-3.25-3.5a.75.75 0 0 1 .04-1.06z" clip-rule="evenodd" />
+              </svg>
+            </button>
+            <ul class="absolute z-[70] mt-1 max-h-56 w-full overflow-auto rounded-md bg-white py-1 text-sm text-gray-900 shadow-lg" [class.hidden]="!isTestNameOpen" id="test-name-options" role="listbox">
+              @for (option of filteredTestNameOptions; track option.id; let i = $index) {
+                <li class="relative cursor-pointer select-none py-2 pl-3 pr-9 hover:bg-slate-100" [id]="'test-name-option-' + i" role="option" tabindex="-1" (click)="selectTestName(option)">
+                  <span class="block truncate">{{ option.Name }}</span>
+                </li>
+              }
+              @if (filteredTestNameOptions.length === 0) {
+                <li class="relative cursor-default select-none py-2 pl-3 pr-9 text-gray-500" role="option" tabindex="-1">
+                  <span class="block truncate">No matching records</span>
+                </li>
+              }
+            </ul>
+          </div>
 
           <button type="button" class="h-8 rounded border border-slate-400 bg-slate-100 px-3 text-sm text-gray-700 hover:bg-slate-200" (click)="reset()">Reset</button>
           <button type="submit" class="h-8 rounded border border-slate-400 bg-blueGrade px-3 text-sm text-white hover:bg-blueGrade-100">Search</button>
