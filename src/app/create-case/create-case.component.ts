@@ -66,11 +66,14 @@ export class CreateCaseComponent implements OnChanges {
 
   saveCase(input: any): void {
     console.log(this.createCaseService.createCasePayloadModel);
-    let success = this.createCaseService.createCase();
-    if(success) {
+    this.createCaseService.createCase().subscribe((success) => {
+      if (!success) {
+        return;
+      }
+
       this.caseCreated.emit(success);
       this.createCaseService.createCasePayloadModel = new CreateCasePayload();
-    }
+    });
   }
 
 }

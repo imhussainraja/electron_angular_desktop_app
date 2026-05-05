@@ -1,7 +1,7 @@
 <header class="sticky top-0 z-99999 w-full border-b border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
   <div class="flex flex-col">
     <div class="border-t border-gray-200 dark:border-gray-800 ">
-      <div class="no-scrollbar flex items-center gap-0.5 overflow-x-auto px-3 py-1 ">
+      <div class="no-scrollbar flex items-center gap-0.5 overflow-x-auto px-1 py-1 ">
         @for (tab of tabs$ | async; track tab.url) {
           <button
             type="button"

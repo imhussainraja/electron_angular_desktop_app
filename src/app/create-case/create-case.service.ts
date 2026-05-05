@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, catchError, map, of } from 'rxjs';
 import { GlobalHttpService } from '../shared/services/global-http.service';
 import {
   TestRateResponseItemApiModel,
@@ -49,21 +49,21 @@ export class CreateCaseService {
     }
   }
 
-  createCase(): any {
-    this.globalHttpService
+  createCase(): Observable<boolean> {
+    return this.globalHttpService
       .post<any>(
         '/api/cases',
         this.createCasePayloadModel,
       )
-      .subscribe({
-        next: (response) => {
+      .pipe(
+        map(() => {
           this.toastService.showToast('Case created successfully', 'Success', ToastType.success);
           return true;
-        },
-        error: (e) => {
-          return false;
-        },
-      });
+        }),
+        catchError(() => {
+          return of(false);
+        }),
+      );
   }
 
   getTestRates(
