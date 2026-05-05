@@ -43,6 +43,7 @@ export class TestInformationComponent implements OnInit {
 
     if (Array.isArray(cachedTestRates) && cachedTestRates.length > 0) {
       this.setTestRates(cachedTestRates as TestRateOptionModel[]);
+      this.syncFromPayload();
       return;
     }
 
@@ -51,6 +52,7 @@ export class TestInformationComponent implements OnInit {
         const apiRates = this.extractTestRates(response);
         this.localStorageService.store(this.testRatesStorageKey, apiRates);
         this.setTestRates(apiRates);
+        this.syncFromPayload();
       },
     });
   }
@@ -282,5 +284,23 @@ export class TestInformationComponent implements OnInit {
 
   private getCurrentIsoDateTime(): string {
     return new Date().toISOString();
+  }
+
+  syncFromPayload(): void {
+    const details = Array.isArray(this.createCaseService.createCasePayloadModel.details)
+      ? this.createCaseService.createCasePayloadModel.details
+      : [];
+
+    this.dataSource = details.map((detail) => {
+      const option = this.findTestRateById(detail.testId);
+      return {
+        id: detail.testId,
+        testCode: option?.code || detail.testId.toString(),
+        testName: detail.testName || option?.name || '',
+        testDay: option?.reportDate || '',
+        rate: this.toNumber(String(detail.rate)).toString(),
+        reportingDate: detail.reportingDate || this.getCurrentIsoDateTime(),
+      };
+    });
   }
 }

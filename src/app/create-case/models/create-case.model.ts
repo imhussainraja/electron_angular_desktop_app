@@ -126,6 +126,13 @@ export interface TestRatesResponseApiModel {
   errors: unknown;
 }
 
+export interface ApiResponseModel<T> {
+  success: boolean;
+  data: T | null;
+  message: string | null;
+  errors: unknown;
+}
+
 export interface CreateCaseDetailApiModel {
   testId: number;
   testName: string;
@@ -146,6 +153,13 @@ export interface CreateCaseDetailApiModel {
   outsource: string | null;
 }
 
+export interface CaseDetailInformationApiModel extends CreateCaseDetailApiModel {
+  id: number;
+  caseId: number;
+  createdDate: string;
+  modifiedDate: string;
+}
+
 export interface CreateCasePaymentApiModel {
   method: number;
   type: number;
@@ -154,6 +168,14 @@ export interface CreateCasePaymentApiModel {
   description: string;
   createdBy: string;
   centerId: number;
+}
+
+export interface CasePaymentInformationApiModel extends CreateCasePaymentApiModel {
+  id: number;
+  caseId: number;
+  dated: string;
+  createdDate: string;
+  modifiedDate: string;
 }
 
 export interface CreateCaseInfoApiModel {
@@ -196,6 +218,20 @@ export interface  CreateCasePayloadApiModel {
   remarks: unknown | null;
   setting: unknown | null;
   corporatePaymentFinancial: unknown | null;
+}
+
+export interface CaseInformationApiModel extends CreateCasePayloadApiModel {
+  id: number;
+  caseNumber: string;
+  patientId: number | null;
+  patientName: string;
+  createdDate: string;
+  modifiedDate: string;
+  status: boolean;
+  alertSent: boolean;
+  withoutHistory: unknown | null;
+  details: CaseDetailInformationApiModel[];
+  payments: CasePaymentInformationApiModel[];
 }
 
 function pad(value: number): string {

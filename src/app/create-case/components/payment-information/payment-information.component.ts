@@ -1,4 +1,4 @@
-import { Component, HostListener, Output , EventEmitter } from '@angular/core';
+import { Component, HostListener, Output , EventEmitter, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CreateCaseService } from '../../create-case.service';
 import { CreateCasePaymentApiModel } from '../../models/create-case.model';
@@ -9,7 +9,7 @@ import { CreateCasePaymentApiModel } from '../../models/create-case.model';
   templateUrl: './payment-information.component.html',
   styleUrl: './payment-information.component.css',
 })
-export class PaymentInformationComponent {
+export class PaymentInformationComponent implements OnInit {
   @Output() paymentInformationSaved = new EventEmitter<any>();
   private readonly paymentByLookupOptions: Array<{ id: number; name: string }> = [
     { id: 0, name: 'Cash' },
@@ -22,8 +22,10 @@ export class PaymentInformationComponent {
   paymentByInput = this.paymentByOptions[0];
   
   constructor(public readonly createCaseService: CreateCaseService) {
-    this.initializePaymentMethod();
-    this.recalculatePaymentSummary();
+  }
+
+  ngOnInit(): void {
+    this.syncFromPayload();
   }
 
   togglePaymentByInput(): void {
@@ -57,6 +59,11 @@ export class PaymentInformationComponent {
 
   recalculatePaymentSummary(): void {
     this.createCaseService.calculatePayment();
+  }
+
+  syncFromPayload(): void {
+    this.initializePaymentMethod();
+    this.recalculatePaymentSummary();
   }
 
   private initializePaymentMethod(): void {

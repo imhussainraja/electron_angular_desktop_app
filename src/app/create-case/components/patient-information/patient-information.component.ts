@@ -1,4 +1,4 @@
-import { Component, HostListener, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, HostListener, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CreateCaseService } from '../../create-case.service';
 import {
@@ -11,7 +11,7 @@ import { DateTimeFormatService } from '../../../shared/services/date-time-format
   templateUrl: './patient-information.component.html',
   styleUrl: './patient-information.component.css',
 })
-export class PatientInformationComponent implements OnChanges {
+export class PatientInformationComponent implements OnInit, OnChanges {
   @Input() patientHeaderInput: PatientInformationHeaderInputModel = new PatientInformationHeaderInputModel();
 
   private readonly centerLookupOptions: Array<{ id: number; name: string }> = [
@@ -76,8 +76,7 @@ export class PatientInformationComponent implements OnChanges {
   ) {
   }
   ngOnInit(): void {
-    this.onRegLocationCodeChange(this.createCaseService.createCasePayloadModel.registrationLocation?.toString() || '');
-    this.onDestLocationCodeChange(this.createCaseService.createCasePayloadModel.destinationLocation?.toString() || '');
+    this.syncFromPayload();
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -87,6 +86,7 @@ export class PatientInformationComponent implements OnChanges {
         return;
       }
       this.createCaseService.createCasePayloadModel.patientId = nextValue.patientId;
+      this.caseIdCode = nextValue.CaseNumber || nextValue.caseId?.toString() || '';
     }
   }
 
@@ -391,5 +391,13 @@ export class PatientInformationComponent implements OnChanges {
       return [...options];
     }
     return options.filter((option) => option.toLowerCase().includes(normalized));
+  }
+
+  syncFromPayload(): void {
+    const payload = this.createCaseService.createCasePayloadModel;
+    this.onRegLocationCodeChange(payload.registrationLocation?.toString() || '');
+    this.onDestLocationCodeChange(payload.destinationLocation?.toString() || '');
+    this.onCorporateCodeChange(payload.referenceId?.toString() || '');
+    this.onDoctorCodeChange(payload.consultantId?.toString() || '');
   }
 }

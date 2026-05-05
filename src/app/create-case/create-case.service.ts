@@ -2,6 +2,8 @@ import { Injectable } from '@angular/core';
 import { Observable, catchError, map, of } from 'rxjs';
 import { GlobalHttpService } from '../shared/services/global-http.service';
 import {
+  ApiResponseModel,
+  CaseInformationApiModel,
   TestRateResponseItemApiModel,
   TestRatesResponseApiModel,
   CreateCasePayloadApiModel,
@@ -17,6 +19,8 @@ export class CreateCaseService {
   public totalTests = 0;
   public createCasePayloadModel: CreateCasePayloadApiModel = new CreateCasePayload();
   public paymentInformation : PatientInformationHeaderInputModel = new PatientInformationHeaderInputModel();
+  public editingCaseId: number | null = null;
+
   constructor(private readonly globalHttpService: GlobalHttpService, private readonly toastService: ToastService) {
   }
 
@@ -66,18 +70,22 @@ export class CreateCaseService {
       );
   }
 
-  getCaseInformation(caseId: number,): Observable<boolean> {
+  getCaseInformation(caseId: number): Observable<CaseInformationApiModel | null> {
     return this.globalHttpService
-      .get<any>(
+      .get<ApiResponseModel<CaseInformationApiModel>>(
         `/api/cases/${caseId}`,
       )
       .pipe(
-        map(() => {
-          console.log('Case information retrieved successfully');
-          return true;
+        map((response) => {
+          if (!response?.success || !response.data) {
+            return null;
+          }
+
+          return response.data;
         }),
         catchError(() => {
-          return of(false);
+          this.toastService.showToast('Failed to load case information', 'Error', ToastType.danger);
+          return of(null);
         }),
       );
   }
@@ -107,4 +115,5 @@ export class CreateCaseService {
     const numericValue = Number(value);
     return Number.isFinite(numericValue) ? numericValue : 0;
   }
+
 }
