@@ -1,4 +1,4 @@
-import { Component,Input, OnChanges, EventEmitter, Output } from '@angular/core';
+import { Component,Input, OnChanges, EventEmitter, Output, OnDestroy } from '@angular/core';
 import { PatientInformationComponent } from './components/patient-information/patient-information.component';
 import { TestInformationComponent } from './components/test-information/test-information.component';
 import { PaymentInformationComponent } from './components/payment-information/payment-information.component';

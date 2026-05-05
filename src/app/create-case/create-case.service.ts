@@ -66,6 +66,22 @@ export class CreateCaseService {
       );
   }
 
+  getCaseInformation(caseId: number,): Observable<boolean> {
+    return this.globalHttpService
+      .get<any>(
+        `/api/cases/${caseId}`,
+      )
+      .pipe(
+        map(() => {
+          console.log('Case information retrieved successfully');
+          return true;
+        }),
+        catchError(() => {
+          return of(false);
+        }),
+      );
+  }
+
   getTestRates(
     referenceId: number,
     rateTypeId: number,
