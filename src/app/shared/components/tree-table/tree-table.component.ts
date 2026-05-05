@@ -265,7 +265,10 @@ export class TreeTableComponent implements OnChanges {
   }
 
   onParentClick(event: MouseEvent, node: GenericTreeTableNode): void {
-    if (this.menuTrigger === 'click' || this.menuTrigger === 'both') {
+    if (
+      (this.menuTrigger === 'click' || this.menuTrigger === 'both') &&
+      this.hasMenuActionsFor('parent')
+    ) {
       this.openContextMenu(event, 'parent', node);
     } else {
       this.parentClicked.emit(node.parent);
@@ -277,7 +280,10 @@ export class TreeTableComponent implements OnChanges {
     node: GenericTreeTableNode,
     child: Record<string, any>,
   ): void {
-    if (this.menuTrigger === 'click' || this.menuTrigger === 'both') {
+    if (
+      (this.menuTrigger === 'click' || this.menuTrigger === 'both') &&
+      this.hasMenuActionsFor('child')
+    ) {
       this.openContextMenu(event, 'child', node, child);
     } else {
       this.childClicked.emit(child);
@@ -285,7 +291,10 @@ export class TreeTableComponent implements OnChanges {
   }
 
   onParentRightClick(event: MouseEvent, node: GenericTreeTableNode): void {
-    if (this.menuTrigger === 'contextmenu' || this.menuTrigger === 'both') {
+    if (
+      (this.menuTrigger === 'contextmenu' || this.menuTrigger === 'both') &&
+      this.hasMenuActionsFor('parent')
+    ) {
       this.openContextMenu(event, 'parent', node);
     }
   }
@@ -295,9 +304,22 @@ export class TreeTableComponent implements OnChanges {
     node: GenericTreeTableNode,
     child: Record<string, any>,
   ): void {
-    if (this.menuTrigger === 'contextmenu' || this.menuTrigger === 'both') {
+    if (
+      (this.menuTrigger === 'contextmenu' || this.menuTrigger === 'both') &&
+      this.hasMenuActionsFor('child')
+    ) {
       this.openContextMenu(event, 'child', node, child);
     }
+  }
+
+  private hasMenuActionsFor(rowType: TreeRowType): boolean {
+    return this.actions.some((action) => {
+      if (!action.showOn || action.showOn === 'both') {
+        return true;
+      }
+
+      return action.showOn === rowType;
+    });
   }
 
   openContextMenu(

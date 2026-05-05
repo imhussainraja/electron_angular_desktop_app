@@ -1,3 +1,19 @@
-<div class="h-full min-h-0 overflow-auto ">
-  <app-test-history-search></app-test-history-search>
+<div class="relative grid h-full min-h-0 min-w-0 max-w-full grid-rows-[auto_minmax(0,1fr)] overflow-hidden">
+  <div class="relative z-[20] min-h-0 overflow-visible">
+    <app-test-history-search></app-test-history-search>
+  </div>
+
+  <div class="min-h-0 overflow-hidden">
+    <app-tree-table
+      class="block h-full"
+      [rows]="testHistoryService.tableRows"
+      [actions]="actions"
+      [autoGenerateColumns]="true"
+      [hiddenColumns]="testHistoryService.hiddenColumns"
+      [columnTypes]="{}"
+      emptyText="No test history found for current search criteria."
+      minWidth="1320px"
+      menuTrigger="click"
+    ></app-tree-table>
+  </div>
 </div>

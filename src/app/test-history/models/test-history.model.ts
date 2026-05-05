@@ -60,7 +60,7 @@ export class TestHistorySearchCriteria implements TestHistorySearchCriteriaModel
   caseRegToDate: string = new Date().toISOString();
   caseRegFilterByDate: boolean = true;
   pageNumber: number = 1;
-  pageSize: number = 50;
+  pageSize: number = 100;
   diagonosis: string = '';
   specimen: string = '';
   biopsyNo: string = '';
@@ -74,4 +74,38 @@ export class TestHistorySearchCriteria implements TestHistorySearchCriteriaModel
   constructor(init?: Partial<TestHistorySearchCriteriaModel>) {
     Object.assign(this, init);
   }
+}
+
+export interface TestHistoryTestItemApiModel {
+  caseID: number;
+  caseDetailID: number;
+  testCode: string | null;
+  testName: string | null;
+  status: string | null;
+  comments: string | null;
+  testStatus: number;
+  templateId: number;
+  conductedAt: number;
+  isPrinted: boolean;
+}
+
+export interface TestHistoryCaseItemApiModel {
+  caseID: number;
+  patientID: number;
+  patientNumber: string | null;
+  patientName: string | null;
+  ageSex: string | null;
+  bloodGroup: string | null;
+  mobile: string | null;
+  caseNumber: string | null;
+  registrationDate: string;
+  centerName: string | null;
+  tests: TestHistoryTestItemApiModel[] | null;
+}
+
+export interface TestHistorySearchResponseApiModel {
+  success: boolean;
+  data: TestHistoryCaseItemApiModel[] | null;
+  message: string | null;
+  errors: unknown;
 }
