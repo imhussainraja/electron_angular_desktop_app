@@ -214,7 +214,7 @@ export class TreeTableComponent implements OnChanges {
     const lowerKey = key.toLowerCase();
 
     if (type === 'checkbox') {
-      return 'w-[70px] min-w-[70px] max-w-[70px]';
+      return 'w-[100px] min-w-[100px] max-w-[100px]';
     }
 
     if (type === 'date') {
@@ -222,7 +222,7 @@ export class TreeTableComponent implements OnChanges {
     }
 
     if (type === 'number') {
-      return 'w-[110px] min-w-[110px] max-w-[110px]';
+      return 'w-[90px] min-w-[90px] max-w-[90px]';
     }
 
     if (

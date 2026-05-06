@@ -1,6 +1,6 @@
 import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
 import { provideHttpClient } from '@angular/common/http';
-import { provideRouter, RouteReuseStrategy, withHashLocation } from '@angular/router';
+import { provideRouter, RouteReuseStrategy } from '@angular/router';
 import { provideAnimations } from '@angular/platform-browser/animations';
 
 import { routes } from './app.routes';
@@ -13,7 +13,7 @@ export const appConfig: ApplicationConfig = {
     provideAnimations(),
     provideAppToast(),
     provideHttpClient(),
-    provideRouter(routes, withHashLocation()),
+    provideRouter(routes),
     AppRouteReuseStrategy,
     {
       provide: RouteReuseStrategy,

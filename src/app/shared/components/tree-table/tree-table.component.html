@@ -3,14 +3,19 @@
 >
   <div class="min-h-0 w-full min-w-0 max-w-full flex-1 overflow-x-auto overflow-y-auto">
     <table
-      class="w-max border-collapse text-sm"
+      class="w-full min-w-max border-collapse text-sm"
       [style.min-width]="minWidth"
     >
       <thead class="bg-blueGrade text-white dark:border-brand-800 dark:bg-brand-500/15 dark:text-brand-300">
         <tr class="h-9">
           @for (column of parentDisplayColumns; track trackColumn($index, column)) {
             <th [class]="getHeaderClass(column)">
-              {{ column.header }}
+              <span
+                class="block overflow-hidden text-ellipsis whitespace-nowrap"
+                [title]="column.header"
+              >
+                {{ column.header }}
+              </span>
             </th>
           }
         </tr>
@@ -19,7 +24,7 @@
       <tbody>
         @for (node of rows; track trackNode($index, node)) {
           <tr
-            class="h-7 cursor-pointer border-b border-slate-300 bg-emerald-100 transition-colors duration-200 hover:bg-emerald-300 dark:border-gray-700 dark:bg-emerald-950/35 dark:text-gray-100 dark:hover:bg-emerald-900/45"
+            class="h-7 cursor-pointer border-b border-slate-300 bg-[#eff6ffb5] transition-colors duration-200 hover:bg-yellow-200 dark:border-gray-700 dark:bg-emerald-950/35 dark:text-gray-100 dark:hover:bg-emerald-900/45"
             (click)="onParentClick($event, node)"
             (contextmenu)="onParentRightClick($event, node)"
           >
@@ -78,12 +83,17 @@
             <tr class="border-slate-200 bg-table-Blue dark:border-gray-800 dark:bg-gray-950/60">
               <td [attr.colspan]="getParentColspan()" class="p-0">
                 <div class="pl-7">
-                  <table class="w-max border-collapse text-sm">
-                    <thead class="border-3 bg-emerald-50 text-slate-800 dark:bg-gray-800 dark:text-gray-200">
+                  <table class="w-full min-w-max border-collapse text-sm">
+                    <thead class="border-3 bg-blueGrade text-white dark:bg-gray-800 dark:text-gray-200">
                       <tr class="h-8">
                         @for (column of childDisplayColumns; track trackColumn($index, column)) {
                           <th [class]="getHeaderClass(column)">
-                            {{ column.header }}
+                            <span
+                              class="block overflow-hidden text-ellipsis whitespace-nowrap"
+                              [title]="column.header"
+                            >
+                              {{ column.header }}
+                            </span>
                           </th>
                         }
                       </tr>
@@ -91,7 +101,7 @@
                     <tbody>
                       @for (child of node.children || []; track trackChild($index, child)) {
                         <tr
-                          class="h-7 cursor-pointer border-b border-slate-200 bg-white transition-colors duration-200 hover:bg-slate-100 dark:border-gray-800 dark:bg-gray-950 dark:hover:bg-gray-800"
+                          class="h-7 cursor-pointer border-b border-slate-200 bg-white transition-colors duration-200 hover:bg-yellow-200 dark:border-gray-800 dark:bg-gray-950 dark:hover:bg-gray-800"
                           (click)="onChildClick($event, node, child)"
                           (contextmenu)="onChildRightClick($event, node, child)"
                         >
