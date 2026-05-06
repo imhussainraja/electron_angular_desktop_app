@@ -10,6 +10,12 @@ import { TestHistoryComponent } from './test-history/test-history.component';
 import { authChildGuard, authGuard } from './shared/services/auth.guard';
 
 export const routes: Routes = [
+  // auth pages
+  {
+    path:'signin',
+    component:SignInComponent,
+    title:'Nexus Pro Workspace - Sign In'
+  },
   {
     path:'',
     component:AppLayoutComponent,
@@ -54,12 +60,6 @@ export const routes: Routes = [
         title: 'Nexus Pro Workspace',
       }
     ]
-  },
-  // auth pages
-  {
-    path:'signin',
-    component:SignInComponent,
-    title:'Nexus Pro Workspace - Sign In'
   },
   // error pages
   {
