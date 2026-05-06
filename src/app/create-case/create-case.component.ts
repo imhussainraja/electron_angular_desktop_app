@@ -86,8 +86,8 @@ export class CreateCaseComponent implements OnChanges, AfterViewInit {
       if (caseId <= 0) {
         return;
       }
-
-      this.createCaseService.updateCase(caseId).subscribe((success) => {
+      this.createCaseService.createCasePayloadModel.id = caseId;
+      this.createCaseService.updateCase().subscribe((success) => {
         if (!success) {
           return;
         }

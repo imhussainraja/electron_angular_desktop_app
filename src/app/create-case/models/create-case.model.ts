@@ -66,6 +66,7 @@ export interface CreateCaseInfoApiModel {
 }
 
 export interface CreateCasePayloadApiModel {
+  id: number;
   patientId: number | null;
   registrationLocation: number | null;
   destinationLocation: number | null;
@@ -100,7 +101,6 @@ export interface CreateCasePayloadApiModel {
 }
 
 export interface CaseInformationApiModel extends CreateCasePayloadApiModel {
-  id: number;
   caseNumber: string;
   patientId: number | null;
   patientName: string;
@@ -129,6 +129,7 @@ export interface CaseInformationApiModel extends CreateCasePayloadApiModel {
 }
 
 export class CreateCasePayload implements CreateCasePayloadApiModel {
+  id: number = 0;
   patientId: number | null = null;
   registrationLocation: number | null = 1001;
   destinationLocation: number | null = 1001;

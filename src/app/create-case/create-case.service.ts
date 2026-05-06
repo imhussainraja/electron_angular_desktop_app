@@ -70,10 +70,10 @@ export class CreateCaseService {
       );
   }
 
-  updateCase(caseId: number): Observable<boolean> {
+  updateCase(): Observable<boolean> {
     return this.globalHttpService
       .put<any>(
-        `/api/cases/${caseId}`,
+        `/api/cases`,
         this.createCasePayloadModel,
       )
       .pipe(
