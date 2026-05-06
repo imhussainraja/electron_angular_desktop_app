@@ -32,7 +32,7 @@
       "main": "dist-electron/main.js"
     },
     "win": {
-      "signAndEditExecutable": false,
+      "icon": "public/images/nexus-logo/icon.ico",
       "target": [
         "portable"
       ]

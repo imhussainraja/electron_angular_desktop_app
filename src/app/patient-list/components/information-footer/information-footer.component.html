@@ -1,26 +1,38 @@
 <footer class="w-full rounded border border-slate-300 bg-slate-100 px-3 py-1 text-gray-700 shadow-sm dark:border-gray-700 dark:bg-gray-900/60 dark:text-gray-300">
   <div class="grid min-h-8 grid-cols-2 gap-x-4 gap-y-1 text-sm font-semibold sm:grid-cols-3 xl:grid-cols-6">
     <div class="flex items-center gap-1 whitespace-nowrap">
+      <img class="h-4 w-4 dark:hidden" src="images/icons/totalcases-blue.png" alt="Total cases icon" />
+      <img class="hidden h-4 w-4 dark:block" src="images/icons/totalcases-white.png" alt="Total cases icon" />
       <span>Total Cases:</span>
       <span class="font-bold text-gray-900 dark:text-gray-100">{{ patientListService.totalCases }}</span>
     </div>
     <div class="flex items-center gap-1 whitespace-nowrap">
+      <img class="h-4 w-4 dark:hidden" src="images/icons/netAmount-blue.png" alt="Net amount icon" />
+      <img class="hidden h-4 w-4 dark:block" src="images/icons/netAmount-white.png" alt="Net amount icon" />
       <span>Net:</span>
       <span class="font-bold text-gray-900 dark:text-gray-100">{{ patientListService.totalNet }}</span>
     </div>
     <div class="flex items-center gap-1 whitespace-nowrap">
+      <img class="h-4 w-4 dark:hidden" src="images/icons/paid-blue.png" alt="Paid icon" />
+      <img class="hidden h-4 w-4 dark:block" src="images/icons/paid-white.png" alt="Paid icon" />
       <span>Paid:</span>
       <span class="font-bold text-gray-900 dark:text-gray-100">{{ patientListService.totalPaid }}</span>
     </div>
     <div class="flex items-center gap-1 whitespace-nowrap">
+      <img class="h-4 w-4 dark:hidden" src="images/icons/due-blue.png" alt="Due icon" />
+      <img class="hidden h-4 w-4 dark:block" src="images/icons/due-light.png" alt="Due icon" />
       <span>Due:</span>
       <span class="font-bold text-gray-900 dark:text-gray-100">{{ patientListService.totalDue }}</span>
     </div>
     <div class="flex items-center gap-1 whitespace-nowrap">
+      <img class="h-4 w-4 dark:hidden" src="images/icons/DueReceived-blue.png" alt="Due received icon" />
+      <img class="hidden h-4 w-4 dark:block" src="images/icons/DueReceived-white.png" alt="Due received icon" />
       <span>Due Rec.:</span>
       <span class="font-bold text-gray-900 dark:text-gray-100">{{ patientListService.totalDueReceived }}</span>
     </div>
     <div class="flex items-center gap-1 whitespace-nowrap">
+      <img class="h-4 w-4 dark:hidden" src="images/icons/bankReceived-blue.png" alt="Bank received icon" />
+      <img class="hidden h-4 w-4 dark:block" src="images/icons/bankReceived-white.png" alt="Bank received icon" />
       <span>Bank Rec.:</span>
       <span class="font-bold text-gray-900 dark:text-gray-100">{{ patientListService.totalBankReceived }}</span>
     </div>
