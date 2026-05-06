@@ -11,8 +11,6 @@ import { LocalStorageService } from '../../../services/local-storage.service';
   imports:[CommonModule,RouterModule,DropdownComponent,DropdownItemTwoComponent]
 })
 export class UserDropdownComponent {
-  private readonly authTokenStorageKey = 'authToken';
-
   @Input() compact = false;
   @Input() dropUp = false;
   isOpen = false;
@@ -31,7 +29,7 @@ export class UserDropdownComponent {
   }
 
   signOut(): void {
-    this.localStorageService.remove(this.authTokenStorageKey);
+    this.localStorageService.clearProjectStorage();
     this.closeDropdown();
     this.router.navigateByUrl('/signin');
   }

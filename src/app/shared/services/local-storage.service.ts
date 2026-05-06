@@ -4,6 +4,11 @@ import { Injectable } from '@angular/core';
   providedIn: 'root',
 })
 export class LocalStorageService {
+  private readonly projectStorageKeys = new Set<string>([
+    'authToken',
+    'create-case-test-rates'
+  ]);
+
   store<T>(key: string, value: T): void {
     if (!this.isStorageAvailable()) {
       return;
@@ -40,6 +45,20 @@ export class LocalStorageService {
 
     try {
       window.localStorage.removeItem(key);
+    } catch {
+      // Ignore storage delete failures.
+    }
+  }
+
+  clearProjectStorage(): void {
+    if (!this.isStorageAvailable()) {
+      return;
+    }
+
+    try {
+      for (const key of this.projectStorageKeys) {
+        window.localStorage.removeItem(key);
+      }
     } catch {
       // Ignore storage delete failures.
     }

@@ -15,7 +15,7 @@ function handleUnauthorizedAccess() {
   const router = inject(Router);
   const localStorageService = inject(LocalStorageService);
 
-  localStorageService.remove(AUTH_TOKEN_KEY);
+  localStorageService.clearProjectStorage();
   return router.createUrlTree(['/signin']);
 }
 
