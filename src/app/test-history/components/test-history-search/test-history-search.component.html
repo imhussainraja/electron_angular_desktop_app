@@ -65,7 +65,7 @@
             <label for="registrationCenterId" class="text-sm whitespace-nowrap">Reg Loc:</label>
             <div class="grid grid-cols-[92px_minmax(0,1fr)] gap-1">
               <div class="relative" data-dropdown>
-                <input id="registrationCenterId" name="registrationCenterId" type="text" [(ngModel)]="registrationCenterIdInput" (ngModelChange)="onRegistrationCenterIdChange($event)" (input)="toggleRegistrationCenterIdInput()" (focus)="toggleRegistrationCenterIdInput()" class="h-8 w-full rounded border border-slate-300 bg-white px-2 pr-8 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100" role="combobox" aria-controls="reg-center-id-options" [attr.aria-expanded]="isRegistrationCenterIdOpen" />
+                <input id="registrationCenterId" name="registrationCenterId" type="text" [(ngModel)]="registrationCenterIdInput" (ngModelChange)="onRegistrationCenterIdChange($event)" (input)="toggleRegistrationCenterIdInput()" (focus)="toggleRegistrationCenterIdInput()" class="h-8 w-full rounded border border-slate-300 bg-white px-2 pr-8 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100" role="combobox" aria-controls="reg-center-id-options" [attr.aria-expanded]="isRegistrationCenterIdOpen" />
                 <button type="button" class="absolute inset-y-0 right-0 flex items-center rounded-r-md px-2" (click)="toggleRegistrationCenterIdInput()">
                   <svg class="h-4 w-4 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 3a.75.75 0 0 1 .55.24l3.25 3.5a.75.75 0 1 1-1.1 1.02L10 4.852 7.3 7.76a.75.75 0 0 1-1.1-1.02l3.25-3.5A.75.75 0 0 1 10 3zm-3.76 9.2a.75.75 0 0 1 1.06.04l2.7 2.908 2.7-2.908a.75.75 0 1 1 1.1 1.02l-3.25 3.5a.75.75 0 0 1-1.1 0l-3.25-3.5a.75.75 0 0 1 .04-1.06z" clip-rule="evenodd" /></svg>
                 </button>
@@ -77,7 +77,7 @@
               </div>
 
               <div class="relative" data-dropdown>
-                <input id="registrationCenterName" name="registrationCenterName" type="text" [(ngModel)]="registrationCenterNameInput" (ngModelChange)="onRegistrationCenterNameChange($event)" (input)="toggleRegistrationCenterNameInput()" (focus)="toggleRegistrationCenterNameInput()" class="h-8 w-full rounded border border-slate-300 bg-white px-2 pr-8 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100" role="combobox" aria-controls="reg-center-name-options" [attr.aria-expanded]="isRegistrationCenterNameOpen" />
+                <input id="registrationCenterName" name="registrationCenterName" type="text" [(ngModel)]="registrationCenterNameInput" (ngModelChange)="onRegistrationCenterNameChange($event)" (input)="toggleRegistrationCenterNameInput()" (focus)="toggleRegistrationCenterNameInput()" class="h-8 w-full rounded border border-slate-300 bg-white px-2 pr-8 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100" role="combobox" aria-controls="reg-center-name-options" [attr.aria-expanded]="isRegistrationCenterNameOpen" />
                 <button type="button" class="absolute inset-y-0 right-0 flex items-center rounded-r-md px-2" (click)="toggleRegistrationCenterNameInput()">
                   <svg class="h-4 w-4 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 3a.75.75 0 0 1 .55.24l3.25 3.5a.75.75 0 1 1-1.1 1.02L10 4.852 7.3 7.76a.75.75 0 0 1-1.1-1.02l3.25-3.5A.75.75 0 0 1 10 3zm-3.76 9.2a.75.75 0 0 1 1.06.04l2.7 2.908 2.7-2.908a.75.75 0 1 1 1.1 1.02l-3.25 3.5a.75.75 0 0 1-1.1 0l-3.25-3.5a.75.75 0 0 1 .04-1.06z" clip-rule="evenodd" /></svg>
                 </button>
@@ -94,17 +94,17 @@
         <div class="space-y-1 rounded border border-slate-300 bg-slate-50 p-2 dark:border-gray-700 dark:bg-gray-900/70">
           <label class="flex items-center justify-between gap-2 text-sm">
             <span>Include Date</span>
-            <input type="checkbox" name="filterByDate" [(ngModel)]="criteria.filterByDate" class="size-4 rounded border-slate-300 text-brand-600" />
+            <input type="checkbox" name="filterByDate" [(ngModel)]="criteria.filterByDate" class="size-4 rounded border-slate-300 text-brand-600 dark:border-gray-600 dark:bg-gray-800" />
           </label>
 
           <div class="grid gap-2 sm:grid-cols-[90px_minmax(0,1fr)] sm:items-center">
             <label for="registrationDateFrom" class="text-sm whitespace-nowrap">From Date:</label>
-            <input id="registrationDateFrom" name="registrationDateFrom" type="datetime-local" [disabled]="!criteria.filterByDate" [ngModel]="dateTimeFormatService.toDateTimeLocalValue(criteria.registrationDateFrom)" (ngModelChange)="criteria.registrationDateFrom = dateTimeFormatService.toIsoUtcString($event)" class="show-date-picker h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition disabled:cursor-not-allowed disabled:bg-slate-100" />
+            <input id="registrationDateFrom" name="registrationDateFrom" type="datetime-local" [disabled]="!criteria.filterByDate" [ngModel]="dateTimeFormatService.toDateTimeLocalValue(criteria.registrationDateFrom)" (ngModelChange)="criteria.registrationDateFrom = dateTimeFormatService.toIsoUtcString($event)" class="show-date-picker h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 disabled:cursor-not-allowed disabled:bg-slate-100 dark:disabled:bg-gray-800" />
           </div>
 
           <div class="grid gap-2 sm:grid-cols-[90px_minmax(0,1fr)] sm:items-center">
             <label for="registrationDateTo" class="text-sm whitespace-nowrap">To Date:</label>
-            <input id="registrationDateTo" name="registrationDateTo" type="datetime-local" [disabled]="!criteria.filterByDate" [ngModel]="dateTimeFormatService.toDateTimeLocalValue(criteria.registrationDateTo)" (ngModelChange)="criteria.registrationDateTo = dateTimeFormatService.toIsoUtcString($event)" class="show-date-picker h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition disabled:cursor-not-allowed disabled:bg-slate-100" />
+            <input id="registrationDateTo" name="registrationDateTo" type="datetime-local" [disabled]="!criteria.filterByDate" [ngModel]="dateTimeFormatService.toDateTimeLocalValue(criteria.registrationDateTo)" (ngModelChange)="criteria.registrationDateTo = dateTimeFormatService.toIsoUtcString($event)" class="show-date-picker h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 disabled:cursor-not-allowed disabled:bg-slate-100 dark:disabled:bg-gray-800" />
           </div>
         </div>
       </div>
@@ -116,17 +116,17 @@
       <div class="space-y-2">
         <div class="grid gap-2 xl:items-center xl:[grid-template-columns:84px_minmax(150px,1fr)_62px_minmax(150px,1fr)_56px_minmax(150px,1fr)_56px_minmax(150px,1fr)_44px_minmax(130px,1fr)]">
           <label for="caseRegFromdate" class="text-sm whitespace-nowrap">From Date:</label>
-          <input id="caseRegFromdate" name="caseRegFromdate" type="datetime-local" [disabled]="!criteria.caseRegFilterByDate" [ngModel]="dateTimeFormatService.toDateTimeLocalValue(criteria.caseRegFromdate)" (ngModelChange)="criteria.caseRegFromdate = dateTimeFormatService.toIsoUtcString($event)" class="show-date-picker h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none" />
+          <input id="caseRegFromdate" name="caseRegFromdate" type="datetime-local" [disabled]="!criteria.caseRegFilterByDate" [ngModel]="dateTimeFormatService.toDateTimeLocalValue(criteria.caseRegFromdate)" (ngModelChange)="criteria.caseRegFromdate = dateTimeFormatService.toIsoUtcString($event)" class="show-date-picker h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100" />
 
           <label for="caseRegToDate" class="text-sm whitespace-nowrap">To Date:</label>
-          <input id="caseRegToDate" name="caseRegToDate" type="datetime-local" [disabled]="!criteria.caseRegFilterByDate" [ngModel]="dateTimeFormatService.toDateTimeLocalValue(criteria.caseRegToDate)" (ngModelChange)="criteria.caseRegToDate = dateTimeFormatService.toIsoUtcString($event)" class="show-date-picker h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none" />
+          <input id="caseRegToDate" name="caseRegToDate" type="datetime-local" [disabled]="!criteria.caseRegFilterByDate" [ngModel]="dateTimeFormatService.toDateTimeLocalValue(criteria.caseRegToDate)" (ngModelChange)="criteria.caseRegToDate = dateTimeFormatService.toIsoUtcString($event)" class="show-date-picker h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100" />
 
           <label for="caseNumber" class="text-sm whitespace-nowrap">Case #:</label>
-          <input id="caseNumber" name="caseNumber" type="text" [(ngModel)]="criteria.caseNumber" class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none" />
+          <input id="caseNumber" name="caseNumber" type="text" [(ngModel)]="criteria.caseNumber" class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100" />
 
           <label for="testStatus" class="text-sm whitespace-nowrap">Status:</label>
           <div class="relative" data-dropdown>
-            <input id="testStatus" name="testStatus" type="text" [value]="testStatusInput" readonly class="h-8 w-full rounded border border-slate-300 bg-white px-2 pr-10 text-sm outline-none" role="combobox" aria-controls="status-options" [attr.aria-expanded]="isTestStatusOpen" />
+            <input id="testStatus" name="testStatus" type="text" [value]="testStatusInput" readonly class="h-8 w-full rounded border border-slate-300 bg-white px-2 pr-10 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100" role="combobox" aria-controls="status-options" [attr.aria-expanded]="isTestStatusOpen" />
             <button type="button" class="absolute inset-y-0 right-0 flex items-center rounded-r-md px-2" (click)="toggleTestStatusInput()">
               <svg class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 3a.75.75 0 0 1 .55.24l3.25 3.5a.75.75 0 1 1-1.1 1.02L10 4.852 7.3 7.76a.75.75 0 0 1-1.1-1.02l3.25-3.5A.75.75 0 0 1 10 3zm-3.76 9.2a.75.75 0 0 1 1.06.04l2.7 2.908 2.7-2.908a.75.75 0 1 1 1.1 1.02l-3.25 3.5a.75.75 0 0 1-1.1 0l-3.25-3.5a.75.75 0 0 1 .04-1.06z" clip-rule="evenodd" /></svg>
             </button>
@@ -138,7 +138,7 @@
           </div>
 
           <label for="cs" class="text-sm whitespace-nowrap">C/S:</label>
-          <input id="cs" name="cs" type="text" [(ngModel)]="criteria.cs" class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none" />
+          <input id="cs" name="cs" type="text" [(ngModel)]="criteria.cs" class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100" />
 
         </div>
 
@@ -146,7 +146,7 @@
           <label for="caseCenterId" class="text-sm whitespace-nowrap">Center:</label>
           <div class="grid grid-cols-[92px_minmax(0,1fr)] gap-1">
             <div class="relative" data-dropdown>
-              <input id="caseCenterId" name="caseCenterId" type="text" [(ngModel)]="caseCenterIdInput" (ngModelChange)="onCaseCenterIdChange($event)" (input)="toggleCaseCenterIdInput()" (focus)="toggleCaseCenterIdInput()" class="h-8 w-full rounded border border-slate-300 bg-white px-2 pr-8 text-sm outline-none" role="combobox" aria-controls="case-center-id-options" [attr.aria-expanded]="isCaseCenterIdOpen" />
+              <input id="caseCenterId" name="caseCenterId" type="text" [(ngModel)]="caseCenterIdInput" (ngModelChange)="onCaseCenterIdChange($event)" (input)="toggleCaseCenterIdInput()" (focus)="toggleCaseCenterIdInput()" class="h-8 w-full rounded border border-slate-300 bg-white px-2 pr-8 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100" role="combobox" aria-controls="case-center-id-options" [attr.aria-expanded]="isCaseCenterIdOpen" />
               <button type="button" class="absolute inset-y-0 right-0 flex items-center rounded-r-md px-2" (click)="toggleCaseCenterIdInput()"><svg class="h-4 w-4 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 3a.75.75 0 0 1 .55.24l3.25 3.5a.75.75 0 1 1-1.1 1.02L10 4.852 7.3 7.76a.75.75 0 0 1-1.1-1.02l3.25-3.5A.75.75 0 0 1 10 3zm-3.76 9.2a.75.75 0 0 1 1.06.04l2.7 2.908 2.7-2.908a.75.75 0 1 1 1.1 1.02l-3.25 3.5a.75.75 0 0 1-1.1 0l-3.25-3.5a.75.75 0 0 1 .04-1.06z" clip-rule="evenodd" /></svg></button>
               <ul class="absolute z-[70] mt-1 max-h-56 w-full overflow-auto rounded-md bg-white py-1 text-sm text-gray-900 shadow-lg" [class.hidden]="!isCaseCenterIdOpen" id="case-center-id-options" role="listbox">
                 @for (option of filteredCaseCenterIdOptions; track option; let i = $index) {
@@ -156,7 +156,7 @@
             </div>
 
             <div class="relative" data-dropdown>
-              <input id="caseCenterName" name="caseCenterName" type="text" [(ngModel)]="caseCenterNameInput" (ngModelChange)="onCaseCenterNameChange($event)" (input)="toggleCaseCenterNameInput()" (focus)="toggleCaseCenterNameInput()" class="h-8 w-full rounded border border-slate-300 bg-white px-2 pr-8 text-sm outline-none" role="combobox" aria-controls="case-center-name-options" [attr.aria-expanded]="isCaseCenterNameOpen" />
+              <input id="caseCenterName" name="caseCenterName" type="text" [(ngModel)]="caseCenterNameInput" (ngModelChange)="onCaseCenterNameChange($event)" (input)="toggleCaseCenterNameInput()" (focus)="toggleCaseCenterNameInput()" class="h-8 w-full rounded border border-slate-300 bg-white px-2 pr-8 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100" role="combobox" aria-controls="case-center-name-options" [attr.aria-expanded]="isCaseCenterNameOpen" />
               <button type="button" class="absolute inset-y-0 right-0 flex items-center rounded-r-md px-2" (click)="toggleCaseCenterNameInput()"><svg class="h-4 w-4 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 3a.75.75 0 0 1 .55.24l3.25 3.5a.75.75 0 1 1-1.1 1.02L10 4.852 7.3 7.76a.75.75 0 0 1-1.1-1.02l3.25-3.5A.75.75 0 0 1 10 3zm-3.76 9.2a.75.75 0 0 1 1.06.04l2.7 2.908 2.7-2.908a.75.75 0 1 1 1.1 1.02l-3.25 3.5a.75.75 0 0 1-1.1 0l-3.25-3.5a.75.75 0 0 1 .04-1.06z" clip-rule="evenodd" /></svg></button>
               <ul class="absolute z-[70] mt-1 max-h-56 w-full overflow-auto rounded-md bg-white py-1 text-sm text-gray-900 shadow-lg" [class.hidden]="!isCaseCenterNameOpen" id="case-center-name-options" role="listbox">
                 @for (option of filteredCaseCenterNameOptions; track option; let i = $index) {
@@ -170,7 +170,7 @@
           <label for="consultantId" class="text-sm whitespace-nowrap">Consultant:</label>
           <div class="grid grid-cols-[92px_minmax(0,1fr)] gap-1">
             <div class="relative" data-dropdown>
-              <input id="consultantId" name="consultantId" type="text" [(ngModel)]="consultantIdInput" (ngModelChange)="onConsultantIdChange($event)" (input)="toggleConsultantIdInput()" (focus)="toggleConsultantIdInput()" class="h-8 w-full rounded border border-slate-300 bg-white px-2 pr-8 text-sm outline-none" role="combobox" aria-controls="consultant-id-options" [attr.aria-expanded]="isConsultantIdOpen" />
+              <input id="consultantId" name="consultantId" type="text" [(ngModel)]="consultantIdInput" (ngModelChange)="onConsultantIdChange($event)" (input)="toggleConsultantIdInput()" (focus)="toggleConsultantIdInput()" class="h-8 w-full rounded border border-slate-300 bg-white px-2 pr-8 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100" role="combobox" aria-controls="consultant-id-options" [attr.aria-expanded]="isConsultantIdOpen" />
               <button type="button" class="absolute inset-y-0 right-0 flex items-center rounded-r-md px-2" (click)="toggleConsultantIdInput()"><svg class="h-4 w-4 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 3a.75.75 0 0 1 .55.24l3.25 3.5a.75.75 0 1 1-1.1 1.02L10 4.852 7.3 7.76a.75.75 0 0 1-1.1-1.02l3.25-3.5A.75.75 0 0 1 10 3zm-3.76 9.2a.75.75 0 0 1 1.06.04l2.7 2.908 2.7-2.908a.75.75 0 1 1 1.1 1.02l-3.25 3.5a.75.75 0 0 1-1.1 0l-3.25-3.5a.75.75 0 0 1 .04-1.06z" clip-rule="evenodd" /></svg></button>
               <ul class="absolute z-[70] mt-1 max-h-56 w-full overflow-auto rounded-md bg-white py-1 text-sm text-gray-900 shadow-lg" [class.hidden]="!isConsultantIdOpen" id="consultant-id-options" role="listbox">
                 @for (option of filteredConsultantIdOptions; track option; let i = $index) {
@@ -180,7 +180,7 @@
             </div>
 
             <div class="relative" data-dropdown>
-              <input id="consultantName" name="consultantName" type="text" [(ngModel)]="consultantNameInput" (ngModelChange)="onConsultantNameChange($event)" (input)="toggleConsultantNameInput()" (focus)="toggleConsultantNameInput()" class="h-8 w-full rounded border border-slate-300 bg-white px-2 pr-8 text-sm outline-none" role="combobox" aria-controls="consultant-name-options" [attr.aria-expanded]="isConsultantNameOpen" />
+              <input id="consultantName" name="consultantName" type="text" [(ngModel)]="consultantNameInput" (ngModelChange)="onConsultantNameChange($event)" (input)="toggleConsultantNameInput()" (focus)="toggleConsultantNameInput()" class="h-8 w-full rounded border border-slate-300 bg-white px-2 pr-8 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100" role="combobox" aria-controls="consultant-name-options" [attr.aria-expanded]="isConsultantNameOpen" />
               <button type="button" class="absolute inset-y-0 right-0 flex items-center rounded-r-md px-2" (click)="toggleConsultantNameInput()"><svg class="h-4 w-4 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 3a.75.75 0 0 1 .55.24l3.25 3.5a.75.75 0 1 1-1.1 1.02L10 4.852 7.3 7.76a.75.75 0 0 1-1.1-1.02l3.25-3.5A.75.75 0 0 1 10 3zm-3.76 9.2a.75.75 0 0 1 1.06.04l2.7 2.908 2.7-2.908a.75.75 0 1 1 1.1 1.02l-3.25 3.5a.75.75 0 0 1-1.1 0l-3.25-3.5a.75.75 0 0 1 .04-1.06z" clip-rule="evenodd" /></svg></button>
               <ul class="absolute z-[70] mt-1 max-h-56 w-full overflow-auto rounded-md bg-white py-1 text-sm text-gray-900 shadow-lg" [class.hidden]="!isConsultantNameOpen" id="consultant-name-options" role="listbox">
                 @for (option of filteredConsultantNameOptions; track option; let i = $index) {
@@ -193,7 +193,7 @@
           <label for="referenceId" class="text-sm whitespace-nowrap">Reference:</label>
           <div class="grid grid-cols-[92px_minmax(0,1fr)] gap-1">
             <div class="relative" data-dropdown>
-              <input id="referenceId" name="referenceId" type="text" [(ngModel)]="referenceIdInput" (ngModelChange)="onReferenceIdChange($event)" (input)="toggleReferenceIdInput()" (focus)="toggleReferenceIdInput()" class="h-8 w-full rounded border border-slate-300 bg-white px-2 pr-8 text-sm outline-none" role="combobox" aria-controls="reference-id-options" [attr.aria-expanded]="isReferenceIdOpen" />
+              <input id="referenceId" name="referenceId" type="text" [(ngModel)]="referenceIdInput" (ngModelChange)="onReferenceIdChange($event)" (input)="toggleReferenceIdInput()" (focus)="toggleReferenceIdInput()" class="h-8 w-full rounded border border-slate-300 bg-white px-2 pr-8 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100" role="combobox" aria-controls="reference-id-options" [attr.aria-expanded]="isReferenceIdOpen" />
               <button type="button" class="absolute inset-y-0 right-0 flex items-center rounded-r-md px-2" (click)="toggleReferenceIdInput()"><svg class="h-4 w-4 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 3a.75.75 0 0 1 .55.24l3.25 3.5a.75.75 0 1 1-1.1 1.02L10 4.852 7.3 7.76a.75.75 0 0 1-1.1-1.02l3.25-3.5A.75.75 0 0 1 10 3zm-3.76 9.2a.75.75 0 0 1 1.06.04l2.7 2.908 2.7-2.908a.75.75 0 1 1 1.1 1.02l-3.25 3.5a.75.75 0 0 1-1.1 0l-3.25-3.5a.75.75 0 0 1 .04-1.06z" clip-rule="evenodd" /></svg></button>
               <ul class="absolute z-[70] mt-1 max-h-56 w-full overflow-auto rounded-md bg-white py-1 text-sm text-gray-900 shadow-lg" [class.hidden]="!isReferenceIdOpen" id="reference-id-options" role="listbox">
                 @for (option of filteredReferenceIdOptions; track option; let i = $index) {
@@ -203,7 +203,7 @@
             </div>
 
             <div class="relative" data-dropdown>
-              <input id="referenceName" name="referenceName" type="text" [(ngModel)]="referenceNameInput" (ngModelChange)="onReferenceNameChange($event)" (input)="toggleReferenceNameInput()" (focus)="toggleReferenceNameInput()" class="h-8 w-full rounded border border-slate-300 bg-white px-2 pr-8 text-sm outline-none" role="combobox" aria-controls="reference-name-options" [attr.aria-expanded]="isReferenceNameOpen" />
+              <input id="referenceName" name="referenceName" type="text" [(ngModel)]="referenceNameInput" (ngModelChange)="onReferenceNameChange($event)" (input)="toggleReferenceNameInput()" (focus)="toggleReferenceNameInput()" class="h-8 w-full rounded border border-slate-300 bg-white px-2 pr-8 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100" role="combobox" aria-controls="reference-name-options" [attr.aria-expanded]="isReferenceNameOpen" />
               <button type="button" class="absolute inset-y-0 right-0 flex items-center rounded-r-md px-2" (click)="toggleReferenceNameInput()"><svg class="h-4 w-4 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 3a.75.75 0 0 1 .55.24l3.25 3.5a.75.75 0 1 1-1.1 1.02L10 4.852 7.3 7.76a.75.75 0 0 1-1.1-1.02l3.25-3.5A.75.75 0 0 1 10 3zm-3.76 9.2a.75.75 0 0 1 1.06.04l2.7 2.908 2.7-2.908a.75.75 0 1 1 1.1 1.02l-3.25 3.5a.75.75 0 0 1-1.1 0l-3.25-3.5a.75.75 0 0 1 .04-1.06z" clip-rule="evenodd" /></svg></button>
               <ul class="absolute z-[70] mt-1 max-h-56 w-full overflow-auto rounded-md bg-white py-1 text-sm text-gray-900 shadow-lg" [class.hidden]="!isReferenceNameOpen" id="reference-name-options" role="listbox">
                 @for (option of filteredReferenceNameOptions; track option; let i = $index) {
@@ -216,10 +216,10 @@
 
         <div class="grid gap-2 xl:items-center xl:[grid-template-columns:84px_92px_40px_92px_80px_minmax(150px,1fr)_110px_110px]">
           <label for="testCodeFrom" class="text-sm whitespace-nowrap">Test Code:</label>
-          <input id="testCodeFrom" name="testCodeFrom" type="text" [(ngModel)]="criteria.testCodeFrom" class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none" />
+          <input id="testCodeFrom" name="testCodeFrom" type="text" [(ngModel)]="criteria.testCodeFrom" class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100" />
 
           <label for="testCodeTo" class="text-sm whitespace-nowrap">To:</label>
-          <input id="testCodeTo" name="testCodeTo" type="text" [(ngModel)]="criteria.testCodeTo" class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none" />
+          <input id="testCodeTo" name="testCodeTo" type="text" [(ngModel)]="criteria.testCodeTo" class="h-8 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100" />
 
           <label for="testName" class="text-sm whitespace-nowrap">Test Name:</label>
           <div class="relative" data-dropdown>
@@ -231,7 +231,7 @@
               (ngModelChange)="onTestNameChange($event)"
               (input)="toggleTestNameInput()"
               (focus)="toggleTestNameInput()"
-              class="h-8 w-full rounded border border-slate-300 bg-white px-2 pr-10 text-sm outline-none"
+              class="h-8 w-full rounded border border-slate-300 bg-white px-2 pr-10 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100"
               role="combobox"
               aria-controls="test-name-options"
               [attr.aria-expanded]="isTestNameOpen"
@@ -255,10 +255,11 @@
             </ul>
           </div>
 
-          <button type="button" class="h-8 rounded border border-slate-400 bg-slate-100 px-3 text-sm text-gray-700 hover:bg-slate-200" (click)="reset()">Reset</button>
-          <button type="submit" class="h-8 rounded border border-slate-400 bg-blueGrade px-3 text-sm text-white hover:bg-blueGrade-100">Search</button>
+          <button type="button" class="h-8 min-w-24 rounded border border-slate-400 bg-slate-100 px-3 text-sm text-gray-700 hover:bg-slate-200 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700" (click)="reset()">Reset</button>
+          <button type="submit" class="h-8 min-w-24 rounded border border-slate-400 bg-blueGrade px-3 text-sm text-white hover:bg-blueGrade-100 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700">Search</button>
         </div>
       </div>
     </fieldset>
   </form>
 </section>
+
